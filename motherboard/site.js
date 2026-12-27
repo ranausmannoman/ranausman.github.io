@@ -162,6 +162,7 @@
       clearTimeout(resetLabel);
       try {
         await navigator.clipboard.writeText(email);
+        document.dispatchEvent(new Event('ru:email-copied'));
         copyEmail.textContent = 'Copied';
         status.textContent = 'Email address copied.';
       } catch {

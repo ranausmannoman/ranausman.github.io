@@ -1,0 +1,165 @@
+(() => {
+  const id = 'G-H5E20P6F2S';
+  const origin = 'https://ranausman.dev';
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
+  const footer = document.querySelector('.footer-bottom, .note-footer, .case-footer');
+  if (!footer || !canonical || document.querySelector('.analytics-settings')) return;
+
+  // Render the controls on previews too, but never send preview or missing-page traffic.
+  const live = location.origin === origin && canonical.startsWith(origin + '/');
+  // Enhanced measurement reads these fields directly, even with a canonical page_location.
+  // Blog filtering is local. Search terms in incoming URLs should stay private too.
+  const searchURL = [...new URLSearchParams(location.search).keys()]
+    .some(key => /^(q|s|search|query|keyword)$/i.test(key));
+  const key = 'ru-x1-analytics-v1';
+  const lifetime = 180 * 24 * 60 * 60;
+  const off = 'ga-disable-' + id;
+  const denied = {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  };
+  let started = false;
+  let enabled = false;
+
+  function tag() { window.dataLayer.push(arguments); }
+
+  function clearAnalyticsCookies() {
+    try {
+      const cookies = document.cookie.split('; ').map(cookie => cookie.split('=')[0]);
+      for (const name of ['_ga', '_ga_' + id.slice(2)]) {
+        if (!cookies.includes(name)) continue;
+        document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+        document.cookie = name + '=; Max-Age=0; Path=/; Domain=ranausman.dev; Secure; SameSite=Lax';
+      }
+    } catch { /* Browser settings can block cookie access. Measurement is already off. */ }
+  }
+
+  function setMeasurement(allow) {
+    if (!live) return;
+    if (!allow) {
+      window[off] = true;
+      if (enabled) tag('consent', 'update', denied);
+      enabled = false;
+      if (started || allow === false) clearAnalyticsCookies();
+      return;
+    }
+
+    if (enabled || searchURL) return;
+    enabled = true;
+    window[off] = false;
+    if (!started) {
+      window.dataLayer = window.dataLayer || [];
+      tag('consent', 'default', denied);
+    }
+    tag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+    if (started) return;
+    started = true;
+    // Set privacy fields before initialization, including for automatic events.
+    const referrer = document.referrer && new URL(document.referrer);
+    tag('set', {
+      page_location: canonical,
+      page_referrer: referrer ? referrer.origin + '/' : '',
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: lifetime,
+      cookie_update: false,
+      cookie_flags: 'SameSite=Lax;Secure'
+    });
+    // The web stream measures page views, 90% scroll depth and outbound clicks.
+    tag('js', new Date());
+    tag('config', id);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+
+  // Record actions, never the email address, phone number, subject or clipboard contents.
+  document.addEventListener('click', event => {
+    if (!enabled) return;
+    const a = event.target.closest('a[href]');
+    if (!a) return;
+    if (a.protocol === 'mailto:') tag('event', 'email_click');
+    else if (a.protocol === 'tel:') tag('event', 'phone_click');
+    else if (a.origin === origin && a.hash === '#contact') tag('event', 'contact_click');
+  });
+  document.addEventListener('ru:email-copied', () => {
+    if (enabled) tag('event', 'email_copy');
+  });
+
+  function readChoice() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (saved?.until > Date.now() && typeof saved.allow === 'boolean') return saved.allow;
+    } catch { /* Storage can be unavailable in private browsing. */ }
+    return navigator.globalPrivacyControl || navigator.doNotTrack === '1' ? false : null;
+  }
+
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'analytics-settings';
+  settings.textContent = 'Analytics settings';
+  settings.setAttribute('aria-controls', 'analytics-choice');
+  footer.append(settings);
+
+  const panel = document.createElement('section');
+  panel.id = 'analytics-choice';
+  panel.className = 'analytics-panel';
+  panel.setAttribute('aria-labelledby', 'analytics-heading');
+  panel.innerHTML = '<div><h2 id="analytics-heading"></h2>' +
+    '<p>Google Analytics uses optional cookies to measure page visits, scrolling and link clicks. ' +
+    '<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p></div>' +
+    '<div class="analytics-actions"><button type="button" value="no">Decline</button>' +
+    '<button type="button" value="yes">Allow</button></div>';
+  document.body.append(panel);
+
+  let choice = readChoice();
+  function show(open) {
+    panel.hidden = !open;
+    settings.setAttribute('aria-expanded', String(open));
+    panel.querySelector('h2').textContent = choice === null ? 'Allow analytics cookies?' :
+      'Analytics cookies are ' + (choice ? 'on' : 'off');
+  }
+  function apply(value) {
+    choice = value;
+    show(choice === null);
+    setMeasurement(choice);
+  }
+
+  settings.addEventListener('click', () => {
+    show(true);
+    panel.querySelector('button').focus();
+  });
+  // Keep keyboard users' next link visible above the sticky controls.
+  document.addEventListener('focusin', event => {
+    if (panel.hidden || panel.contains(event.target) || !event.target.matches(':focus-visible')) return;
+    const link = event.target.getBoundingClientRect();
+    const bar = panel.getBoundingClientRect();
+    if (link.bottom > bar.top && link.left < bar.right && link.right > bar.left) {
+      window.scrollBy({ top: link.bottom - bar.top + 12, behavior: 'instant' });
+    }
+  });
+  panel.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    show(false);
+    settings.focus({ preventScroll: true });
+  });
+  for (const button of panel.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      const allow = button.value === 'yes';
+      const restoreFocus = button.matches(':focus-visible');
+      try {
+        localStorage.setItem(key, JSON.stringify({ allow, until: Date.now() + lifetime * 1000 }));
+      } catch { /* Keep the choice for this page only. */ }
+      apply(allow);
+      if (restoreFocus) settings.focus({ preventScroll: true });
+    });
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) apply(readChoice());
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) apply(readChoice());
+  });
+  apply(choice);
+})();
