@@ -33,10 +33,90 @@
 .case-chip { position: relative; isolation: isolate; color: var(--component-mark); background: var(--component); border: 1px solid var(--metal-3); padding: clamp(1.15rem,2.4vw,2rem); }
 .case-chip::before, .case-chip::after { content: ''; position: absolute; left: 5%; right: 5%; height: .34rem; background: repeating-linear-gradient(90deg,var(--metal-3) 0 3px,var(--clear) 3px 7px); }
 .case-chip::before { bottom: 100%; }.case-chip::after { top: 100%; }
+
+/* Brushed rail and a finer, matte grain on the chip. */
+@media screen and (forced-colors: none) {
+  .case-metal-bracket {
+    --grain: 90deg;
+    background-image:
+      repeating-linear-gradient(var(--grain), color-mix(in srgb, var(--metal-3) 9%, transparent) 0 1px, transparent 1px 3px),
+      linear-gradient(var(--grain), transparent, color-mix(in srgb, var(--metal-2) 38%, transparent) 16%, transparent 70%, color-mix(in srgb, var(--metal-2) 25%, transparent));
+  }
+  .case-chip {
+    background-image:
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--metal-3) 3%, transparent) 0 1px, transparent 1px 3px),
+      linear-gradient(145deg, color-mix(in srgb, var(--metal-3) 12%, transparent), transparent 58%);
+    box-shadow: inset 1px 1px var(--metal-2), inset -2px -2px var(--component);
+  }
+  @media (max-width: 70em) {
+    .case-metal-bracket { --grain: 0deg; }
+  }
+}
+
+/* The bracket stays fixed. The edge contacts disappear into it as the card seats. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not(.motion-off, .fragment-entry) .case-hero {
+    --slide-x: clamp(1.5rem, 3vw, 3rem);
+    --slide-y: 0px;
+    --contact-angle: 0deg;
+    overflow: clip;
+    background: var(--component);
+    isolation: isolate;
+
+    & .case-metal-bracket { z-index: 1; }
+    & .case-card-body {
+      background: var(--surface-2);
+      animation: seat-card 360ms;
+    }
+    & .case-card-body::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      right: 100%;
+      top: 10%;
+      width: calc(var(--slide-x) * .75);
+      height: 80%;
+      mask-image: repeating-linear-gradient(var(--contact-angle), black 0 4px, transparent 4px 7px);
+      background: linear-gradient(calc(var(--contact-angle) + 90deg), var(--trace), var(--accent) 36%, var(--trace) 82%, var(--metal-3));
+    }
+    & .case-chip::before, & .case-chip::after {
+      mask-image: repeating-linear-gradient(90deg, black 0 3px, transparent 3px 7px);
+      background: linear-gradient(90deg, var(--metal-3) 34%, var(--accent) 50%, var(--metal-3) 66%) 0 0 / 300% 100%;
+      animation: energize-pins 300ms 300ms ease-out;
+    }
+    @media (max-width: 70em) {
+      --slide-x: 0px;
+      --slide-y: 1.75rem;
+      --contact-angle: 90deg;
+      & .case-card-body::after {
+        inset: auto 10% 100%;
+        width: auto;
+        height: calc(var(--slide-y) * .75);
+      }
+    }
+  }
+  @keyframes seat-card {
+    from {
+      transform: translate(var(--slide-x), var(--slide-y));
+      animation-timing-function: cubic-bezier(.25, .15, .2, 1);
+    }
+    58%, 66% {
+      transform: translate(calc(var(--slide-x) * .22), calc(var(--slide-y) * .22));
+      animation-timing-function: ease-in;
+    }
+    84%, to { transform: none; }
+    91% { transform: translate(calc(var(--slide-x) * .035), calc(var(--slide-y) * .035)); }
+  }
+  @keyframes energize-pins {
+    from { background-position-x: 100%; }
+    to { background-position-x: 0%; }
+  }
+}
+
 .case-stamp { display: block; width: clamp(7rem,13vw,11rem); max-width: 100%; height: auto; margin-bottom: 1.2rem; }
 .case-eyebrow, .case-status { font: .8rem/1.55 var(--mono); }
 .case-eyebrow { color: var(--led); }
-.case-title { color: var(--component-mark); margin: .4rem 0 1.2rem; font: 550 clamp(2.35rem,4.65vw,4.85rem)/1 var(--sans); letter-spacing: -.055em; }
+.case-title { color: var(--component-mark); margin: .6rem 0 1.3rem; font: 550 clamp(2.35rem,4.65vw,4.85rem)/1.09 var(--sans); letter-spacing: -.042em; }
 .case-status strong { display: block; font-weight: 600; margin-bottom: .25rem; }
 .case-hero-detail { margin-top: 1.55rem; }
 .case-hero-detail > * + * { margin-top: .85rem; }
@@ -55,6 +135,9 @@
 .package-joint { color: var(--ink-3); font: .75rem var(--mono); }
 .case-content-layout { display: grid; grid-template-columns: minmax(12rem, .38fr) minmax(0,1fr); gap: clamp(2rem,5vw,6rem); align-items: start; padding: clamp(1.35rem,3.3vw,3.7rem); border-block: 1px solid var(--metal-3); background: var(--surface); }
 .case-toc { min-width: 0; }
+@media screen and (min-width: 56em) and (min-height: 34em) {
+  .case-toc { position: sticky; top: 5.5rem; }
+}
 .case-toc h2, .case-next h2 { margin: 0; font: 550 clamp(1.2rem,1.7vw,1.65rem)/1.22 var(--sans); letter-spacing: -.035em; }
 .case-toc ol { list-style: none; margin: .8rem 0 0; padding: 0; border-top: 1px solid var(--line); }
 .case-toc a { display: flex; align-items: center; gap: .8rem; min-height: 44px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9375rem; }
@@ -65,12 +148,87 @@
 .case-toc a:hover, .case-toc a:focus-visible { text-decoration: underline; }
 .case-article { min-width: 0; width: min(100%,72ch); }
 .case-section + .case-section { margin-top: clamp(1.6rem,3.5vw,3rem); padding-top: clamp(1.6rem,2.8vw,2.5rem); border-top: 1px solid var(--line); }
-.case-section h2 { margin: 0 0 .95rem; font-size: clamp(1.55rem,2.25vw,2.25rem); line-height: 1.15; letter-spacing: -.04em; }
+.case-section h2 { margin: 0 0 1.1rem; font-size: clamp(1.55rem,2.25vw,2.25rem); line-height: 1.2; letter-spacing: -.032em; }
 .case-section h3 { margin: 1.25rem 0 .45rem; font-size: 1.2rem; }
 .case-section h2 .case-chapter { display: inline-block; vertical-align: .25em; margin-right: .55rem; }
 .case-section p, .case-callout p { font: 1rem/1.7 var(--sans); color: var(--ink); }
 .case-section p + p { margin-top: .9rem; }
 .case-callout { padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--surface-2); }
+.case-page .case-enquiry {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  margin-top: 1.25rem;
+  padding: .65rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 550;
+  text-decoration: none;
+}
+.case-page .case-enquiry:hover { background: var(--accent-strong); }
+
+/* Keep each flow readable as a linear list when space or text size changes. */
+.delivery-flow {
+  container-type: inline-size;
+  margin: 1.25rem 0;
+  padding: clamp(.85rem, 1.4vw, 1.35rem);
+  border: 1px solid var(--metal-3);
+  background-color: var(--surface-2);
+  background-image: radial-gradient(var(--line) .85px, transparent 1px);
+  background-size: 9px 9px;
+  break-inside: avoid;
+}
+.delivery-flow figcaption {
+  color: var(--ink-2);
+  font: .875rem/1.5 var(--mono);
+  margin-bottom: .9rem;
+}
+.delivery-flow ol {
+  display: grid;
+  gap: 1.8rem;
+  list-style: none;
+}
+.delivery-flow ol + ol {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--metal-2);
+}
+.delivery-flow li {
+  position: relative;
+  border: 1px solid var(--metal-3);
+  border-top: 3px solid var(--trace);
+  padding: .8rem;
+  background: var(--surface);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.delivery-flow strong {
+  display: block;
+  margin-bottom: .3rem;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.delivery-flow li + li::before {
+  content: "";
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  top: calc(-1.4rem - 3px);
+  left: calc(50% - .5rem);
+  transform: rotate(90deg);
+  background: var(--accent);
+  clip-path: polygon(0 43%, 72% 43%, 49% 20%, 59% 10%, 100% 50%, 59% 90%, 49% 80%, 72% 57%, 0 57%);
+}
+@container (min-width: 30rem) {
+  .delivery-flow ol { grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); }
+  .delivery-flow li + li::before {
+    top: calc(50% - .5rem);
+    left: calc(-1.4rem - 1px);
+    transform: none;
+  }
+}
 .case-workflow { display: flex; flex-wrap: wrap; list-style: none; margin: 1.3rem 0 0; gap: .7rem; }
 .case-workflow li { flex: 1 1 9rem; min-width: 0; background: var(--surface-2); border-top: 2px solid var(--trace); padding: .7rem .8rem; }
 .case-workflow li > span { display: block; margin-bottom: .3rem; color: var(--accent); font: .75rem var(--mono); }
@@ -82,7 +240,6 @@
 .case-next-grid a { min-height: 58px; display: flex; flex-direction: column; justify-content: center; padding: .6rem .8rem; border: 1px solid var(--ink-3); background: var(--surface); text-decoration: none; }
 .case-next-grid a > span { font: .75rem/1.4 var(--mono); color: var(--ink-2); }
 .case-next-grid a:hover strong { text-decoration: underline; }
-.case-next-grid a[aria-current] { color: var(--ink); background: var(--surface-2); }
 .case-next-grid a[rel] { position: relative; padding-inline-end: 2rem; border-bottom: 3px solid var(--accent); }
 .case-next-grid a[rel]::after {
   content: ''; position: absolute; inset-inline-end: .75rem; top: calc(50% - .25rem);
@@ -170,6 +327,11 @@
   .schematic-house,.schematic-garment { height: 5.7rem; }
 }
 @media print {
+  .case-page .case-enquiry, .delivery-flow li + li::before { display: none; }
+  .delivery-flow { padding: 0; margin-block: .6rem; }
+  .delivery-flow ol { display: block; list-style: decimal; padding-left: 1.5rem; }
+  .delivery-flow li, .delivery-flow ol + ol { margin: 0; padding: 0; }
+  .delivery-flow strong { display: inline; margin-right: .5rem; }
   .case-pcb,.case-footer,.case-card-body,.case-card-shell,.case-hero,.case-hero-grid,.case-content-layout,.case-article,.case-chip,.case-summary,.case-section,.case-callout { display: block; width: auto; padding: 0; margin: 0; border: 0; box-shadow: none; background: var(--surface); color: var(--ink); }
   .case-breadcrumb,.case-metal-bracket,.case-stamp,.case-toc,.case-contact-edge,.case-footer,.case-hero-action,.case-figure,.case-card-body::before,.case-chip::before,.case-chip::after { display: none; }
   .case-title,.case-eyebrow,.case-status,.case-chip p { color: var(--ink); }

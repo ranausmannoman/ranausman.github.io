@@ -11,12 +11,17 @@
   --accent-soft: #EFEAFE;
   --on-accent: #FFFFFF;
   --trace: #8B5CF6;
-  --etch-opacity: .27;
+  --etch-opacity: .15;
   --bracket-link: var(--ink);
-  --mast-etch-opacity: .21;
+  --mast-etch-opacity: .07;
   --metal-1: #D5D7DD;
   --metal-2: #A3A8B3;
   --metal-3: #6F7480;
+  --glint: #FCFDFF;
+  --lid-reflection: #EFF1F7;
+  --board-highlight: #FFFFFF;
+  --contact-shadow: #221D3945;
+  --signal: #F7F1FF;
   --component: #1C1A22;
   --component-mark: #F4F2FA;
   --led: #C4B5FD;
@@ -26,7 +31,7 @@
   color-scheme: light;
 }
 @media screen {
-  :root[data-finish="dark"] {
+  :root:not([data-finish="light"]) {
     --surface: #0A0A0B;
     --surface-2: #141416;
     --line: #2A2A2F;
@@ -38,12 +43,18 @@
     --accent-soft: #2B2507;
     --on-accent: #0A0A0B;
     --trace: #C9A30D;
-    --etch-opacity: .105;
+    --etch-opacity: .1;
     --bracket-link: var(--accent);
-    --mast-etch-opacity: .085;
+    --mast-etch-opacity: .06;
     --metal-1: #2E2E33;
     --metal-2: #4A4A51;
     --metal-3: #77777F;
+    --glint: #9C9EA9;
+    --slider-offset: 16px;
+    --lid-reflection: #44454C;
+    --board-highlight: #222227;
+    --contact-shadow: #000000DE;
+    --signal: #FFFFEC;
     --component: #1B1B1E;
     --component-mark: #BDBAAE;
     --led: #FFD21A;
@@ -55,14 +66,14 @@
   src: url('fonts/plex-sans-latin-wght.woff2?v=ru-x1-plex1') format('woff2');
   font-style: normal;
   font-weight: 100 700;
-  font-display: optional;
+  font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
   src: url('fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1') format('woff2');
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Plex fallback';

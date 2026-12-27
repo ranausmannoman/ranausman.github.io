@@ -5,27 +5,36 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="Canvas">
-  <title>RoundHere case study — Rana Usman</title>
-  <meta name="description" content="Building the live interaction layer for events, experts, and communities. Senior Full-Stack Engineer · Past contract through Embark · started September 2024.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>RoundHere — Live video, chat and recording | Rana Usman</title>
+  <meta name="description" content="Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.">
   <link rel="canonical" href="https://ranausman.dev/case-studies/roundhere.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
-  <meta property="og:title" content="RoundHere — Building the live interaction layer for events, experts, and communities.">
-  <meta property="og:description" content="Hands-on feature delivery · Existing live product · Live studio, conversations, recordings and release integration">
+  <meta property="og:title" content="RoundHere — Live video, chat and recording">
+  <meta property="og:description" content="Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.">
   <meta property="og:url" content="https://ranausman.dev/case-studies/roundhere.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/roundhere.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RoundHere. Building live video, chat and replay for online events. By Rana Usman.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RoundHere — Live video, chat and recording">
+  <meta name="twitter:description" content="Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/roundhere.png">
+  <meta name="twitter:image:alt" content="RoundHere. Building live video, chat and replay for online events. By Rana Usman.">
   <link rel="icon" href="../assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
-  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-x1-plex1">
+  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-x1-etch1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-x1-plex1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
-  <script src="/motherboard/finish.js?v=ru-x1-b5" blocking="render"></script>
-  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-ui4">
-  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-b8">
-  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-ui4">
-  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-vomero1">
-  <script src="/motherboard/site.js?v=ru-x1-vomero1" defer></script>
+  <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
+  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-metal1">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
+  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
+  <script src="/motherboard/site.js?v=ru-x1-etch1" defer></script>
 </head>
 <body class="case-page case-live">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -73,9 +82,15 @@
 </svg>
   <a class="skip" href="#main">Skip to case study</a>
   <svg class="library" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="steel" x2=".8" y2="1" gradientUnits="objectBoundingBox">
-      <stop class="metal-light" /><stop offset=".43" class="metal-light" /><stop offset=".46" class="metal-mid" /><stop offset="1" class="metal-light" /></linearGradient>
-    <linearGradient id="lid" x2="1" y2=".8"><stop class="mask-stop" /><stop offset=".65" class="metal-light" /><stop offset="1" class="mask-stop" /></linearGradient>
+    <linearGradient id="steel" x2=".95" y2=".86">
+      <stop class="metal-mid"/><stop offset=".25" class="metal-light"/>
+      <stop offset=".36" class="metal-glint"/><stop offset=".42" class="metal-mid"/>
+      <stop offset=".69" class="metal-light"/><stop offset=".87" class="metal-edge"/><stop offset="1" class="metal-mid"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".94" y2=".48">
+      <stop class="metal-light"/><stop offset=".18" class="lid-sheen"/><stop offset=".27" class="metal-light"/>
+      <stop offset=".57" class="mask-stop"/><stop offset=".86" class="metal-light"/><stop offset="1" class="lid-sheen"/>
+    </linearGradient>
     <pattern id="fingers" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="2" height="6" class="pad" /></pattern>
     <pattern id="pins" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" class="black" /><circle cx="1.5" cy="1.5" r=".65" class="silver" /></pattern>
     <pattern id="bars" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0V12 M2 0V12 M6 0V12 M10 0V12" class="bar-line" /><path d="M4 0V12 M8 0V12" class="bar-heavy" /></pattern>
@@ -84,56 +99,97 @@
   <g class="etched-traces" transform="translate(102 0)"><path d="M-200 43H116l24-24h175l23 23h46l18-18h94l15 15h100m-811 9H118l24-24h170l23 23h52l18-18h90l15 15h101 M635 3v17l17 17h88l20 20h125l28-28h206l21 21h340m-843-50v16l17 17h88l20 20h120l28-28h211l21 21h337"/></g>
   <g class="etched-parts" transform="translate(102 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
 </svg><div class="mast-inner">
-  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
-  <nav class="head-links" aria-label="Main navigation"><a href="../index.html#work">Selected work</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/#contact">Contact</a></nav>
   <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>01</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="../index.html#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="../index.html#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="../index.html#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="../index.html#si-workflows"><span>04</span>SI & workflows</a></li><li><a data-chapter="vrm" href="../index.html#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="../index.html#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="../index.html#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="../index.html#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="../index.html#contact"><span>09</span>Contact</a></li></ol></nav>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/#notes"><span>+</span>Engineering notes</a></li></ol></nav>
   </details>
-  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="false" hidden type="button">
+  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
     <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
   </button></div>
 </div></header>
 
   <main data-board-chapter="pcie" id="main" tabindex="-1">
     <div class="case-container case-pcb" id="neural-network">
-      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">RoundHere</span></nav>
+      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">RoundHere</span></nav>
       <div class="case-card-shell">
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
-        <a href="../index.html#work"><span class="ui-arrow arrow-left" aria-hidden="true">←</span> Back to work</a>
+        <a href="/#work"><span class="ui-arrow arrow-left" aria-hidden="true">←</span> Back to work</a>
         <a class="case-public-link" href="https://roundhere.io/" target="_blank" rel="noopener noreferrer">Visit product <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
-              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-4" x="2" y="2"/></svg><p class="case-eyebrow">Events &amp; communities / Real-time product engineering</p><h1 class="case-title" id="case-title">RoundHere</h1><p class="case-status"><strong>Hands-on feature delivery · Existing live product</strong>Embark · Past contract · started September 2024 · Senior Full-Stack Engineer</p></div><div class="case-hero-detail"><p class="case-lead">Building the live interaction layer for events, experts, and communities.</p>
-
-            <a class="text-link case-hero-action" href="#contribution">Explore my contribution <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div></div>
+              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-4" x="2" y="2"/></svg><p class="case-eyebrow">Live events / Real-time communication</p>
+                  <h1 class="case-title" id="case-title">RoundHere</h1>
+                  <p class="case-status"><strong>Senior Full-Stack Engineer</strong>Embark · Past contract</p>
+                </div>
+                <div class="case-hero-detail">
+                  <p class="case-lead">I built features for RoundHere’s live studio and chat. I also connected automatic event recording to a queue that prepares sessions for replay.</p>
+                  <a class="text-link case-hero-action" href="#decisions">See how live sessions become replays <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
+                </div>
+              </div>
               <figure class="project-visual live hero-visual case-figure">
             <span hidden id="stage"></span><span hidden id="portrait"></span><div class="project-schematic" role="group" aria-labelledby="roundhere-illustration-title" aria-describedby="roundhere-illustration-desc"><span class="sr-only" id="roundhere-illustration-title">Live video, conversations and replay</span><span class="sr-only" id="roundhere-illustration-desc">Conceptual illustration of a live video session, chat messages and a recording replay.</span><div class="schematic-tv"><div class="tv-heading"><span>LIVE</span><b>Community session</b></div><div class="schematic-duo"><div class="schematic-panel"><div class="studio-seats" aria-hidden="true"><i></i><i></i></div><b>Live studio</b></div><div class="schematic-panel"><b>Live chat</b><div class="studio-lines" aria-hidden="true"><i></i><i></i><i></i></div></div></div><div class="replay-strip">Replay<i aria-hidden="true"></i></div><p>Live video <span class="ui-arrow arrow-right">→</span> conversations <span class="ui-arrow arrow-right">→</span> replay</p></div></div>
             <figcaption class="case-figure-caption"><span>Concept illustration · Live session <span class="ui-arrow arrow-right">→</span> replay</span></figcaption>
           </figure>
             </div>
-            <dl class="case-summary" aria-label="Contribution summary"><div class="case-summary-item"><dt>Role</dt><dd>Senior Full-Stack Engineer · Past contract</dd></div><div class="case-summary-item"><dt>Team</dt><dd>Embark · Past contract · started September 2024</dd></div><div class="case-summary-item"><dt>Scope</dt><dd>Live studio, conversations, recordings and release integration</dd></div><div class="case-summary-item"><dt>Stack</dt><dd class="case-tech-parts"><span class="tech-package">Laravel</span><span class="package-joint"> · </span><span class="tech-package">Vue 3</span><span class="package-joint"> · </span><span class="tech-package">Inertia</span><span class="package-joint"> · </span><span class="tech-package">Tailwind CSS</span><span class="package-joint"> · </span><span class="tech-package">Laravel Echo</span><span class="package-joint"> / </span><span class="tech-package">Socket.IO</span><span class="package-joint"> · </span><span class="tech-package">Vonage Video</span><span class="package-joint"> · </span><span class="tech-package">FFmpeg</span><span class="package-joint"> · </span><span class="tech-package">Redis</span><span class="package-joint"> / </span><span class="tech-package">Horizon</span><span class="package-joint"> · </span><span class="tech-package">Stripe Connect</span></dd></div></dl>
+            <dl class="case-summary" aria-label="Contribution summary"><div class="case-summary-item"><dt>Role</dt><dd>Senior Full-Stack Engineer · Past contract</dd></div><div class="case-summary-item"><dt>Team</dt><dd>Embark · Past contract · started September 2024</dd></div><div class="case-summary-item"><dt>Scope</dt><dd>Live studio, conversations, recordings and release integration</dd></div><div class="case-summary-item"><dt>Technical approach</dt><dd class="case-tech-parts"><span class="tech-package">Live video</span><span class="package-joint"> · </span><span class="tech-package">Real-time messaging</span><span class="package-joint"> · </span><span class="tech-package">Queued recordings</span><span class="package-joint"> · </span><span class="tech-package">Replay processing</span></dd></div></dl>
           </div>
         </section>
         <div class="case-content-layout">
         <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Technical decisions</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
         <article id="case-study" class="case-article" aria-label="RoundHere case study">
           <!-- case-copy:start -->
-          <section class="case-section" id="product" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">01 /</span>The product</h2><p>RoundHere brings events, experts, channels, and recorded sessions into a shared discovery experience. Its public platform helps people find relevant programs, explore communities, connect with expertise, and return to content after a live event. It also gives organizations a place to bring their programs and community activity together.</p><p>A visitor can browse an event, discover the organization or channel behind it, and explore related experts or recordings. For an organizer, the experience extends beyond the event listing into hosting and participation. For an expert, the product offers a way to make expertise discoverable and available through sessions. These connected journeys make RoundHere more than a calendar: discovery leads into interaction, and live participation can become content people revisit.</p><ol class="case-workflow case-workflow-four"><li><span aria-hidden="true">01</span><strong>Discover</strong><p>Events and experts</p></li><li><span aria-hidden="true">02</span><strong>Join</strong><p>Enter the live session</p></li><li><span aria-hidden="true">03</span><strong>Interact</strong><p>Video and conversations</p></li><li><span aria-hidden="true">04</span><strong>Replay</strong><p>Return to the content</p></li></ol></section>
-          <section class="case-section" id="challenge" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">02 /</span>The challenge</h2><p>Live experiences have a different engineering rhythm from ordinary page-based applications. A video session, a chat conversation, and a recording workflow all change while people are using them. The interface needs to reflect those changes, the backend must coordinate the corresponding application behavior, and the experience has to continue across the transition from a scheduled event to a live session and then to a replay.</p><p>My work focused on those connected features. It required moving between frontend components, application logic, real-time events, and third-party media integrations, rather than treating each screen as an isolated deliverable.</p></section>
-          <section class="case-section" id="contribution" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">03 /</span>My contribution</h2><p>As a Senior Full-Stack Engineer working through Embark, I made hands-on contributions across the Laravel backend and Vue-based interface. My core areas included real-time communication, the live video studio, chat, and event recording. I also integrated teammates’ work and regularly promoted application changes through the delivery process during the main period of my contribution.</p><p>In the live studio, I worked on the Vonage video integration and the controls that make a session usable: participant interactions, hand-raising, captions, and device controls. This connected the media provider’s capabilities with the application’s own event experience and interface.</p><p>For chat, I contributed conversation and thread functionality, reactions, pinned messages, attachments, search, and administrative tools. These features supported the ongoing interaction around a community, including the smaller exchanges that happen outside the main live session.</p></section>
-          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Technical decisions</h2><p>The real-time work used Laravel broadcasting and a socket-based layer to carry application updates into the frontend. I worked across both sides of that connection so that user actions and visible application state could participate in a coherent flow.</p><p>For recordings, I implemented work spanning scheduled tasks, queued processing, automatic event recording, and thumbnail generation. That connected the live-session lifecycle with the recorded-content experience. I also contributed to paid-session workflows and release integration, bringing together feature work that crossed multiple layers of the application.</p></section>
-          <section class="case-section" id="outcomes" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">05 /</span>Outcome</h2><div class="case-callout"><p>The work added and extended application functionality across live video, conversations, and recorded events. My contribution covered the path from participant-facing controls to the supporting backend behavior, with release integration alongside that feature work. It demonstrates hands-on ownership within an existing product, particularly where real-time interaction depends on coordinated frontend and backend development.</p></div><p>This case shows how I work across interfaces and services to deliver complete product behavior, while collaborating with other engineers on an application that continued to evolve beyond my individual contributions.</p></section>
-          <section class="case-section" id="stack" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">06 /</span>Relevant stack</h2><p>Laravel, Vue 3, Inertia, Tailwind CSS, Laravel Echo / Socket.IO, Vonage Video, FFmpeg, Redis / Horizon, and Stripe Connect.</p></section>
+          <section class="case-section" id="product" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">01 /</span>The product</h2>
+            <p>RoundHere brings events, experts and community channels together. Participants can discover sessions, join live discussions and return to watch recordings.</p>
+            <ol class="case-workflow case-workflow-four"><li><span aria-hidden="true">01</span><strong>Discover</strong><p>Events and experts</p></li><li><span aria-hidden="true">02</span><strong>Join</strong><p>Enter the live session</p></li><li><span aria-hidden="true">03</span><strong>Interact</strong><p>Video and conversations</p></li><li><span aria-hidden="true">04</span><strong>Replay</strong><p>Return to the content</p></li></ol>
+          </section>
+          <section class="case-section" id="challenge" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">02 /</span>The challenge</h2>
+            <p>A participant raising a hand or sending a message expects other people to see it during the session. A recording has a different timeline. It needs to start with the event and remain available for processing after the session ends.</p>
+          </section>
+          <section class="case-section" id="contribution" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">03 /</span>My contribution</h2>
+            <p>At Embark, I worked across Laravel and Vue on an existing product. In the live studio, I integrated Vonage Video controls for devices, captions and hand-raising. In chat, I worked on threads, reactions, pinned messages, attachments, search and admin tools.</p>
+            <p>I also contributed to paid sessions, integrated changes from other engineers and regularly promoted application updates for release.</p>
+          </section>
+          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Technical decisions</h2>
+            <p>I used Laravel broadcasting and a socket connection to deliver events to the Vue interface. I worked on both the backend events and the controls that reflected those changes during a session.</p>
+            <figure class="delivery-flow">
+              <figcaption>Live updates</figcaption>
+              <ol role="list">
+                <li><strong>Laravel</strong>Broadcast an event.</li>
+                <li><strong>Socket.IO</strong>Send the update to connected clients.</li>
+                <li><strong>Vue</strong>Refresh the session interface.</li>
+              </ol>
+            </figure>
+            <p>For replay, I used scheduled tasks and queued work to support automatic recording and thumbnail generation. That let us handle processing separately from the interaction taking place in the live studio.</p>
+            <figure class="delivery-flow">
+              <figcaption>Recording and replay</figcaption>
+              <ol role="list">
+                <li><strong>Schedule</strong>Start recording the event.</li>
+                <li><strong>Queue</strong>Process the recording and create a thumbnail.</li>
+                <li><strong>Replay</strong>Make the session available to revisit.</li>
+              </ol>
+            </figure>
+          </section>
+          <section class="case-section" id="outcomes" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">05 /</span>Outcome</h2>
+            <div class="case-callout"><p>Participants gained new ways to interact during a live session and in chat. Automatic recording and thumbnail generation carried that session into the replay experience.</p></div>
+            <a class="case-enquiry" href="mailto:ranausmannoman@gmail.com?subject=Discuss%20a%20real-time%20application">Discuss a real-time application <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+          </section>
+          <section class="case-section" id="stack" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">06 /</span>Relevant stack</h2><p>Laravel 11, Vue 3, Inertia, Tailwind CSS, Laravel Echo / Socket.IO, Vonage Video (OpenTok), FFmpeg, Redis / Horizon, and Stripe Connect.</p></section>
           <!-- case-copy:end -->
         </article>
       </div>
-        <section class="case-next case-contact-edge" aria-labelledby="case-next-title"><div class="case-container"><div class="case-next-heading"><h2 id="case-next-title">Explore another case study</h2><a class="text-link" href="../index.html#work">All selected work <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div><nav aria-label="Case studies"><ul class="case-next-grid"><li><a rel="next" aria-description="Next project" href="openvitals.html"><span>Ongoing product · Native SDK</span><strong><span class="arrow-tail">OpenVitals <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li><li><a rel="prev" aria-description="Previous project" href="quicktake-health.html"><span>Healthcare kiosk</span><strong>QuickTake <span class="arrow-tail">Health <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li><li><a href="makers-row.html"><span>Manufacturing marketplace</span><strong>Maker’s <span class="arrow-tail">Row <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li><li><a href="guestay.html"><span>Hospitality platform</span><strong><span class="arrow-tail">Guestay <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li><li><a href="roundhere.html" aria-current="page"><span>This case study</span><strong>RoundHere</strong></a></li></ul></nav></div></section>
+        <section class="case-next case-contact-edge" aria-labelledby="case-next-title"><div class="case-container"><div class="case-next-heading"><h2 id="case-next-title">Explore another case study</h2><a class="text-link" href="/#work">All selected work <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div><nav aria-label="Case studies"><ul class="case-next-grid">
+          <li><a href="makers-row.html"><span>Marketplace migration</span><strong>Maker’s Row</strong></a></li>
+          <li><a href="guestay.html"><span>Admin modernization</span><strong>Guestay</strong></a></li>
+          <li><a href="quicktake-health.html" rel="prev" aria-description="Previous project"><span>Kiosk delivery</span><strong>QuickTake Health</strong></a></li>
+          <li><a href="openvitals.html" rel="next" aria-description="Next project"><span>Research SDK in development</span><strong>OpenVitals</strong></a></li>
+        </ul></nav></div></section>
       </div>
     </div>
   </main>
-  <footer class="case-container case-footer"><p>© 2026 Rana Usman · Lahore, Pakistan</p><a href="mailto:ranausmannoman@gmail.com?subject=Project%20enquiry">Discuss a project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a><a href="../index.html">Back to portfolio</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></footer>
+  <footer class="case-container case-footer"><p>© 2026 Rana Usman · Lahore, Pakistan</p><a href="mailto:ranausmannoman@gmail.com?subject=Project%20enquiry">Discuss a project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a><a href="/#notes">Engineering notes</a><a href="/">Back to portfolio</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></footer>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,7 +198,7 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/case-studies/roundhere.html",
       "url": "https://ranausman.dev/case-studies/roundhere.html",
-      "name": "RoundHere case study — Rana Usman",
+      "name": "RoundHere — Live video, chat and recording | Rana Usman",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
       },
@@ -151,13 +207,15 @@
       },
       "breadcrumb": {
         "@id": "https://ranausman.dev/case-studies/roundhere.html#breadcrumb"
-      }
+      },
+      "description": "Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.",
+      "image": "https://ranausman.dev/assets/social/roundhere.png"
     },
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/roundhere.html#case-study",
-      "headline": "RoundHere",
-      "description": "Building the live interaction layer for events, experts, and communities.",
+      "headline": "RoundHere — Live video, chat and recording",
+      "description": "Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.",
       "author": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",
@@ -198,7 +256,8 @@
           "@id": "https://ranausman.dev/case-studies/roundhere.html#stack",
           "name": "Relevant stack"
         }
-      ]
+      ],
+      "image": "https://ranausman.dev/assets/social/roundhere.png"
     },
     {
       "@type": "BreadcrumbList",

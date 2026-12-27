@@ -5,30 +5,37 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="Canvas">
-  <title>OpenVitals — Camera-based physiological sensing | Rana Usman</title>
-  <meta name="description" content="OpenVitals is an ongoing camera-based physiological sensing SDK for wellness and research: one C++ engine, five platform targets, local processing, and quality-aware results.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>OpenVitals — Camera sensing SDK in C++ | Rana Usman</title>
+  <meta name="description" content="Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.">
   <link rel="canonical" href="https://ranausman.dev/case-studies/openvitals.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
-  <meta property="og:title" content="OpenVitals — Everyday cameras, physiological insight">
-  <meta property="og:description" content="An ongoing product exploring contactless sensing infrastructure for wellness and research. Product direction, SDK architecture, and AI-assisted engineering by Rana Usman.">
+  <meta property="og:title" content="OpenVitals — Camera sensing SDK in C++">
+  <meta property="og:description" content="Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.">
   <meta property="og:url" content="https://ranausman.dev/case-studies/openvitals.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="OpenVitals — Everyday cameras, physiological insight">
-  <meta name="twitter:description" content="A camera-based physiological sensing SDK with a shared native core, local processing, and quality-aware research assessments.">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/openvitals.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenVitals. A camera-based sensing SDK in development with a shared C++ engine. By Rana Usman.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenVitals — Camera sensing SDK in C++">
+  <meta name="twitter:description" content="Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/openvitals.png">
+  <meta name="twitter:image:alt" content="OpenVitals. A camera-based sensing SDK in development with a shared C++ engine. By Rana Usman.">
   <link rel="icon" href="../assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
-  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-x1-plex1">
+  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-x1-etch1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-x1-plex1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
-  <script src="/motherboard/finish.js?v=ru-x1-b5" blocking="render"></script>
-  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-ui4">
-  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-b8">
-  <link rel="stylesheet" href="/motherboard/openvitals.css?v=ru-x1-ui4">
-  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-ui4">
-  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-vomero1">
-  <script src="/motherboard/site.js?v=ru-x1-vomero1" defer></script>
+  <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
+  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-metal1">
+  <link rel="stylesheet" href="/motherboard/openvitals.css?v=ru-x1-work1">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
+  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
+  <script src="/motherboard/site.js?v=ru-x1-etch1" defer></script>
 </head>
 <body class="case-page case-openvitals">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -80,9 +87,15 @@
 </svg>
   <a class="skip" href="#main">Skip to case study</a>
   <svg class="library" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="steel" x2=".8" y2="1" gradientUnits="objectBoundingBox">
-      <stop class="metal-light" /><stop offset=".43" class="metal-light" /><stop offset=".46" class="metal-mid" /><stop offset="1" class="metal-light" /></linearGradient>
-    <linearGradient id="lid" x2="1" y2=".8"><stop class="mask-stop" /><stop offset=".65" class="metal-light" /><stop offset="1" class="mask-stop" /></linearGradient>
+    <linearGradient id="steel" x2=".95" y2=".86">
+      <stop class="metal-mid"/><stop offset=".25" class="metal-light"/>
+      <stop offset=".36" class="metal-glint"/><stop offset=".42" class="metal-mid"/>
+      <stop offset=".69" class="metal-light"/><stop offset=".87" class="metal-edge"/><stop offset="1" class="metal-mid"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".94" y2=".48">
+      <stop class="metal-light"/><stop offset=".18" class="lid-sheen"/><stop offset=".27" class="metal-light"/>
+      <stop offset=".57" class="mask-stop"/><stop offset=".86" class="metal-light"/><stop offset="1" class="lid-sheen"/>
+    </linearGradient>
     <pattern id="fingers" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="2" height="6" class="pad" /></pattern>
     <pattern id="pins" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" class="black" /><circle cx="1.5" cy="1.5" r=".65" class="silver" /></pattern>
     <pattern id="bars" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0V12 M2 0V12 M6 0V12 M10 0V12" class="bar-line" /><path d="M4 0V12 M8 0V12" class="bar-heavy" /></pattern>
@@ -91,32 +104,36 @@
   <g class="etched-traces" transform="translate(40 0)"><path d="M-200 43H116l24-24h175l23 23h46l18-18h94l15 15h100m-811 9H118l24-24h170l23 23h52l18-18h90l15 15h101 M635 3v17l17 17h88l20 20h125l28-28h206l21 21h340m-843-50v16l17 17h88l20 20h120l28-28h211l21 21h337"/></g>
   <g class="etched-parts" transform="translate(40 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
 </svg><div class="mast-inner">
-  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
-  <nav class="head-links" aria-label="Main navigation"><a href="../index.html#work">Selected work</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/#contact">Contact</a></nav>
   <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>01</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="../index.html#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="../index.html#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="../index.html#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="../index.html#si-workflows"><span>04</span>SI & workflows</a></li><li><a data-chapter="vrm" href="../index.html#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="../index.html#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="../index.html#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="../index.html#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="../index.html#contact"><span>09</span>Contact</a></li></ol></nav>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/#notes"><span>+</span>Engineering notes</a></li></ol></nav>
   </details>
-  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="false" hidden type="button">
+  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
     <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
   </button></div>
 </div></header>
 
   <main data-board-chapter="pcie" id="main" tabindex="-1">
     <div class="case-container case-pcb" id="neural-network">
-      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">OpenVitals</span></nav>
+      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">OpenVitals</span></nav>
       <div class="case-card-shell">
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
-        <a href="../index.html#work"><span class="ui-arrow arrow-left" aria-hidden="true">←</span> Back to work</a>
-        <a class="case-public-link" href="../index.html#contact">Discuss the product <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+        <a href="/#work"><span class="ui-arrow arrow-left" aria-hidden="true">←</span> Back to work</a>
+        <a class="case-public-link" href="/#contact">Discuss the product <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
-              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-0" x="2" y="2"/></svg><p class="case-eyebrow">Computer vision meets physiological sensing</p><h1 class="case-title" id="case-title">OpenVitals</h1><p class="case-status"><strong>Ongoing product · Wellness &amp; research</strong>Product direction, SDK architecture, and AI-assisted engineering</p></div><div class="case-hero-detail"><p class="ov-headline">What if the next sensing interface was already in your camera?</p>
-            <p class="case-lead">OpenVitals transforms subtle changes in facial colour into pulse signals that applications can use. It combines classical signal processing, native performance, and local model inference in an SDK spanning iOS, Android, macOS, Windows, and Linux.</p>
-            <p class="ov-secondary">Everyday hardware. Local processing. One shared engine.</p>
-
-            <a class="text-link case-hero-action" href="#architecture">Explore the technology <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div></div>
+              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-0" x="2" y="2"/></svg><p class="case-eyebrow">Camera sensing / SDK architecture</p>
+                  <h1 class="case-title" id="case-title">OpenVitals</h1>
+                  <p class="case-status"><strong>Product direction and SDK architecture</strong>In development · Wellness &amp; research</p>
+                </div>
+                <div class="case-hero-detail">
+                  <p class="case-lead">I’m building a camera-based sensing SDK with one C++ engine targeting five platforms. It processes frames locally and reports signal quality alongside pulse estimates.</p>
+                  <a class="text-link case-hero-action" href="#architecture">Explore the SDK architecture <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
+                </div>
+              </div>
               <figure class="project-visual case-figure openvitals">
             <div class="signal-diagram" role="group" aria-label="A conceptual face region connects to an illustrative pulse waveform, a shared native engine, and five platform targets."><p class="signal-heading">CAMERA <span class="ui-arrow arrow-right">→</span> SIGNAL <span class="ui-arrow arrow-right">→</span> INSIGHT</p><div class="signal-panels"><div><svg aria-hidden="true" viewBox="56 105 233 212" class="face-regions"><path d="M66 134V112H88M258 112H280V134M280 288V310H258M88 310H66V288"/><path d="M173 129C132 129 115 159 118 197L123 240C126 274 149 298 173 298C197 298 220 274 223 240L228 197C231 159 214 129 173 129Z"/><path d="M131 198C140 192 149 192 155 197M191 197C199 192 208 192 216 198M171 201L163 230H177M152 257C166 264 181 264 194 257"/><rect x="139" y="151" width="68" height="24" rx="5"/><rect x="128" y="215" width="24" height="28" rx="5"/><rect x="194" y="215" width="24" height="28" rx="5"/></svg><strong>Facial colour regions</strong></div><div><b>A tiny signal. A useful interface.</b><svg aria-hidden="true" class="signal-line" viewBox="350 144 318 125"><path d="M358 165H660M358 207H660M358 249H660M402 144V260M466 144V260M530 144V260M594 144V260"/><path d="M358 223C370 223 371 211 381 211S395 231 405 231S415 217 421 212C429 207 428 172 439 166C449 158 448 210 458 219C469 228 475 212 484 214C493 216 493 230 504 230S516 208 524 208C532 208 533 169 544 165C555 162 551 213 564 219C575 225 578 213 588 215C598 217 599 230 609 230S623 208 630 207C637 205 638 175 646 167C651 161 655 169 660 182"/></svg><strong>Illustrative signal</strong><span>Quality · Readiness · Source timing</span></div></div><p class="engine-note">One shared native engine</p><ul><li>iOS</li><li>Android</li><li>macOS</li><li>Windows</li><li>Linux</li></ul></div>
             <figcaption class="case-figure-caption"><span>Concept illustration · Illustrative signal</span></figcaption>
@@ -150,24 +167,20 @@
         </aside>
         <article id="case-study" class="case-article" aria-label="OpenVitals case study">
           <section class="case-section" id="idea" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">01 /</span>A different way to see a camera.</h2>
-            <p>A camera usually captures what a person looks like. OpenVitals explores a more powerful possibility: using the same stream of pixels to reveal the tiny colour changes associated with blood flow beneath the skin.</p>
-            <p>Those changes are too subtle to judge by eye. The SDK extracts them from facial regions, reconstructs a pulse waveform, evaluates its quality, and returns structured estimates to the host application. This technique is called remote photoplethysmography, or rPPG.</p>
-            <p>The idea is a shift from a specialised sensing interaction to a software capability built around familiar hardware. The camera-pulse path uses an ordinary camera; the SDK makes that signal accessible to application developers through a consistent interface.</p>
-            <p>OpenVitals brings this idea beyond a single demo. Its portable C++ core connects to Swift, Kotlin, and Python, alongside direct C and C++ integrations. Around that core sit dedicated research assessment paths, local model runtimes, and tools for recording and comparing scalar results.</p>
-            <div class="case-callout"><p>Capture locally, process locally, and integrate physiological insight into the application’s own experience.</p></div>
-            <h3>Existing hardware, a new purpose</h3>
-            <p>OpenVitals looks for a physiological signal inside camera frames already available to an application. The opportunity is to extend the usefulness of laptops and phones through software, bringing contactless pulse sensing into familiar interfaces.</p>
+            <h2><span class="case-chapter" aria-hidden="true">01 /</span>Estimating pulse from camera frames</h2>
+            <p>OpenVitals looks for small changes in facial skin colour associated with blood flow. This technique is called remote photoplethysmography, or rPPG.</p>
+            <p>The SDK reconstructs a pulse waveform from those changes, checks its quality and returns structured estimates to the host application. The host controls camera access and decides what to show when the signal is too weak.</p>
+            <div class="case-callout"><p>OpenVitals is in development for wellness and research. The platform and model counts describe the architecture. They do not establish measurement accuracy or clinical validity.</p></div>
             <h3>Reusable across applications</h3>
-            <p>A shared native engine provides the processing foundation across five platform targets. Developers integrate through the language and packaging conventions of their application: Swift Package Manager for Apple platforms, Kotlin and JNI for Android, CMake for native desktop applications, and Python for analysis and evaluation.</p>
+            <p>A shared native engine provides the processing foundation across five platform targets. Developers use Swift Package Manager for Apple platforms, Kotlin and JNI for Android, CMake for native desktop applications, and Python for analysis and evaluation.</p>
             <h3>Processing stays close to the person</h3>
-            <p>The sensing engine and model inference run locally. The core processes frames in memory without recording or uploading them. Host applications control camera permissions and presentation; research exports are deliberate actions. This architecture supports private, responsive experiences without making cloud inference part of the sensing loop.</p>
+            <p>The core processes frames in memory without recording or uploading them. The sensing engine and model inference run locally. Exporting research data requires a deliberate action.</p>
             <h3>Signal quality is part of the product</h3>
-            <p>A number is useful only when its source is understood. OpenVitals carries readiness, source timing, and quality information alongside its estimates. Applications can distinguish warm-up, motion, missing faces, irregular sampling, and usable signal states instead of treating every frame as a measurement.</p>
+            <p>A number is useful only when its source is understood. OpenVitals carries readiness, source timing, and quality information alongside its estimates. Applications can check for warm-up, motion, missing faces and irregular sampling before displaying an estimate.</p>
           </section>
 
           <section class="case-section" id="capabilities" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">02 /</span>From pixels to an application capability.</h2>
+            <h2><span class="case-chapter" aria-hidden="true">02 /</span>What the SDK can do</h2>
             <ol class="ov-feature-grid">
               <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">01</span><h3>Contactless pulse sensing</h3><p>Extract a camera-pulse waveform from subtle facial colour changes using POS, CHROM, and GREEN processing paths.</p></li>
               <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">02</span><h3>A broader assessment framework</h3><p>Connect pulse analysis with experimental variability, breathing, stress-index, and dedicated model-based research assessments.</p></li>
@@ -179,8 +192,8 @@
           </section>
 
           <section class="case-section" id="architecture" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">03 /</span>One core. Explicit processing paths.</h2>
-            <p>Capture, signal processing, research assessments, and presentation have distinct responsibilities. The camera-pulse pipeline and dedicated research paths retain their own spatial and temporal input requirements, then return a consistent structured result.</p>
+            <h2><span class="case-chapter" aria-hidden="true">03 /</span>How the native core handles different inputs</h2>
+            <p>Pulse analysis and model-based assessments use different inputs. Both return results in a common format, so the host application can check timing, units and signal quality.</p>
             <figure class="ov-architecture" aria-labelledby="ov-architecture-caption">
               <div class="ov-paths">
                 <div class="ov-path">
@@ -204,28 +217,28 @@
               </div>
               <div class="ov-node ov-output"><strong>Structured results</strong><p>Readiness · Units · Source timing · Quality · Provenance</p></div>
               <div class="ov-integrations">Swift / Kotlin / C and C++ / Python integrations</div>
-              <figcaption id="ov-architecture-caption">Architecture overview. Research paths use their own required inputs; an ordinary heart-rate waveform does not feed every model.</figcaption>
+              <figcaption id="ov-architecture-caption">Each research path requires its own inputs. A heart-rate waveform alone cannot supply every model.</figcaption>
             </figure>
           </section>
 
           <section class="case-section" id="engineering" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">04 /</span>The engineering behind the signal.</h2>
-            <h3>Building an engine instead of a one-off camera demo</h3>
-            <p>The architectural challenge was to make camera sensing reusable across very different application environments. OpenVitals separates capture, signal processing, research assessments, and presentation. Applications retain control of their camera and UI, while the native core accepts explicit pixel layouts, row strides, face geometry, and monotonic timestamps.</p>
+            <h2><span class="case-chapter" aria-hidden="true">04 /</span>The engineering behind the signal</h2>
+            <h3>Sharing the engine across platforms</h3>
+            <p>Each application controls its camera and interface. The native core receives the pixel layout, row stride, face geometry and monotonic timestamp with each frame.</p>
             <p>A C++17 core exposed through a versioned C ABI provides a common integration boundary. Swift and Kotlin wrappers manage application-facing types and engine lifetime. Python adds an independent processing pipeline, a native bridge, command-line tools, and repeatable offline evaluation.</p>
             <h3>Making time part of the signal</h3>
             <p>Camera frame rates are not perfectly regular. A stream requested at 30 frames per second can arrive at a different cadence, and processing pressure can introduce gaps. OpenVitals uses observed timestamps, bounded interpolation, and source-density checks so the processing grid stays connected to real camera observations.</p>
             <p>Each output uses its own analysis window. This keeps a longer breathing or variability calculation from changing how the heart-rate signal is conditioned. Source timing and freshness remain attached to derived results as they move through the assessment pipeline.</p>
             <h3>Finding a tiny signal inside a moving image</h3>
             <p>Pulse-related colour variation shares the image with much stronger effects from motion, exposure, lighting, and facial-region selection. The pipeline combines region sampling, colour projections, filtering, spectral analysis, and harmonic checks to identify candidate pulse rhythms.</p>
-            <p>The investigation also exposed how acquisition choices affect output: preserving camera timestamps, managing browser backpressure, and comparing wider skin regions helped move Mac webcam testing from missing readings to recurring live pulse estimates. Deterministic replay and synthetic positive and negative controls made these changes inspectable and repeatable.</p>
-            <h3>Designing the evidence alongside the SDK</h3>
+            <p>In Mac webcam tests, preserving camera timestamps, managing browser backpressure and comparing wider skin regions helped the SDK return recurring pulse estimates. I could replay a session and check the changes against synthetic controls. Assessing the accuracy of those estimates requires an independent reference.</p>
+            <h3>Checking estimates against reference data</h3>
             <p>OpenVitals includes tools for exploring where an estimate came from. Shared scalar records carry units, readiness, source times, and provenance across language boundaries. An offline review flow supports importing reference data and comparing aligned observations.</p>
-            <p>The repository also includes automated checks for numerical behaviour, C ABI contracts, lifecycle handling, concurrency, model execution, and memory safety. This makes the evaluation workflow part of the engineering product rather than an afterthought.</p>
+            <p>The repository also includes automated checks for numerical behaviour, C ABI contracts, lifecycle handling, concurrency, model execution, and memory safety.</p>
           </section>
 
           <section class="case-section" id="assessments" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">05 /</span>A wider research framework.</h2>
+            <h2><span class="case-chapter" aria-hidden="true">05 /</span>Research assessments and their limits</h2>
             <p>Camera-pulse estimates, dedicated model-based research assessments, and derived indicators serve different purposes. Their inputs and interpretation stay distinct within the SDK.</p>
             <details class="ov-assessments">
               <summary>A framework for 12 assessment categories</summary>
@@ -243,19 +256,19 @@
                 <div><dt>Pulse respiration quotient</dt><dd>The relationship between available heart-rate and respiratory-rate estimates.</dd></div>
                 <div><dt>Wellness indicators</dt><dd>Six configured research mappings for activity, sleep, equilibrium, metabolism, health, and relaxation.</dd></div>
               </dl>
-              <p class="ov-assessment-note">These categories have distinct input contracts. They represent assessment breadth, rather than twelve direct measurements from one camera waveform. Some derived scores also require profile data or external inputs.</p>
+              <p class="ov-assessment-note">Each category has its own input requirements. Some derived scores depend on profile data or external inputs beyond the camera waveform.</p>
             </details>
           </section>
 
           <section class="case-section" id="contribution" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">06 /</span>Connecting the product and the engineering.</h2>
-            <p>I lead OpenVitals’ product direction, architecture, and AI-assisted engineering, connecting the signal-processing engine, native platform integrations, research workflows, and evaluation tools into a coherent SDK. The work combines systems engineering with practical camera investigation: turning an interesting sensing technique into a foundation other developers can integrate.</p>
+            <h2><span class="case-chapter" aria-hidden="true">06 /</span>My contribution</h2>
+            <p>I lead the product, design the SDK architecture and direct AI-assisted engineering. My work connects the native signal engine to platform integrations and the tools developers use to evaluate signal quality.</p>
             <p>The SDK integrates third-party pretrained models. The OpenVitals source and bundled weights have separate ownership and terms.</p>
-            <a class="button button-primary ov-contact" href="../index.html#contact">Discuss the product <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+            <a class="case-enquiry" href="mailto:ranausmannoman@gmail.com?subject=Discuss%20the%20OpenVitals%20SDK">Discuss the OpenVitals SDK <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
           </section>
 
           <section class="case-section" id="stack" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">07 /</span>From native code to evaluation.</h2>
+            <h2><span class="case-chapter" aria-hidden="true">07 /</span>Technology stack</h2>
             <dl class="ov-stack">
               <div><dt>Portable processing</dt><dd><ul class="ov-chip-list" role="list"><li><span class="ov-chip">C++17</span><span class="ov-comma">, </span></li><li><span class="ov-chip">versioned C ABI</span><span class="ov-comma">, </span></li><li><span class="ov-chip">CMake</span></li></ul></dd></div>
               <div><dt>Signal analysis</dt><dd><ul class="ov-chip-list" role="list"><li><span class="ov-chip">rPPG</span><span class="ov-comma">, </span></li><li><span class="ov-chip">POS</span><span class="ov-comma">, </span></li><li><span class="ov-chip">CHROM</span><span class="ov-comma">, </span></li><li><span class="ov-chip">GREEN</span><span class="ov-comma">, </span></li><li><span class="ov-chip">filtering</span><span class="ov-comma">, </span></li><li><span class="ov-chip">spectral analysis</span><span class="ov-comma">, </span></li><li><span class="ov-chip">pulse-interval analysis</span></li></ul></dd></div>
@@ -271,20 +284,19 @@
       </div>
         <section class="case-next case-contact-edge" aria-labelledby="case-next-title">
       <div class="case-container">
-        <div class="case-next-heading"><h2 id="case-next-title">Explore another case study</h2><a class="text-link" href="../index.html#work">All selected work <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
+        <div class="case-next-heading"><h2 id="case-next-title">Explore another case study</h2><a class="text-link" href="/#work">All selected work <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
         <nav aria-label="Case studies"><ul class="case-next-grid">
-          <li><a href="openvitals.html" aria-current="page"><span>This case study · Ongoing product</span><strong>OpenVitals</strong></a></li>
-          <li><a rel="next" aria-description="Next project" href="makers-row.html"><span>Marketplace modernization</span><strong>Maker’s <span class="arrow-tail">Row <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li>
-          <li><a href="guestay.html"><span>Hospitality platform</span><strong><span class="arrow-tail">Guestay <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li>
-          <li><a href="quicktake-health.html"><span>Healthcare kiosk</span><strong>QuickTake <span class="arrow-tail">Health <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li>
-          <li><a rel="prev" aria-description="Previous project" href="roundhere.html"><span>Events &amp; communities</span><strong><span class="arrow-tail">RoundHere <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li>
+          <li><a href="makers-row.html" rel="next" aria-description="Next project"><span>Marketplace migration</span><strong>Maker’s Row</strong></a></li>
+          <li><a href="guestay.html"><span>Admin modernization</span><strong>Guestay</strong></a></li>
+          <li><a href="quicktake-health.html"><span>Kiosk delivery</span><strong>QuickTake Health</strong></a></li>
+          <li><a href="roundhere.html" rel="prev" aria-description="Previous project"><span>Real-time events</span><strong>RoundHere</strong></a></li>
         </ul></nav>
       </div>
     </section>
       </div>
     </div>
   </main>
-  <footer class="case-container case-footer"><p>© 2026 Rana Usman · Lahore, Pakistan</p><a href="mailto:ranausmannoman@gmail.com?subject=Project%20enquiry">Discuss a project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a><a href="../index.html">Back to portfolio</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></footer>
+  <footer class="case-container case-footer"><p>© 2026 Rana Usman · Lahore, Pakistan</p><a href="mailto:ranausmannoman@gmail.com?subject=Project%20enquiry">Discuss a project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a><a href="/#notes">Engineering notes</a><a href="/">Back to portfolio</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></footer>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -293,7 +305,7 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/case-studies/openvitals.html",
       "url": "https://ranausman.dev/case-studies/openvitals.html",
-      "name": "OpenVitals — Camera-based physiological sensing | Rana Usman",
+      "name": "OpenVitals — Camera sensing SDK in C++ | Rana Usman",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
       },
@@ -302,13 +314,15 @@
       },
       "breadcrumb": {
         "@id": "https://ranausman.dev/case-studies/openvitals.html#breadcrumb"
-      }
+      },
+      "description": "Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.",
+      "image": "https://ranausman.dev/assets/social/openvitals.png"
     },
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/openvitals.html#case-study",
-      "headline": "OpenVitals",
-      "description": "OpenVitals transforms subtle changes in facial colour into pulse signals that applications can use. It combines classical signal processing, native performance, and local model inference in an SDK spanning iOS, Android, macOS, Windows, and Linux.",
+      "headline": "OpenVitals — Camera sensing SDK in C++",
+      "description": "Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.",
       "author": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",
@@ -322,39 +336,40 @@
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#idea",
-          "name": "A different way to see a camera."
+          "name": "Estimating pulse from camera frames"
         },
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#capabilities",
-          "name": "From pixels to an application capability."
+          "name": "What the SDK can do"
         },
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#architecture",
-          "name": "One core. Explicit processing paths."
+          "name": "How the native core handles different inputs"
         },
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#engineering",
-          "name": "The engineering behind the signal."
+          "name": "The engineering behind the signal"
         },
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#assessments",
-          "name": "A wider research framework."
+          "name": "Research assessments and their limits"
         },
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#contribution",
-          "name": "Connecting the product and the engineering."
+          "name": "My contribution"
         },
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#stack",
-          "name": "From native code to evaluation."
+          "name": "Technology stack"
         }
-      ]
+      ],
+      "image": "https://ranausman.dev/assets/social/openvitals.png"
     },
     {
       "@type": "BreadcrumbList",

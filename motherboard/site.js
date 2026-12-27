@@ -96,17 +96,20 @@
   const menu = document.querySelector('.navigator');
   const chapters = [...menu.querySelectorAll('[data-chapter]')];
   const digits = document.querySelectorAll('[data-debug]');
-  const sections = [...document.querySelectorAll('main section[data-unit]')];
+  const sections = [...document.querySelectorAll('main section[data-unit], main #notes')];
+  const notesLink = menu.querySelector('a[href="#notes"]');
   const contents = [...document.querySelectorAll('.case-toc a[href^="#"]')];
   const motionButton = document.querySelector('#motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fault = document.body.classList.contains('fault-page');
-  let paused = false;
+  const routes = board?.querySelectorAll('[data-route]');
+  const parts = board?.querySelectorAll('[data-part]');
+  const devices = board?.querySelectorAll('.hardware > use');
+  let paused = document.documentElement.classList.contains('motion-off');
   let current = 'pcie';
   let hover = '';
   let focus = '';
   let frame = 0;
-  try { paused = localStorage.getItem('ru-x1-motion') === 'pause'; } catch { /* Local preference only. */ }
 
   function motionState() {
     const off = paused || reduced.matches;
@@ -125,43 +128,77 @@
     motionState();
   });
 
-  // Keep the CPU-first cropped view in the same reading and keyboard order.
-  const drawing = board?.closest('.drawing');
-  const intro = drawing?.parentElement.querySelector('.hero-copy');
-  if (intro && drawing) {
-    const landscape = matchMedia('(max-height: 27em) and (orientation: landscape)');
-    const arrangeHero = () => {
-      const first = landscape.matches ? drawing : intro;
-      const second = landscape.matches ? intro : drawing;
-      if (first.nextElementSibling === second) return;
-      const active = document.activeElement;
-      if (first.parentElement.moveBefore) first.parentElement.moveBefore(first, second);
-      else {
-        second.before(first);
-        if (first.contains(active)) active.focus({preventScroll: true});
-      }
+  // Keep the mobile disclosure out of the desktop layout, even after a resize.
+  const boardToggle = document.querySelector('.board-trigger');
+  if (board && boardToggle) {
+    const compactBoard = matchMedia('(max-width: 52em), (max-aspect-ratio: 1/1)');
+    const syncToggle = () => { boardToggle.hidden = !compactBoard.matches; };
+    const setOpen = open => {
+      boardToggle.setAttribute('aria-expanded', String(open));
+      boardToggle.querySelector('strong').textContent = open ? 'Close the board' : 'Explore the board';
+      queueLocate();
     };
-    arrangeHero();
-    landscape.addEventListener('change', arrangeHero);
+    syncToggle();
+    compactBoard.addEventListener('change', syncToggle);
+    boardToggle.addEventListener('click', () => setOpen(boardToggle.getAttribute('aria-expanded') !== 'true'));
+    boardToggle.parentElement.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !boardToggle.offsetWidth) return;
+      setOpen(false);
+      boardToggle.focus();
+    });
+  }
+
+  const copyEmail = document.querySelector('.copy-email');
+  if (copyEmail && navigator.clipboard?.writeText) {
+    const email = document.querySelector('#contact-email').getAttribute('href').slice('mailto:'.length);
+    const status = document.querySelector('#copy-status');
+    let resetLabel;
+    copyEmail.hidden = false;
+    copyEmail.addEventListener('click', async () => {
+      clearTimeout(resetLabel);
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmail.textContent = 'Copied';
+        status.textContent = 'Email address copied.';
+      } catch {
+        copyEmail.textContent = 'Select the email address to copy it';
+        status.textContent = 'Could not copy automatically. Select the email address to copy it.';
+      }
+      resetLabel = setTimeout(() => {
+        copyEmail.textContent = 'Copy email';
+        status.textContent = '';
+      }, 3000);
+    });
   }
 
   function show() {
-    const part = focus || hover || current;
+    const part = hover || focus || current;
     const index = fault ? -1 : chapters.findIndex(a => a.dataset.chapter === current);
     menu.dataset.active = fault ? '' : current;
     chapters.forEach((a,i) => i === index ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
-    if (!fault) digits.forEach(digit => digit.textContent = String(index + 1).padStart(2,'0'));
+    if (current === 'notes') notesLink?.setAttribute('aria-current', 'location');
+    else notesLink?.removeAttribute('aria-current');
+    if (!fault) digits.forEach(digit => digit.textContent = current === 'notes' ? '++' : String(index + 1).padStart(2,'0'));
     if (board) {
       board.dataset.active = part;
-      board.querySelectorAll('[data-route]').forEach(bus => bus.classList.toggle('live',bus.dataset.route === part));
-      const idx = [...board.querySelectorAll('[data-part]')].findIndex(a => a.dataset.part === part);
-      board.querySelectorAll('.station').forEach((li,i) => li.classList.toggle('feeding', idx >= 0 && i <= idx && !!(hover || focus)));
+      // Only an explicit interaction sends a signal. Idle CPU selection stays still.
+      const probing = Boolean(hover || focus);
+      const outgoing = probing && part === 'cpu';
+      routes.forEach(bus => {
+        const selected = bus.dataset.route === part;
+        const fromCPU = outgoing && ['pcie', 'io', 'dimm', 'tpm'].includes(bus.dataset.route);
+        bus.classList.toggle('live', selected || fromCPU);
+        bus.classList.toggle('sending', probing && selected);
+        bus.classList.toggle('outgoing', fromCPU);
+      });
+      parts.forEach(a => a.classList.toggle('feeding', probing && a.dataset.part === part));
+      devices.forEach(device => device.classList.toggle('feeding', probing && device.getAttribute('href') === '#p-' + part));
     }
   }
-  board?.querySelectorAll('[data-part]').forEach(a => {
+  parts?.forEach(a => {
     a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') {hover = a.dataset.part; show();} });
     a.addEventListener('pointerleave', () => {hover = ''; show();});
-    a.addEventListener('focus', () => {focus = a.dataset.part; show();});
+    a.addEventListener('focus', () => {hover = ''; focus = a.dataset.part; show();});
     a.addEventListener('blur', () => {focus = ''; show();});
   });
   function locate() {
@@ -169,7 +206,8 @@
     const mark = Math.min(innerHeight*.36, 260) + document.querySelector('.mast').offsetHeight;
     if (sections.length) {
       const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
-      current = atEnd ? sections.at(-1).dataset.unit : sections.filter(s => s.getBoundingClientRect().top <= mark).at(-1)?.dataset.unit || 'cpu';
+      const active = atEnd ? sections.at(-1) : sections.filter(s => s.getBoundingClientRect().top <= mark).at(-1);
+      current = active?.dataset.unit || active?.id || 'cpu';
     }
     if (contents.length) {
       const active = contents.filter(a => document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top <= mark).at(-1);

@@ -56,7 +56,7 @@
   .board .st-cpu .cpu-face { width: 67%; }
 
   .assembly > .wrap { padding-inline: 3vw; }
-  .chapter-intro, .project-list, .seated-card, .book-list, .fitness-grid,
+  .chapter-intro, .book-list, .fitness-grid,
   .security-lead, .security-principles, .process-list, .service-list, .si-offer-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -68,14 +68,14 @@
   .chapter-intro .component-plate::after { display: none; }
   .security-principles li { grid-template-columns: minmax(0, 1fr); }
   .fitness-practices li { display: block; }
-  .project-actions a, .project-copy .slot-name, .io-port { min-width: 0; max-width: 100%; }
+  .io-port { min-width: 0; max-width: 100%; }
 }
 
-/* Give justified prose room inside the nested hardware panels on small phones. */
+/* Give prose room inside the nested hardware panels on small phones. */
 @media screen and (max-width: 23em) {
   .page, .assembly, .case-pcb { --gutter: 2.5vw; }
   .assembly > .wrap { padding-inline: 1.5vw; }
-  .seated-card, .service, .si-offer, .security-principles li,
+  .service, .si-offer, .security-principles li,
   .process-list li, .ov-feature, .case-content-layout, .boot-log li,
   .education-list li { padding-inline: 2vw; }
   .security-principles li { column-gap: .45rem; }

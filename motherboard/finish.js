@@ -3,9 +3,12 @@
   const root = document.documentElement;
   const key = 'ru-x1-finish';
   const chrome = document.querySelector('meta[name="theme-color"]');
-  let finish = 'light';
+  const finishFor = value => value === 'light' ? 'light' : 'dark';
+  let finish = 'dark';
+  if (location.hash) root.classList.add('fragment-entry');
   try {
-    finish = localStorage.getItem(key) === 'dark' ? 'dark' : 'light';
+    finish = finishFor(localStorage.getItem(key));
+    root.classList.toggle('motion-off', localStorage.getItem('ru-x1-motion') === 'pause');
   } catch { /* An unavailable store still permits switching this document. */ }
 
   function apply(value, fade = false) {
@@ -27,7 +30,7 @@
   // Storage events also cover a removed preference or localStorage.clear().
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) {
-      apply(event.newValue === 'dark' ? 'dark' : 'light', true);
+      apply(finishFor(event.newValue), true);
     }
   });
   document.addEventListener('DOMContentLoaded', () => {

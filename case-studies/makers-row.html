@@ -5,27 +5,36 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="Canvas">
-  <title>Maker’s Row case study — Rana Usman</title>
-  <meta name="description" content="Laravel marketplace modernization and AWS production migration. Senior Full-Stack Engineer · Past contract through Embark · started September 2024.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Maker’s Row — Marketplace upgrade and AWS migration | Rana Usman</title>
+  <meta name="description" content="Rana Usman led the October 2026 production rollout of the Maker’s Row platform upgrade, including migration rehearsals and record checks on AWS.">
   <link rel="canonical" href="https://ranausman.dev/case-studies/makers-row.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
-  <meta property="og:title" content="Maker’s Row — Marketplace modernization and production migration">
-  <meta property="og:description" content="Revamped platform · Production rollout, October 2026 · Full-stack features, release integration and migration leadership">
+  <meta property="og:title" content="Maker’s Row — Marketplace upgrade and AWS migration">
+  <meta property="og:description" content="Rana Usman led the October 2026 production rollout of the Maker’s Row platform upgrade, including migration rehearsals and record checks on AWS.">
   <meta property="og:url" content="https://ranausman.dev/case-studies/makers-row.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/makers-row.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Maker’s Row. Upgrading a marketplace and leading its AWS migration. By Rana Usman.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maker’s Row — Marketplace upgrade and AWS migration">
+  <meta name="twitter:description" content="Rana Usman led the October 2026 production rollout of the Maker’s Row platform upgrade, including migration rehearsals and record checks on AWS.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/makers-row.png">
+  <meta name="twitter:image:alt" content="Maker’s Row. Upgrading a marketplace and leading its AWS migration. By Rana Usman.">
   <link rel="icon" href="../assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
-  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-x1-plex1">
+  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-x1-etch1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-x1-plex1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
-  <script src="/motherboard/finish.js?v=ru-x1-b5" blocking="render"></script>
-  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-ui4">
-  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-b8">
-  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-ui4">
-  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-vomero1">
-  <script src="/motherboard/site.js?v=ru-x1-vomero1" defer></script>
+  <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
+  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-metal1">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
+  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
+  <script src="/motherboard/site.js?v=ru-x1-etch1" defer></script>
 </head>
 <body class="case-page case-marketplace">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -73,9 +82,15 @@
 </svg>
   <a class="skip" href="#main">Skip to case study</a>
   <svg class="library" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="steel" x2=".8" y2="1" gradientUnits="objectBoundingBox">
-      <stop class="metal-light" /><stop offset=".43" class="metal-light" /><stop offset=".46" class="metal-mid" /><stop offset="1" class="metal-light" /></linearGradient>
-    <linearGradient id="lid" x2="1" y2=".8"><stop class="mask-stop" /><stop offset=".65" class="metal-light" /><stop offset="1" class="mask-stop" /></linearGradient>
+    <linearGradient id="steel" x2=".95" y2=".86">
+      <stop class="metal-mid"/><stop offset=".25" class="metal-light"/>
+      <stop offset=".36" class="metal-glint"/><stop offset=".42" class="metal-mid"/>
+      <stop offset=".69" class="metal-light"/><stop offset=".87" class="metal-edge"/><stop offset="1" class="metal-mid"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".94" y2=".48">
+      <stop class="metal-light"/><stop offset=".18" class="lid-sheen"/><stop offset=".27" class="metal-light"/>
+      <stop offset=".57" class="mask-stop"/><stop offset=".86" class="metal-light"/><stop offset="1" class="lid-sheen"/>
+    </linearGradient>
     <pattern id="fingers" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="2" height="6" class="pad" /></pattern>
     <pattern id="pins" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" class="black" /><circle cx="1.5" cy="1.5" r=".65" class="silver" /></pattern>
     <pattern id="bars" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0V12 M2 0V12 M6 0V12 M10 0V12" class="bar-line" /><path d="M4 0V12 M8 0V12" class="bar-heavy" /></pattern>
@@ -84,56 +99,89 @@
   <g class="etched-traces" transform="translate(9 0)"><path d="M-200 43H116l24-24h175l23 23h46l18-18h94l15 15h100m-811 9H118l24-24h170l23 23h52l18-18h90l15 15h101 M635 3v17l17 17h88l20 20h125l28-28h206l21 21h340m-843-50v16l17 17h88l20 20h120l28-28h211l21 21h337"/></g>
   <g class="etched-parts" transform="translate(9 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
 </svg><div class="mast-inner">
-  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
-  <nav class="head-links" aria-label="Main navigation"><a href="../index.html#work">Selected work</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/#contact">Contact</a></nav>
   <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>01</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="../index.html#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="../index.html#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="../index.html#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="../index.html#si-workflows"><span>04</span>SI & workflows</a></li><li><a data-chapter="vrm" href="../index.html#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="../index.html#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="../index.html#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="../index.html#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="../index.html#contact"><span>09</span>Contact</a></li></ol></nav>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/#notes"><span>+</span>Engineering notes</a></li></ol></nav>
   </details>
-  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="false" hidden type="button">
+  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
     <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
   </button></div>
 </div></header>
 
   <main data-board-chapter="pcie" id="main" tabindex="-1">
     <div class="case-container case-pcb" id="neural-network">
-      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">Maker’s Row</span></nav>
+      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">Maker’s Row</span></nav>
       <div class="case-card-shell">
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
-        <a href="../index.html#work"><span class="ui-arrow arrow-left" aria-hidden="true">←</span> Back to work</a>
+        <a href="/#work"><span class="ui-arrow arrow-left" aria-hidden="true">←</span> Back to work</a>
         <a class="case-public-link" href="https://makersrow.com/" target="_blank" rel="noopener noreferrer">Visit product <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
-              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-1" x="2" y="2"/></svg><p class="case-eyebrow">Manufacturing marketplace / Modernization &amp; migration</p><h1 class="case-title" id="case-title">Maker’s Row</h1><p class="case-status"><strong>Revamped platform · Production rollout, October 2026</strong>Embark · Past contract · started September 2024 · Senior Full-Stack Engineer</p></div><div class="case-hero-detail"><p class="case-lead">Modernizing a manufacturing marketplace and coordinating its production migration.</p>
-
-            <a class="text-link case-hero-action" href="#contribution">Explore my contribution <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div></div>
+              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-1" x="2" y="2"/></svg><p class="case-eyebrow">Manufacturing marketplace / Cloud migration</p>
+                  <h1 class="case-title" id="case-title">Maker’s Row</h1>
+                  <p class="case-status"><strong>Senior Full-Stack Engineer</strong>Embark · Past contract</p>
+                </div>
+                <div class="case-hero-detail">
+                  <p class="case-lead">I led the October 2026 launch of the upgraded marketplace. We rehearsed the blue/green migration on AWS and checked record counts before the switch.</p>
+                  <a class="text-link case-hero-action" href="#decisions">See how we prepared for launch <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
+                </div>
+              </div>
               <figure class="project-visual marketplace hero-visual case-figure">
             <span hidden id="workspace"></span><span hidden id="paper"></span><div class="project-schematic" role="group" aria-labelledby="makers-illustration-title" aria-describedby="makers-illustration-desc"><span class="sr-only" id="makers-illustration-title">From a product brief to a manufacturing partner</span><span class="sr-only" id="makers-illustration-desc">An original sourcing workspace illustration with a garment specification, manufacturer capabilities and a brief, find, connect workflow.</span><div class="schematic-duo"><div class="schematic-panel"><b>Project brief</b><svg class="schematic-garment" aria-hidden="true" viewBox="61 101 156 118"><path d="M104 115L81 125L65 154L90 168L100 152V211H177V152L187 168L212 154L196 125L173 115C166 134 111 134 104 115Z" class="garment-cut"/><path d="M104 115C120 124 157 124 173 115M111 121C118 145 159 145 166 121M108 153V202H169M111 186H165" class="garment-seam"/></svg><strong>Product specification</strong><dl><div><dt>Materials</dt><dd>Cotton blend</dd></div><div><dt>Scope</dt><dd>First run</dd></div></dl></div><div class="schematic-panel"><b>Manufacturers</b><ol><li><span>1</span>Cut &amp; sew</li><li><span>2</span>Small batch</li><li><span>3</span>Production</li></ol></div></div><ol class="schematic-stages"><li><span>1</span>Brief</li><li><span>2</span>Find</li><li><span>3</span>Connect</li></ol></div>
             <figcaption class="case-figure-caption"><span>Concept illustration · Sourcing workflow</span></figcaption>
           </figure>
             </div>
-            <dl class="case-summary" aria-label="Contribution summary"><div class="case-summary-item"><dt>Role</dt><dd>Senior Full-Stack Engineer · Past contract</dd></div><div class="case-summary-item"><dt>Team</dt><dd>Embark · Past contract · started September 2024</dd></div><div class="case-summary-item"><dt>Scope</dt><dd>Full-stack features, release integration and migration leadership</dd></div><div class="case-summary-item"><dt>Stack</dt><dd class="case-tech-parts"><span class="tech-package">Laravel</span><span class="package-joint"> / </span><span class="tech-package">PHP</span><span class="package-joint"> · </span><span class="tech-package">MySQL</span><span class="package-joint"> · </span><span class="tech-package">Vue</span><span class="package-joint"> · </span><span class="tech-package">Redis</span><span class="package-joint"> / </span><span class="tech-package">Horizon</span><span class="package-joint"> · </span><span class="tech-package">Stripe</span><span class="package-joint"> · </span><span class="tech-package">Algolia</span><span class="package-joint"> · </span><span class="tech-package">AWS EC2</span><span class="package-joint"> / </span><span class="tech-package">S3</span><span class="package-joint"> · </span><span class="tech-package">Laravel Forge</span></dd></div></dl>
+            <dl class="case-summary" aria-label="Contribution summary"><div class="case-summary-item"><dt>Role</dt><dd>Senior Full-Stack Engineer · Past contract</dd></div><div class="case-summary-item"><dt>Team</dt><dd>Embark · Past contract · started September 2024</dd></div><div class="case-summary-item"><dt>Scope</dt><dd>Full-stack features, release integration and migration leadership</dd></div><div class="case-summary-item"><dt>Technical approach</dt><dd class="case-tech-parts"><span class="tech-package">Blue/green deployment</span><span class="package-joint"> · </span><span class="tech-package">Migration rehearsals</span><span class="package-joint"> · </span><span class="tech-package">Data verification</span></dd></div></dl>
           </div>
         </section>
         <div class="case-content-layout">
         <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Technical decisions</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
         <article id="case-study" class="case-article" aria-label="Maker’s Row case study">
           <!-- case-copy:start -->
-          <section class="case-section" id="product" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">01 /</span>The product</h2><p>Maker’s Row connects brands developing physical products with manufacturing partners. Its marketplace brings together project requirements, manufacturer discovery, proposals, and conversations. A brand can describe what it wants to make, explore factories by capability and location, and compare potential partners. Manufacturers can present their work, discover relevant projects, and respond to prospective customers.</p><p>The public platform spans categories such as apparel, textiles, furniture, packaging, and beauty. Its workflow starts before production: a brand turns an idea into a usable brief, identifies appropriate capabilities, and begins a conversation about feasibility. For a manufacturer, the corresponding workflow is to make expertise discoverable and turn relevant project opportunities into proposals and discussions. Educational resources and AI-assisted tools are additional parts of the public offering.</p><ol class="case-workflow"><li><span aria-hidden="true">01</span><strong>Create a brief</strong><p>Describe the product</p></li><li><span aria-hidden="true">02</span><strong>Find capabilities</strong><p>Explore manufacturers</p></li><li><span aria-hidden="true">03</span><strong>Connect</strong><p>Discuss production</p></li></ol></section>
-          <section class="case-section" id="challenge" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">02 /</span>The challenge</h2><p>Modernizing an established marketplace involves more than publishing a refreshed interface. Existing workflows, business rules, background processing, and release practices all have to be considered together. The transition also has to distinguish the work of the developer building the new experience from the engineering work needed to bring that experience into service.</p><p>My strongest contribution was at that intersection. I had worked on the existing application and its release integration before taking a leading role in the revamped platform’s migration and rollout. That earlier delivery work provided context for the transition and the checks needed around it.</p></section>
-          <section class="case-section" id="contribution" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">03 /</span>My contribution</h2><p>Working through Embark, I contributed full-stack features and regularly integrated application changes for release. My feature work included manufacturer onboarding and subscription-related journeys, plan-based behavior, and dashboard improvements. I also brought teammates’ changes together as part of the existing application’s delivery process.</p><p>For the later revamp, I led migration planning, rehearsal coordination, release decisions, and rollout. A teammate built the new frontend and the revamp’s application features. My role was to make the transition executable: establish the sequence, review readiness, decide what belonged in the launch scope, coordinate validation, and approve the progression from preparation to launch.</p></section>
-          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Technical decisions</h2><p>I directed a staged migration approach with rehearsal before the final transition. The team checked the candidate application, practiced the migration sequence, and coordinated application validation with the developer responsible for the revamp. I treated launch readiness as a set of explicit decisions, rather than assuming that a successful build alone meant the whole transition was ready.</p><p>The blue/green AWS migration used rehearsals and record-count verification. AWS EC2, S3 and Laravel Forge formed part of the delivery context.</p><p>Scope control also mattered. I separated launch-critical work from follow-on tasks and kept the execution plan focused on the transition itself. Claude Code assisted with planning documents, execution, and checks under my direction. I remained responsible for the go-ahead decisions and for translating the technical work into a clear account of the release.</p></section>
-          <section class="case-section" id="outcomes" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">05 /</span>Outcome</h2><div class="case-callout"><p>The revamped Maker’s Row platform reached production in October 2026 through a coordinated migration. My contribution combined an established application-delivery role with ownership of the rollout process. The result demonstrates practical migration leadership: connecting the work of the product developer with rehearsals, validation, and a controlled release sequence, while keeping individual and team contributions clear.</p></div></section>
+          <section class="case-section" id="product" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">01 /</span>The product</h2>
+            <p>Brands use Maker’s Row to find manufacturing partners. A brand can turn a product idea into a brief, compare factories by capability and location, and discuss proposals with manufacturers.</p>
+            <ol class="case-workflow"><li><span aria-hidden="true">01</span><strong>Create a brief</strong><p>Describe the product</p></li><li><span aria-hidden="true">02</span><strong>Find capabilities</strong><p>Explore manufacturers</p></li><li><span aria-hidden="true">03</span><strong>Connect</strong><p>Discuss production</p></li></ol>
+          </section>
+          <section class="case-section" id="challenge" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">02 /</span>The challenge</h2>
+            <p>The new marketplace had to support the workflows that brands and manufacturers already relied on. The team needed to verify that the application and its data were ready to move together. A passing build answered only part of that question.</p>
+          </section>
+          <section class="case-section" id="contribution" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">03 /</span>My contribution</h2>
+            <p>At Embark, I worked on the existing Laravel and Vue marketplace. I built features for manufacturer onboarding, subscriptions, bidding limits, webhook audits and the dashboard. I also integrated teammates’ changes for release.</p>
+            <p>A teammate built the new frontend and application features for the revamp. I decided what had to ship at launch, coordinated the migration rehearsals and made the final release decisions.</p>
+          </section>
+          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Technical decisions</h2>
+            <p>For the blue/green migration, I had the team practice the transition before switching to the new environment. We compared record counts and checked the application with the developer who built the new experience.</p>
+            <figure class="delivery-flow">
+              <figcaption>Production rollout on AWS</figcaption>
+              <ol role="list">
+                <li><strong>Rehearse</strong>Practice the migration sequence.</li>
+                <li><strong>Verify</strong>Check record counts and application behavior.</li>
+                <li><strong>Decide</strong>Review readiness before switching environments.</li>
+              </ol>
+            </figure>
+            <p>I separated launch requirements from work that could wait until after the switch. Claude Code assisted with planning, execution and checks. I reviewed the results and made the call on when to proceed.</p>
+          </section>
+          <section class="case-section" id="outcomes" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">05 /</span>Outcome</h2>
+            <div class="case-callout"><p>The revamped marketplace went live in October 2026. I led the transition from the original Laravel application to the new release on AWS.</p></div>
+            <a class="case-enquiry" href="mailto:ranausmannoman@gmail.com?subject=Discuss%20a%20platform%20migration">Discuss a platform migration <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+          </section>
           <section class="case-section" id="stack" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">06 /</span>Relevant stack</h2><p>Laravel / PHP, MySQL, Vue for the legacy application, Redis / Horizon, Stripe, Algolia, AWS EC2 / S3, and Laravel Forge.</p><p>The teammate-built revamp uses Blade, Alpine, Tailwind, and Vite.</p></section>
           <!-- case-copy:end -->
         </article>
       </div>
-        <section class="case-next case-contact-edge" aria-labelledby="case-next-title"><div class="case-container"><div class="case-next-heading"><h2 id="case-next-title">Explore another case study</h2><a class="text-link" href="../index.html#work">All selected work <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div><nav aria-label="Case studies"><ul class="case-next-grid"><li><a rel="prev" aria-description="Previous project" href="openvitals.html"><span>Ongoing product · Native SDK</span><strong><span class="arrow-tail">OpenVitals <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li><li><a href="quicktake-health.html"><span>Healthcare kiosk</span><strong>QuickTake <span class="arrow-tail">Health <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li><li><a href="makers-row.html" aria-current="page"><span>This case study</span><strong>Maker’s Row</strong></a></li><li><a rel="next" aria-description="Next project" href="guestay.html"><span>Hospitality platform</span><strong><span class="arrow-tail">Guestay <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li><li><a href="roundhere.html"><span>Events &amp; communities</span><strong><span class="arrow-tail">RoundHere <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></span></strong></a></li></ul></nav></div></section>
+        <section class="case-next case-contact-edge" aria-labelledby="case-next-title"><div class="case-container"><div class="case-next-heading"><h2 id="case-next-title">Explore another case study</h2><a class="text-link" href="/#work">All selected work <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div><nav aria-label="Case studies"><ul class="case-next-grid">
+          <li><a href="guestay.html" rel="next" aria-description="Next project"><span>Admin modernization</span><strong>Guestay</strong></a></li>
+          <li><a href="quicktake-health.html"><span>Kiosk delivery</span><strong>QuickTake Health</strong></a></li>
+          <li><a href="roundhere.html"><span>Real-time events</span><strong>RoundHere</strong></a></li>
+          <li><a href="openvitals.html" rel="prev" aria-description="Previous project"><span>Research SDK in development</span><strong>OpenVitals</strong></a></li>
+        </ul></nav></div></section>
       </div>
     </div>
   </main>
-  <footer class="case-container case-footer"><p>© 2026 Rana Usman · Lahore, Pakistan</p><a href="mailto:ranausmannoman@gmail.com?subject=Project%20enquiry">Discuss a project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a><a href="../index.html">Back to portfolio</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></footer>
+  <footer class="case-container case-footer"><p>© 2026 Rana Usman · Lahore, Pakistan</p><a href="mailto:ranausmannoman@gmail.com?subject=Project%20enquiry">Discuss a project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a><a href="/#notes">Engineering notes</a><a href="/">Back to portfolio</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></footer>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,7 +190,7 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/case-studies/makers-row.html",
       "url": "https://ranausman.dev/case-studies/makers-row.html",
-      "name": "Maker’s Row case study — Rana Usman",
+      "name": "Maker’s Row — Marketplace upgrade and AWS migration | Rana Usman",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
       },
@@ -151,13 +199,15 @@
       },
       "breadcrumb": {
         "@id": "https://ranausman.dev/case-studies/makers-row.html#breadcrumb"
-      }
+      },
+      "description": "Rana Usman led the October 2026 production rollout of the Maker’s Row platform upgrade, including migration rehearsals and record checks on AWS.",
+      "image": "https://ranausman.dev/assets/social/makers-row.png"
     },
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/makers-row.html#case-study",
-      "headline": "Maker’s Row",
-      "description": "Modernizing a manufacturing marketplace and coordinating its production migration.",
+      "headline": "Maker’s Row — Marketplace upgrade and AWS migration",
+      "description": "Rana Usman led the October 2026 production rollout of the Maker’s Row platform upgrade, including migration rehearsals and record checks on AWS.",
       "author": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",
@@ -198,7 +248,8 @@
           "@id": "https://ranausman.dev/case-studies/makers-row.html#stack",
           "name": "Relevant stack"
         }
-      ]
+      ],
+      "image": "https://ranausman.dev/assets/social/makers-row.png"
     },
     {
       "@type": "BreadcrumbList",

@@ -1,17 +1,5 @@
 /* Research instrumentation on the OpenVitals expansion card. */
-.ov-headline {
-  max-inline-size: 31ch;
-  margin-block: .6rem 1rem;
-  font-size: clamp(1.55rem, 2.8vw, 2.8rem);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -.035em;
-}
-.ov-secondary {
-  margin-block: 1rem;
-  color: var(--ink-2);
-  font: .85rem/1.55 var(--mono);
-}
+.case-openvitals .case-callout { margin-top: 1rem; }
 .case-openvitals .project-vector {
   display: block;
   width: 100%;
@@ -200,18 +188,6 @@
   font: .875rem/1.45 var(--mono);
   overflow-wrap: anywhere;
 }
-.case-openvitals .ov-contact {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 44px;
-  padding: .55rem .9rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 550;
-  text-decoration: none;
-}
-.case-openvitals .ov-contact:hover { background: var(--accent-strong); }
 @media print {
   .ov-facts, .ov-feature-grid, .ov-paths, .ov-assessment-list > div,
   .ov-stack > div, .ov-path-steps { display: block; }
