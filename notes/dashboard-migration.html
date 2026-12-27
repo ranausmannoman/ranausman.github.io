@@ -32,11 +32,12 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-x1-plex1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
   <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
-  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
-  <link rel="stylesheet" href="/motherboard/article.css?v=ru-x1-seo1">
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-blog1">
+  <link rel="stylesheet" href="/motherboard/article.css?v=ru-x1-blog1">
+  <link rel="stylesheet" href="/motherboard/journal.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
-  <script src="/motherboard/site.js?v=ru-x1-seo1" defer></script>
+  <script src="/motherboard/site.js?v=ru-x1-blog1" defer></script>
 </head>
 <body class="note-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -81,9 +82,9 @@
   <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
 </svg><div class="mast-inner">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
-  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/#contact">Contact</a></nav>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/blog/">Blog</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
   <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/#notes"><span>+</span>Engineering notes</a></li></ol></nav>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
   </details>
   <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
     <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
@@ -91,7 +92,7 @@
 </div></header>
 <main id="main" tabindex="-1" class="page note-main">
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Engineering notes</a><span aria-hidden="true">/</span><span aria-current="page">Dashboard migration</span>
+    <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Dashboard migration</span>
   </nav>
   <article id="article" aria-labelledby="note-title">
     <header class="note-lead">
@@ -128,7 +129,7 @@
     </header>
     <div class="note-layout">
       <nav class="case-toc" aria-label="On this page">
-        <h2>In this note</h2>
+        <h2>In this article</h2>
         <ol>
           <li><a href="#workflow"><span aria-hidden="true">01</span>Define the task</a></li>
           <li><a href="#rules"><span aria-hidden="true">02</span>Share the rules</a></li>
@@ -174,6 +175,7 @@
           <h2>Related reading</h2>
           <a href="/case-studies/guestay.html#decisions">How Guestay moved its admin tools in stages <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/notes/migration-record-counts.html">Why matching record counts can miss migration errors <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/blog/legacy-modernization.html">How to modernize software while the business keeps running <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <a class="primary" href="/#contact">Discuss a migration <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
       </div>
@@ -182,7 +184,7 @@
 </main>
 <footer class="page note-footer">
   <p>© 2026 Rana Usman · Lahore, Pakistan</p>
-  <a href="/#notes">Engineering notes</a>
+  <a href="/blog/">Blog</a>
   <a href="/">Back to portfolio</a>
   <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause motion</button>
 </footer>
@@ -208,7 +210,7 @@
       }
     },
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": "https://ranausman.dev/notes/dashboard-migration.html#article",
       "headline": "How to migrate a live admin dashboard one screen at a time",
       "url": "https://ranausman.dev/notes/dashboard-migration.html",
@@ -227,7 +229,7 @@
         "jobTitle": "Technical Solution Architect"
       },
       "isPartOf": {
-        "@id": "https://ranausman.dev/#website"
+        "@id": "https://ranausman.dev/blog/#blog"
       }
     },
     {
@@ -243,8 +245,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Engineering notes",
-          "item": "https://ranausman.dev/#notes"
+          "name": "Blog",
+          "item": "https://ranausman.dev/blog/"
         },
         {
           "@type": "ListItem",

@@ -96,8 +96,11 @@
   const menu = document.querySelector('.navigator');
   const chapters = [...menu.querySelectorAll('[data-chapter]')];
   const digits = document.querySelectorAll('[data-debug]');
-  const sections = [...document.querySelectorAll('main section[data-unit], main #notes')];
-  const notesLink = menu.querySelector('a[href$="#notes"]');
+  const sections = [...document.querySelectorAll('main section[data-unit], main #notes, main #cyber-news')];
+  const readingLinks = new Map([
+    ['notes', menu.querySelector('a[href="/blog/"]')],
+    ['cyber-news', menu.querySelector('a[href="/cyber-news/"]')]
+  ]);
   const contents = [...document.querySelectorAll('.case-toc a[href^="#"]')];
   const motionButton = document.querySelector('#motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -106,7 +109,8 @@
   const parts = board?.querySelectorAll('[data-part]');
   const devices = board?.querySelectorAll('.hardware > use');
   let paused = document.documentElement.classList.contains('motion-off');
-  let current = document.body.classList.contains('note-page') ? 'notes' : 'pcie';
+  let current = document.body.classList.contains('news-page') ? 'cyber-news'
+    : document.body.classList.contains('note-page') ? 'notes' : 'pcie';
   let hover = '';
   let focus = '';
   let frame = 0;
@@ -176,9 +180,11 @@
     const index = fault ? -1 : chapters.findIndex(a => a.dataset.chapter === current);
     menu.dataset.active = fault ? '' : current;
     chapters.forEach((a,i) => i === index ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
-    if (current === 'notes') notesLink?.setAttribute('aria-current', 'location');
-    else notesLink?.removeAttribute('aria-current');
-    if (!fault) digits.forEach(digit => digit.textContent = current === 'notes' ? '++' : String(index + 1).padStart(2,'0'));
+    readingLinks.forEach((link, key) => {
+      if (key === current) link?.setAttribute('aria-current', 'location');
+      else link?.removeAttribute('aria-current');
+    });
+    if (!fault) digits.forEach(digit => digit.textContent = readingLinks.has(current) ? '++' : String(index + 1).padStart(2,'0'));
     if (board) {
       board.dataset.active = part;
       // Only an explicit interaction sends a signal. Idle CPU selection stays still.

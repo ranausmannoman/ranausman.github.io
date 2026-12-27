@@ -78,6 +78,31 @@
   padding: .25rem 1rem 1rem 16rem;
 }
 .note-body p { max-width: 66ch; text-align: start; }
+.engineering-notes .blog-all { margin-top: .9rem; }
+.news-invite {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  max-width: 85rem;
+  margin-block: clamp(1.4rem, 3vw, 3rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border-block: 1px solid var(--trace);
+  overflow-wrap: anywhere;
+}
+.news-invite svg { width: clamp(4rem, 8vw, 7.25rem); flex: none; color: var(--accent); }
+.news-invite h2 { font-size: clamp(1.7rem, 2.3vw, 2.3rem); line-height: 1.25; }
+.news-invite a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; text-decoration: none; }
+.news-invite a::after { content: ""; position: absolute; inset: 0; }
+.news-invite .ui-arrow { color: var(--accent); font-size: .7em; }
+.news-invite p { color: var(--ink-2); margin-top: .35rem; }
+.news-invite:is(:hover, :focus-within) { background: var(--surface-2); }
+.news-invite:is(:hover, :focus-within) a { color: var(--accent); }
+@media (max-width: 35em) {
+  .news-invite { display: block; }
+  .news-invite svg { width: 3.2rem; }
+}
 @media (max-width: 52em) {
   .note-preview { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding-inline: .65rem; }
   .engineering-notes summary {

@@ -25,6 +25,11 @@ ul, ol { padding: 0; }
 .brand-mark { display: grid; place-items: center; height: 2.1rem; width: 2.3rem; color: var(--on-accent); background: var(--accent); font: 600 1.45rem/1 var(--sans); letter-spacing: -.085em; clip-path: polygon(0 0,100% 0,100% 75%,78% 100%,0 100%); }
 .head-links { display: flex; gap: 1.4rem; }
 .head-links a { gap: .32em; font-size: .875rem; font-weight: 500; }
+.head-links a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px; }
+@media (max-width: 61em) {
+  .head-links { gap: 1rem; }
+  .head-links a:first-child { display: none; }
+}
 
 /* Keep the original text arrow for plain HTML, and draw the same proportions in every font. */
 .ui-arrow {
