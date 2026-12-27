@@ -7,13 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>QuickTake Health — Kiosk release engineering | Rana Usman</title>
-  <meta name="description" content="Rana Usman led kiosk delivery for QuickTake Health 2.0, with four development and user acceptance testing channels across two Windows apps.">
+  <title>Healthcare Kiosk Release Architecture · Rana Usman</title>
+  <meta name="author" content="Rana Usman">
+  <meta name="description" content="Rana Usman explains the release architecture behind QuickTake Health’s two kiosk apps and four development and user acceptance testing channels.">
   <link rel="canonical" href="https://ranausman.dev/case-studies/quicktake-health.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
-  <meta property="og:title" content="QuickTake Health — Kiosk release engineering">
-  <meta property="og:description" content="Rana Usman led kiosk delivery for QuickTake Health 2.0, with four development and user acceptance testing channels across two Windows apps.">
+  <meta property="og:title" content="Healthcare Kiosk Release Architecture">
+  <meta property="og:description" content="Rana Usman explains the release architecture behind QuickTake Health’s two kiosk apps and four development and user acceptance testing channels.">
   <meta property="og:url" content="https://ranausman.dev/case-studies/quicktake-health.html">
   <meta property="og:image" content="https://ranausman.dev/assets/social/quicktake-health.png">
   <meta property="og:image:type" content="image/png">
@@ -21,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="QuickTake Health. Testing two kiosk apps across four release channels. By Rana Usman.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="QuickTake Health — Kiosk release engineering">
-  <meta name="twitter:description" content="Rana Usman led kiosk delivery for QuickTake Health 2.0, with four development and user acceptance testing channels across two Windows apps.">
+  <meta name="twitter:title" content="Healthcare Kiosk Release Architecture">
+  <meta name="twitter:description" content="Rana Usman explains the release architecture behind QuickTake Health’s two kiosk apps and four development and user acceptance testing channels.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/quicktake-health.png">
   <meta name="twitter:image:alt" content="QuickTake Health. Testing two kiosk apps across four release channels. By Rana Usman.">
   <link rel="icon" href="../assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -31,7 +32,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
   <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
-  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-metal1">
+  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-seo1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <script src="/motherboard/site.js?v=ru-x1-etch1" defer></script>
@@ -111,7 +112,10 @@
 
   <main data-board-chapter="pcie" id="main" tabindex="-1">
     <div class="case-container case-pcb" id="neural-network">
-      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">QuickTake Health</span></nav>
+      <div class="case-heading-row">
+        <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">QuickTake Health</span></nav>
+        <p class="case-author">By <a href="/#experience" rel="author">Rana Usman</a></p>
+      </div>
       <div class="case-card-shell">
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
@@ -120,8 +124,8 @@
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
-              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-3" x="2" y="2"/></svg><p class="case-eyebrow">Healthcare kiosks / Release engineering</p>
-                  <h1 class="case-title" id="case-title">QuickTake Health</h1>
+              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-3" x="2" y="2"/></svg>
+                  <h1 class="case-title" id="case-title"><span class="case-eyebrow">Healthcare kiosk release architecture</span> QuickTake Health</h1>
                   <p class="case-status"><strong>Senior Software Engineer</strong>PureLogics · Development &amp; UAT</p>
                 </div>
                 <div class="case-hero-detail">
@@ -138,7 +142,7 @@
           </div>
         </section>
         <div class="case-content-layout">
-        <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Technical decisions</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome &amp; delivery scope</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
+        <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Kiosk release channels</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome &amp; delivery scope</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
         <article id="case-study" class="case-article" aria-label="QuickTake Health case study">
           <!-- case-copy:start -->
           <section class="case-section" id="product" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">01 /</span>The product</h2>
@@ -152,18 +156,17 @@
             <p>As a Senior Software Engineer at PureLogics, I worked on the backend and led decisions about device setup, release channels and application updates for QuickTake 2.0. I directed device provisioning and the first remote client onboarding for UAT. I coordinated kiosk, API and portal releases with frontend, kiosk, QA and DevOps colleagues.</p>
             <p>A colleague restructured the shared code. I directed the move from one release setup to separate development and acceptance testing channels for each app.</p>
           </section>
-          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Technical decisions</h2>
+          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Why two kiosk apps needed four release channels</h2>
+            <p>A kiosk in clinical acceptance testing needed to keep receiving clinical UAT updates even as developers published new builds. Giving each app its own development and UAT channels kept those updates separate and gave us four combinations to check.</p>
             <p>We tested the first installation separately from subsequent updates. I led work on four self-update channels for the two WinUI 3 apps, coordinated tests on physical kiosks with QA and worked on automated delivery for the .NET API.</p>
             <figure class="delivery-flow">
               <figcaption>Four self-update channels across two apps</figcaption>
-              <ol role="list">
+              <ul class="kiosk-channels" role="list">
                 <li><strong>Clinical</strong>Development build</li>
                 <li><strong>Clinical</strong>UAT build</li>
-              </ol>
-              <ol role="list">
                 <li><strong>Wellness</strong>Development build</li>
                 <li><strong>Wellness</strong>UAT build</li>
-              </ol>
+              </ul>
             </figure>
             <p>Claude Code and OpenAI Codex assisted with implementation, testing, review and documentation. I set the scope, corrected assumptions and made the merge and release decisions.</p>
           </section>
@@ -196,7 +199,7 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/case-studies/quicktake-health.html",
       "url": "https://ranausman.dev/case-studies/quicktake-health.html",
-      "name": "QuickTake Health — Kiosk release engineering | Rana Usman",
+      "name": "Healthcare Kiosk Release Architecture · Rana Usman",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
       },
@@ -206,18 +209,19 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/case-studies/quicktake-health.html#breadcrumb"
       },
-      "description": "Rana Usman led kiosk delivery for QuickTake Health 2.0, with four development and user acceptance testing channels across two Windows apps.",
+      "description": "Rana Usman explains the release architecture behind QuickTake Health’s two kiosk apps and four development and user acceptance testing channels.",
       "image": "https://ranausman.dev/assets/social/quicktake-health.png"
     },
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/quicktake-health.html#case-study",
-      "headline": "QuickTake Health — Kiosk release engineering",
-      "description": "Rana Usman led kiosk delivery for QuickTake Health 2.0, with four development and user acceptance testing channels across two Windows apps.",
+      "headline": "Healthcare Kiosk Release Architecture",
+      "description": "Rana Usman explains the release architecture behind QuickTake Health’s two kiosk apps and four development and user acceptance testing channels.",
       "author": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",
         "name": "Rana Usman",
+        "jobTitle": "Technical Solution Architect",
         "url": "https://ranausman.dev/"
       },
       "mainEntityOfPage": {
@@ -242,7 +246,7 @@
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/quicktake-health.html#decisions",
-          "name": "Technical decisions"
+          "name": "Why two kiosk apps needed four release channels"
         },
         {
           "@type": "WebPageElement",

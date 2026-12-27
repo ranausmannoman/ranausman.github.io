@@ -47,6 +47,8 @@
   max-width: 46ch;
   text-wrap: pretty;
 }
+.hero-copy .intro strong { display: block; color: var(--ink); font-weight: 550; margin-bottom: .35rem; }
+.hero-copy .intro a { color: var(--ink); text-underline-offset: .16em; }
 .actions, .byline { display: flex; align-items: center; flex-wrap: wrap; }
 .actions { gap: 1.4rem; margin-top: 1.6rem; }
 .actions a { font-size: 1rem; }
@@ -209,6 +211,7 @@
 .component-plate::after { content: ''; flex: 1; height: 6px; border-block: 1px solid var(--trace); }
 .component-plate .ref-silk,.service-index,.process-number,.fitness-index,.role-type,.book-cover-kicker,.book-cover-edition,.security-kicker,.venture-status { font: .78rem/1.5 var(--mono); }
 .assembly h2 { margin: .8rem 0 1.1rem; }
+#services-title { text-wrap: balance; }
 .portfolio-page h3 { font-size: clamp(1.25rem,2vw,1.8rem); line-height: 1.23; letter-spacing: -.028em; }
 .portfolio-page h4 { margin: 0; font-size: 1.075rem; line-height: 1.3; }
 .assembly p:not(.eyebrow,.venture-status,.security-kicker) { max-width: 72ch; }

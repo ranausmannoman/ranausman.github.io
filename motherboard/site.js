@@ -97,7 +97,7 @@
   const chapters = [...menu.querySelectorAll('[data-chapter]')];
   const digits = document.querySelectorAll('[data-debug]');
   const sections = [...document.querySelectorAll('main section[data-unit], main #notes')];
-  const notesLink = menu.querySelector('a[href="#notes"]');
+  const notesLink = menu.querySelector('a[href$="#notes"]');
   const contents = [...document.querySelectorAll('.case-toc a[href^="#"]')];
   const motionButton = document.querySelector('#motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -106,7 +106,7 @@
   const parts = board?.querySelectorAll('[data-part]');
   const devices = board?.querySelectorAll('.hardware > use');
   let paused = document.documentElement.classList.contains('motion-off');
-  let current = 'pcie';
+  let current = document.body.classList.contains('note-page') ? 'notes' : 'pcie';
   let hover = '';
   let focus = '';
   let frame = 0;

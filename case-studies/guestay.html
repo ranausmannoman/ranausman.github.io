@@ -7,13 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>Guestay — Migrating admin tools to Next.js | Rana Usman</title>
-  <meta name="description" content="Rana Usman led the incremental migration of Guestay’s admin tools to Next.js. Staff could keep using the existing PHP system as new modules went live.">
+  <title>Legacy Dashboard Modernization at Guestay · Rana Usman</title>
+  <meta name="author" content="Rana Usman">
+  <meta name="description" content="Rana Usman led Guestay’s legacy dashboard modernization. Staff could use both dashboards during the rollout because they shared one set of booking rules.">
   <link rel="canonical" href="https://ranausman.dev/case-studies/guestay.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
-  <meta property="og:title" content="Guestay — Migrating admin tools to Next.js">
-  <meta property="og:description" content="Rana Usman led the incremental migration of Guestay’s admin tools to Next.js. Staff could keep using the existing PHP system as new modules went live.">
+  <meta property="og:title" content="Legacy Dashboard Modernization at Guestay">
+  <meta property="og:description" content="Rana Usman led Guestay’s legacy dashboard modernization. Staff could use both dashboards during the rollout because they shared one set of booking rules.">
   <meta property="og:url" content="https://ranausman.dev/case-studies/guestay.html">
   <meta property="og:image" content="https://ranausman.dev/assets/social/guestay.png">
   <meta property="og:image:type" content="image/png">
@@ -21,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Guestay. Moving a live dashboard to Next.js in stages. By Rana Usman.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Guestay — Migrating admin tools to Next.js">
-  <meta name="twitter:description" content="Rana Usman led the incremental migration of Guestay’s admin tools to Next.js. Staff could keep using the existing PHP system as new modules went live.">
+  <meta name="twitter:title" content="Legacy Dashboard Modernization at Guestay">
+  <meta name="twitter:description" content="Rana Usman led Guestay’s legacy dashboard modernization. Staff could use both dashboards during the rollout because they shared one set of booking rules.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/guestay.png">
   <meta name="twitter:image:alt" content="Guestay. Moving a live dashboard to Next.js in stages. By Rana Usman.">
   <link rel="icon" href="../assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -31,7 +32,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
   <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
-  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-metal1">
+  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-seo1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <script src="/motherboard/site.js?v=ru-x1-etch1" defer></script>
@@ -111,7 +112,10 @@
 
   <main data-board-chapter="pcie" id="main" tabindex="-1">
     <div class="case-container case-pcb" id="neural-network">
-      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">Guestay</span></nav>
+      <div class="case-heading-row">
+        <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">Guestay</span></nav>
+        <p class="case-author">By <a href="/#experience" rel="author">Rana Usman</a></p>
+      </div>
       <div class="case-card-shell">
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
@@ -120,12 +124,12 @@
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
-              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-2" x="2" y="2"/></svg><p class="case-eyebrow">Vacation rentals / Platform modernization</p>
-                  <h1 class="case-title" id="case-title">Guestay</h1>
+              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-2" x="2" y="2"/></svg>
+                  <h1 class="case-title" id="case-title"><span class="case-eyebrow">Legacy dashboard modernization</span> Guestay</h1>
                   <p class="case-status"><strong>Technical Lead</strong>Webaryco · Past contract</p>
                 </div>
                 <div class="case-hero-detail">
-                  <p class="case-lead">I led the migration of Guestay’s admin tools. We kept booking rules in the existing system so staff could use both dashboards during the transition.</p>
+                  <p class="case-lead">I led the modernization of Guestay’s admin dashboard. We released one module at a time while operations staff continued managing bookings in the original system.</p>
                   <a class="text-link case-hero-action" href="#decisions">See how we kept both systems running <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
                 </div>
               </div>
@@ -142,7 +146,7 @@
           </div>
         </section>
         <div class="case-content-layout">
-        <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Technical decisions</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
+        <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Shared booking rules</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
         <article id="case-study" class="case-article" aria-label="Guestay case study">
           <!-- case-copy:start -->
           <section class="case-section" id="product" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">01 /</span>The product</h2>
@@ -156,17 +160,19 @@
             <p>As Technical Lead at Webaryco, I worked with a designer and other developers on admin modules, the host portal and guest messages. I handled support cases, agreed on release scope with the client, reviewed changes from teammates and decided when each module could ship.</p>
             <p>I used Claude Code and OpenAI Codex for planning, implementation and review. I edited the generated code, tested key workflows myself and resolved product questions before release.</p>
           </section>
-          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Technical decisions</h2>
-            <p>I kept the booking rules in the existing PHP application. Next.js handled requests from the new interface, so the team could compare each module with the established workflow before releasing it.</p>
+          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Why both dashboards shared one set of booking rules</h2>
+            <p>A booking change had to follow the same rules whichever dashboard a staff member opened. I kept those rules in Guestay’s existing PHP application. The new dashboard sent requests through Next.js to that same backend.</p>
             <figure class="delivery-flow">
-              <figcaption>How a new admin module handles a request</figcaption>
-              <ol role="list">
-                <li><strong>Admin screen</strong>Staff act on a booking.</li>
-                <li><strong>Next.js</strong>The new interface passes the request to PHP.</li>
-                <li><strong>CodeIgniter</strong>The existing backend applies the booking rules.</li>
-              </ol>
+              <figcaption>Where booking requests went during the migration</figcaption>
+              <ul class="dashboard-inputs" role="list">
+                <li><strong>Original dashboard</strong>Staff use the existing booking screens.</li>
+                <li><strong>New dashboard</strong>Next.js passes the request to the existing backend.</li>
+              </ul>
+              <div class="booking-rules"><strong>Shared booking rules</strong>One CodeIgniter application handles requests from both dashboards.</div>
             </figure>
+            <p>The new interface still depended on the existing backend. In return, we could compare a new screen with the original before release and keep one place to update the booking rules.</p>
             <p>For guest messages, I focused on which conversations needed attention and who owned each reply. I directed work on reusable replies, messaging automation and clearer conversation ownership.</p>
+            <p class="related-note">Engineering note <a href="/notes/dashboard-migration.html">How to migrate a live admin dashboard one screen at a time</a></p>
           </section>
           <section class="case-section" id="outcomes" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">05 /</span>Outcome</h2>
             <div class="case-callout"><p>New admin modules reached production alongside the original dashboard. Staff could use both during the transition. We also shipped improvements to host workflows and guest messaging.</p></div>
@@ -196,7 +202,7 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/case-studies/guestay.html",
       "url": "https://ranausman.dev/case-studies/guestay.html",
-      "name": "Guestay — Migrating admin tools to Next.js | Rana Usman",
+      "name": "Legacy Dashboard Modernization at Guestay · Rana Usman",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
       },
@@ -206,18 +212,19 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/case-studies/guestay.html#breadcrumb"
       },
-      "description": "Rana Usman led the incremental migration of Guestay’s admin tools to Next.js. Staff could keep using the existing PHP system as new modules went live.",
+      "description": "Rana Usman led Guestay’s legacy dashboard modernization. Staff could use both dashboards during the rollout because they shared one set of booking rules.",
       "image": "https://ranausman.dev/assets/social/guestay.png"
     },
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/guestay.html#case-study",
-      "headline": "Guestay — Migrating admin tools to Next.js",
-      "description": "Rana Usman led the incremental migration of Guestay’s admin tools to Next.js. Staff could keep using the existing PHP system as new modules went live.",
+      "headline": "Legacy Dashboard Modernization at Guestay",
+      "description": "Rana Usman led Guestay’s legacy dashboard modernization. Staff could use both dashboards during the rollout because they shared one set of booking rules.",
       "author": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",
         "name": "Rana Usman",
+        "jobTitle": "Technical Solution Architect",
         "url": "https://ranausman.dev/"
       },
       "mainEntityOfPage": {
@@ -242,7 +249,7 @@
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/guestay.html#decisions",
-          "name": "Technical decisions"
+          "name": "Why both dashboards shared one set of booking rules"
         },
         {
           "@type": "WebPageElement",

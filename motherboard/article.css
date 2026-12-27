@@ -1,0 +1,133 @@
+/* Engineering notes share the portfolio masthead, etched field and color tokens. */
+.note-main, .note-footer { max-width: 80rem; overflow-wrap: anywhere; }
+.note-main a:not(.primary), .note-footer a { color: var(--accent); }
+.note-main a:not(.primary):hover, .note-footer a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+.crumbs, .author, .note-footer { display: flex; align-items: center; gap: 0 .65rem; flex-wrap: wrap; color: var(--ink-2); }
+.crumbs, .note-footer { font: .8125rem/1.55 var(--mono); }
+.crumbs { padding-block: .7rem; }
+.crumbs a, .author a, .case-toc a, .further a { display: inline-flex; align-items: center; min-height: 44px; }
+.note-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(20rem, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(1.4rem, 3.1vw, 3rem) clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+}
+.note-heading .eyebrow { font-size: .875rem; color: var(--accent); letter-spacing: 0; }
+.note-heading h1 { font-size: clamp(2.35rem, 4.1vw, 4rem); font-weight: 570; text-wrap: balance; }
+.note-heading em { text-wrap: balance; }
+.standfirst { max-width: 58ch; font-size: clamp(1.1rem, 1.5vw, 1.32rem); line-height: 1.5; text-wrap: pretty; color: var(--ink-2); }
+.author { margin: 1.05rem 0 0; font-size: .96rem; column-gap: .4rem; }
+.author a { color: var(--ink); font-weight: 550; }
+
+/* Both examples work with native radio inputs, even without the site script. */
+.note-example {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--metal-3);
+  border-radius: .25rem 1.2rem .25rem .25rem;
+  box-shadow: inset 0 2px var(--metal-1), 0 7px 14px var(--contact-shadow);
+  padding: clamp(1rem, 2vw, 2rem);
+  min-width: 0;
+}
+.note-example::after {
+  content: "";
+  position: absolute;
+  inset: 100% 8% auto;
+  height: .44rem;
+  background: repeating-linear-gradient(90deg,var(--trace) 0 4px,transparent 4px 7px);
+}
+.note-example fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.note-example legend { padding: 0; color: var(--ink); font: .9rem/1.5 var(--mono); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: .28rem; margin: 1rem 0; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choices span {
+  display: grid;
+  height: 100%;
+  min-height: 44px;
+  padding: .5rem;
+  place-content: center;
+  text-align: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--metal-3);
+  font: 550 .94rem/1.35 var(--sans);
+}
+.choices input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.choices input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.choices input:hover + span { text-decoration: underline; text-underline-offset: .25em; }
+.note-example table { width: 100%; table-layout: fixed; border-collapse: collapse; font: .9rem/1.5 var(--mono); }
+.note-example th, .note-example td { padding: .52rem .12rem; text-align: left; border-bottom: 1px solid var(--line); font-weight: 400; }
+.note-example thead th { color: var(--ink-2); font-size: .8rem; border-color: var(--metal-3); }
+.note-example tr > :last-child { text-align: right; }
+.note-example tr > :nth-child(2) { text-align: center; }
+.stay-check th:first-child, .stay-check tr > :last-child { width: 27%; }
+.note-example strong { color: var(--accent); font-weight: 600; }
+.reading { margin-top: 1.1rem; font-size: 1rem; min-height: 3.1em; }
+.note-example .alternate { display: none; }
+.note-example:has(input[value="alternate"]:checked) .initial { display: none; }
+.note-example:has(input[value="alternate"]:checked) .alternate { display: inline; }
+.import-check tfoot td { color: var(--accent); }
+.import-check:has(input[value="alternate"]:checked) tfoot td { color: var(--ink); }
+.import-check:has(input[value="alternate"]:checked) tbody td:last-child { color: var(--accent); text-decoration: underline; text-underline-offset: .23rem; }
+
+.note-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.7rem, 5vw, 5rem);
+  padding: clamp(1.4rem, 3.8vw, 4rem);
+  background: var(--surface);
+  border-block: 1px solid var(--metal-3);
+}
+.case-toc { position: sticky; top: 6rem; }
+.case-toc h2 { font-size: 1.3rem; letter-spacing: -.02em; margin: 0 0 1rem; }
+.case-toc ol { list-style: none; border-top: 1px solid var(--line); }
+.case-toc li { border-bottom: 1px solid var(--line); }
+.note-main .case-toc a { display: flex; gap: .8rem; font-size: .96rem; text-decoration: none; color: var(--ink-2); padding: .55rem .6rem; }
+.case-toc a span { font: .8rem var(--mono); color: var(--accent); }
+.note-main .case-toc a[aria-current] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 3px 0 var(--accent); }
+.note-copy { max-width: 44rem; font-size: clamp(1.02rem, 1.28vw, 1.18rem); line-height: 1.68; }
+.note-copy > section { padding-bottom: 2rem; }
+.note-copy > section + section, .further { border-top: 1px solid var(--line); padding-top: 2rem; }
+.note-copy h2 { margin: 0 0 1rem; font-size: clamp(1.65rem, 2.3vw, 2.15rem); line-height: 1.16; letter-spacing: -.035em; text-wrap: balance; }
+.note-copy h3 { font-size: 1.24em; letter-spacing: -.025em; margin: 1.6rem 0 .85rem; }
+.note-copy :is(p,li) { text-wrap: pretty; }
+.note-copy :is(p,ul,ol) + :is(p,ul,ol) { margin-top: 1em; }
+.note-copy :is(ol,ul) { padding-inline-start: 1.4em; }
+.note-copy li { padding-inline-start: .25em; }
+.note-copy li::marker { color: var(--accent); }
+.note-copy li + li { margin-top: .8em; }
+.further { display: grid; gap: .3rem; margin-bottom: 1.5rem; }
+.further a { gap: 1rem; justify-content: space-between; padding-block: .35rem; font-weight: 500; }
+.note-copy .primary { padding: .8rem 1.2rem; font-size: 1rem; }
+.note-footer { gap: .5rem 1.3rem; margin-block-start: 2rem; }
+.note-footer p { margin-inline-end: auto; }
+@media (max-width: 56em) {
+  .note-main { max-width: 44rem; }
+  .note-lead, .note-layout { grid-template-columns: minmax(0, 1fr); }
+  .note-heading h1 { font-size: clamp(2rem, 8.5vw, 3.3rem); margin-block: 1rem; }
+  .note-heading em { display: inline; }
+  .note-layout { padding-inline: 0; }
+  .case-toc { position: static; }
+  .case-toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0 1rem; }
+  .note-footer { justify-content: flex-start; }
+  .note-footer p { flex-basis: 100%; }
+}
+@media (max-width: 26em) {
+  .note-example { padding: .9rem; }
+  .note-example table, .note-example legend { font-size: .8rem; }
+  .author { font-size: .86rem; }
+  .crumbs { gap: 0 .45rem; font-size: .75rem; }
+}
+@media (forced-colors: active) {
+  .choices input:checked + span { border: 3px solid Highlight; text-decoration: underline; }
+}
+@media print {
+  .note-main, .note-lead, .note-layout, .note-copy { display: block; width: auto; max-width: none; padding: 0; }
+  .note-example { break-inside: avoid; margin-block: 1.5rem; padding: 0; }
+  .note-example .reading p, .note-example:has(input[value="alternate"]:checked) .reading p { display: block; }
+  .note-example .choices, .note-footer, .further, .crumbs, .note-copy .primary { display: none; }
+}

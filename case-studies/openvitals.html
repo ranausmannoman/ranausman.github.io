@@ -7,13 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>OpenVitals — Camera sensing SDK in C++ | Rana Usman</title>
-  <meta name="description" content="Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.">
+  <title>Cross-Platform SDK Architecture for OpenVitals · Rana Usman</title>
+  <meta name="author" content="Rana Usman">
+  <meta name="description" content="Rana Usman describes the cross-platform architecture of OpenVitals, a camera sensing SDK in development with one native engine and five platform targets.">
   <link rel="canonical" href="https://ranausman.dev/case-studies/openvitals.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
-  <meta property="og:title" content="OpenVitals — Camera sensing SDK in C++">
-  <meta property="og:description" content="Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.">
+  <meta property="og:title" content="Cross-Platform SDK Architecture for OpenVitals">
+  <meta property="og:description" content="Rana Usman describes the cross-platform architecture of OpenVitals, a camera sensing SDK in development with one native engine and five platform targets.">
   <meta property="og:url" content="https://ranausman.dev/case-studies/openvitals.html">
   <meta property="og:image" content="https://ranausman.dev/assets/social/openvitals.png">
   <meta property="og:image:type" content="image/png">
@@ -21,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="OpenVitals. A camera-based sensing SDK in development with a shared C++ engine. By Rana Usman.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OpenVitals — Camera sensing SDK in C++">
-  <meta name="twitter:description" content="Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.">
+  <meta name="twitter:title" content="Cross-Platform SDK Architecture for OpenVitals">
+  <meta name="twitter:description" content="Rana Usman describes the cross-platform architecture of OpenVitals, a camera sensing SDK in development with one native engine and five platform targets.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/openvitals.png">
   <meta name="twitter:image:alt" content="OpenVitals. A camera-based sensing SDK in development with a shared C++ engine. By Rana Usman.">
   <link rel="icon" href="../assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -31,7 +32,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
   <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
-  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-metal1">
+  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-seo1">
   <link rel="stylesheet" href="/motherboard/openvitals.css?v=ru-x1-work1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
@@ -116,7 +117,10 @@
 
   <main data-board-chapter="pcie" id="main" tabindex="-1">
     <div class="case-container case-pcb" id="neural-network">
-      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">OpenVitals</span></nav>
+      <div class="case-heading-row">
+        <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">OpenVitals</span></nav>
+        <p class="case-author">By <a href="/#experience" rel="author">Rana Usman</a></p>
+      </div>
       <div class="case-card-shell">
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
@@ -125,12 +129,12 @@
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
-              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-0" x="2" y="2"/></svg><p class="case-eyebrow">Camera sensing / SDK architecture</p>
-                  <h1 class="case-title" id="case-title">OpenVitals</h1>
+              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-0" x="2" y="2"/></svg>
+                  <h1 class="case-title" id="case-title"><span class="case-eyebrow">Cross-platform SDK architecture</span> OpenVitals</h1>
                   <p class="case-status"><strong>Product direction and SDK architecture</strong>In development · Wellness &amp; research</p>
                 </div>
                 <div class="case-hero-detail">
-                  <p class="case-lead">I’m building a camera-based sensing SDK with one C++ engine targeting five platforms. It processes frames locally and reports signal quality alongside pulse estimates.</p>
+                  <p class="case-lead">I’m building a camera-based sensing SDK around a shared native engine for five platform targets. It processes frames locally and reports signal quality alongside pulse estimates.</p>
                   <a class="text-link case-hero-action" href="#architecture">Explore the SDK architecture <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
                 </div>
               </div>
@@ -158,7 +162,7 @@
           <nav aria-label="On this page"><ol>
             <li><a href="#idea"><span aria-hidden="true">01</span>The idea</a></li>
             <li><a href="#capabilities"><span aria-hidden="true">02</span>Capabilities</a></li>
-            <li><a href="#architecture"><span aria-hidden="true">03</span>Architecture</a></li>
+            <li><a href="#architecture"><span aria-hidden="true">03</span>Shared native engine</a></li>
             <li><a href="#engineering"><span aria-hidden="true">04</span>Engineering story</a></li>
             <li><a href="#assessments"><span aria-hidden="true">05</span>Assessment breadth</a></li>
             <li><a href="#contribution"><span aria-hidden="true">06</span>My contribution</a></li>
@@ -192,7 +196,8 @@
           </section>
 
           <section class="case-section" id="architecture" tabindex="-1">
-            <h2><span class="case-chapter" aria-hidden="true">03 /</span>How the native core handles different inputs</h2>
+            <h2><span class="case-chapter" aria-hidden="true">03 /</span>How one native engine serves five platform targets</h2>
+            <p>Each host application controls its own camera. It passes frames and their timing to a shared C++ engine. This keeps the analysis in one place, but each platform still needs a way to supply its pixel layout and timestamps correctly.</p>
             <p>Pulse analysis and model-based assessments use different inputs. Both return results in a common format, so the host application can check timing, units and signal quality.</p>
             <figure class="ov-architecture" aria-labelledby="ov-architecture-caption">
               <div class="ov-paths">
@@ -305,7 +310,7 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/case-studies/openvitals.html",
       "url": "https://ranausman.dev/case-studies/openvitals.html",
-      "name": "OpenVitals — Camera sensing SDK in C++ | Rana Usman",
+      "name": "Cross-Platform SDK Architecture for OpenVitals · Rana Usman",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
       },
@@ -315,18 +320,19 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/case-studies/openvitals.html#breadcrumb"
       },
-      "description": "Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.",
+      "description": "Rana Usman describes the cross-platform architecture of OpenVitals, a camera sensing SDK in development with one native engine and five platform targets.",
       "image": "https://ranausman.dev/assets/social/openvitals.png"
     },
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/openvitals.html#case-study",
-      "headline": "OpenVitals — Camera sensing SDK in C++",
-      "description": "Rana Usman is building OpenVitals, a camera-based sensing SDK for wellness research with a shared C++ engine, local processing and five platform targets.",
+      "headline": "Cross-Platform SDK Architecture for OpenVitals",
+      "description": "Rana Usman describes the cross-platform architecture of OpenVitals, a camera sensing SDK in development with one native engine and five platform targets.",
       "author": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",
         "name": "Rana Usman",
+        "jobTitle": "Technical Solution Architect",
         "url": "https://ranausman.dev/"
       },
       "mainEntityOfPage": {
@@ -346,7 +352,7 @@
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/openvitals.html#architecture",
-          "name": "How the native core handles different inputs"
+          "name": "How one native engine serves five platform targets"
         },
         {
           "@type": "WebPageElement",

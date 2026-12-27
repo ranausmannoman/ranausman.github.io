@@ -7,13 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>RoundHere — Live video, chat and recording | Rana Usman</title>
-  <meta name="description" content="Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.">
+  <title>Live Video and Replay Architecture at RoundHere · Rana Usman</title>
+  <meta name="author" content="Rana Usman">
+  <meta name="description" content="How Rana Usman connected live video and chat at RoundHere while a separate queue handled recording and thumbnail generation for replay.">
   <link rel="canonical" href="https://ranausman.dev/case-studies/roundhere.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
-  <meta property="og:title" content="RoundHere — Live video, chat and recording">
-  <meta property="og:description" content="Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.">
+  <meta property="og:title" content="Live Video and Replay Architecture at RoundHere">
+  <meta property="og:description" content="How Rana Usman connected live video and chat at RoundHere while a separate queue handled recording and thumbnail generation for replay.">
   <meta property="og:url" content="https://ranausman.dev/case-studies/roundhere.html">
   <meta property="og:image" content="https://ranausman.dev/assets/social/roundhere.png">
   <meta property="og:image:type" content="image/png">
@@ -21,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="RoundHere. Building live video, chat and replay for online events. By Rana Usman.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RoundHere — Live video, chat and recording">
-  <meta name="twitter:description" content="Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.">
+  <meta name="twitter:title" content="Live Video and Replay Architecture at RoundHere">
+  <meta name="twitter:description" content="How Rana Usman connected live video and chat at RoundHere while a separate queue handled recording and thumbnail generation for replay.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/roundhere.png">
   <meta name="twitter:image:alt" content="RoundHere. Building live video, chat and replay for online events. By Rana Usman.">
   <link rel="icon" href="../assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -31,7 +32,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
   <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-etch1">
-  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-metal1">
+  <link rel="stylesheet" href="/motherboard/cases.css?v=ru-x1-seo1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <script src="/motherboard/site.js?v=ru-x1-etch1" defer></script>
@@ -111,7 +112,10 @@
 
   <main data-board-chapter="pcie" id="main" tabindex="-1">
     <div class="case-container case-pcb" id="neural-network">
-      <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">RoundHere</span></nav>
+      <div class="case-heading-row">
+        <nav id="breadcrumb" class="case-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">RoundHere</span></nav>
+        <p class="case-author">By <a href="/#experience" rel="author">Rana Usman</a></p>
+      </div>
       <div class="case-card-shell">
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
@@ -120,8 +124,8 @@
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
-              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-4" x="2" y="2"/></svg><p class="case-eyebrow">Live events / Real-time communication</p>
-                  <h1 class="case-title" id="case-title">RoundHere</h1>
+              <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-4" x="2" y="2"/></svg>
+                  <h1 class="case-title" id="case-title"><span class="case-eyebrow">Live video and replay architecture</span> RoundHere</h1>
                   <p class="case-status"><strong>Senior Full-Stack Engineer</strong>Embark · Past contract</p>
                 </div>
                 <div class="case-hero-detail">
@@ -138,7 +142,7 @@
           </div>
         </section>
         <div class="case-content-layout">
-        <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Technical decisions</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
+        <aside class="case-toc" aria-labelledby="case-toc-title"><h2 id="case-toc-title">In this case study</h2><nav aria-label="On this page"><ol><li><a href="#product"><span aria-hidden="true">01</span>The product</a></li><li><a href="#challenge"><span aria-hidden="true">02</span>The challenge</a></li><li><a href="#contribution"><span aria-hidden="true">03</span>My contribution</a></li><li><a href="#decisions"><span aria-hidden="true">04</span>Live video and replay</a></li><li><a href="#outcomes"><span aria-hidden="true">05</span>Outcome</a></li><li><a href="#stack"><span aria-hidden="true">06</span>Relevant stack</a></li></ol></nav></aside>
         <article id="case-study" class="case-article" aria-label="RoundHere case study">
           <!-- case-copy:start -->
           <section class="case-section" id="product" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">01 /</span>The product</h2>
@@ -152,7 +156,7 @@
             <p>At Embark, I worked across Laravel and Vue on an existing product. In the live studio, I integrated Vonage Video controls for devices, captions and hand-raising. In chat, I worked on threads, reactions, pinned messages, attachments, search and admin tools.</p>
             <p>I also contributed to paid sessions, integrated changes from other engineers and regularly promoted application updates for release.</p>
           </section>
-          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Technical decisions</h2>
+          <section class="case-section" id="decisions" tabindex="-1"><h2><span class="case-chapter" aria-hidden="true">04 /</span>Why replay processing ran separately from live interactions</h2>
             <p>I used Laravel broadcasting and a socket connection to deliver events to the Vue interface. I worked on both the backend events and the controls that reflected those changes during a session.</p>
             <figure class="delivery-flow">
               <figcaption>Live updates</figcaption>
@@ -162,7 +166,7 @@
                 <li><strong>Vue</strong>Refresh the session interface.</li>
               </ol>
             </figure>
-            <p>For replay, I used scheduled tasks and queued work to support automatic recording and thumbnail generation. That let us handle processing separately from the interaction taking place in the live studio.</p>
+            <p>For replay, I used scheduled tasks and queued work to support automatic recording and thumbnail generation. A replay could be ready later, while a participant raising a hand needed an immediate response. By moving recording work to a queue, we kept it out of the path that delivered live updates.</p>
             <figure class="delivery-flow">
               <figcaption>Recording and replay</figcaption>
               <ol role="list">
@@ -198,7 +202,7 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/case-studies/roundhere.html",
       "url": "https://ranausman.dev/case-studies/roundhere.html",
-      "name": "RoundHere — Live video, chat and recording | Rana Usman",
+      "name": "Live Video and Replay Architecture at RoundHere · Rana Usman",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
       },
@@ -208,18 +212,19 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/case-studies/roundhere.html#breadcrumb"
       },
-      "description": "Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.",
+      "description": "How Rana Usman connected live video and chat at RoundHere while a separate queue handled recording and thumbnail generation for replay.",
       "image": "https://ranausman.dev/assets/social/roundhere.png"
     },
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/roundhere.html#case-study",
-      "headline": "RoundHere — Live video, chat and recording",
-      "description": "Rana Usman built live studio features and real-time chat for RoundHere, with a separate recording workflow that prepares events for replay.",
+      "headline": "Live Video and Replay Architecture at RoundHere",
+      "description": "How Rana Usman connected live video and chat at RoundHere while a separate queue handled recording and thumbnail generation for replay.",
       "author": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",
         "name": "Rana Usman",
+        "jobTitle": "Technical Solution Architect",
         "url": "https://ranausman.dev/"
       },
       "mainEntityOfPage": {
@@ -244,7 +249,7 @@
         {
           "@type": "WebPageElement",
           "@id": "https://ranausman.dev/case-studies/roundhere.html#decisions",
-          "name": "Technical decisions"
+          "name": "Why replay processing ran separately from live interactions"
         },
         {
           "@type": "WebPageElement",

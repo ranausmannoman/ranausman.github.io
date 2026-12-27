@@ -4,7 +4,9 @@
   margin-inline: auto;
 }
 .case-pcb { padding-bottom: 2.5rem; overflow-wrap: anywhere; }
-.case-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .7rem; padding-block: .8rem; color: var(--ink-2); font: .8125rem/1.5 var(--mono); }
+.case-heading-row, .case-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .7rem; }
+.case-heading-row { justify-content: space-between; padding-block: .8rem; color: var(--ink-2); font: .8125rem/1.5 var(--mono); }
+.case-author a { display: inline-flex; align-items: center; min-height: 44px; }
 .case-page main a, .case-footer a { color: var(--accent); }
 .case-breadcrumb a, .case-metal-bracket a, .case-hero-action, .case-figure-caption a, .case-next-heading a, .case-footer a {
   display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; min-width: 44px;
@@ -115,8 +117,8 @@
 
 .case-stamp { display: block; width: clamp(7rem,13vw,11rem); max-width: 100%; height: auto; margin-bottom: 1.2rem; }
 .case-eyebrow, .case-status { font: .8rem/1.55 var(--mono); }
-.case-eyebrow { color: var(--led); }
-.case-title { color: var(--component-mark); margin: .6rem 0 1.3rem; font: 550 clamp(2.35rem,4.65vw,4.85rem)/1.09 var(--sans); letter-spacing: -.042em; }
+.case-eyebrow { color: var(--led); margin-bottom: .6rem; letter-spacing: normal; }
+.case-title { color: var(--component-mark); margin: 0 0 1.3rem; font: 550 clamp(2.35rem,4.65vw,4.85rem)/1.09 var(--sans); letter-spacing: -.042em; }
 .case-status strong { display: block; font-weight: 600; margin-bottom: .25rem; }
 .case-hero-detail { margin-top: 1.55rem; }
 .case-hero-detail > * + * { margin-top: .85rem; }
@@ -153,6 +155,14 @@
 .case-section h2 .case-chapter { display: inline-block; vertical-align: .25em; margin-right: .55rem; }
 .case-section p, .case-callout p { font: 1rem/1.7 var(--sans); color: var(--ink); }
 .case-section p + p { margin-top: .9rem; }
+.case-section .related-note {
+  padding: .9rem 1rem;
+  border-left: 3px solid var(--trace);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: .8rem/1.55 var(--mono);
+}
+.related-note a { display: block; margin-top: .2rem; font: 550 1rem/1.45 var(--sans); }
 .case-callout { padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--surface-2); }
 .case-page .case-enquiry {
   display: inline-flex;
@@ -189,12 +199,7 @@
   gap: 1.8rem;
   list-style: none;
 }
-.delivery-flow ol + ol {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--metal-2);
-}
-.delivery-flow li {
+.delivery-flow li, .booking-rules {
   position: relative;
   border: 1px solid var(--metal-3);
   border-top: 3px solid var(--trace);
@@ -210,7 +215,7 @@
   font-size: 1rem;
   font-weight: 600;
 }
-.delivery-flow li + li::before {
+.delivery-flow ol li + li::before, .dashboard-inputs li::after {
   content: "";
   position: absolute;
   width: 1rem;
@@ -221,9 +226,17 @@
   background: var(--accent);
   clip-path: polygon(0 43%, 72% 43%, 49% 20%, 59% 10%, 100% 50%, 59% 90%, 49% 80%, 72% 57%, 0 57%);
 }
+/* The two dashboard routes converge on a single set of rules. */
+.dashboard-inputs, .kiosk-channels { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; list-style: none; }
+.dashboard-inputs li::after { top: auto; bottom: -1.45rem; }
+.booking-rules { margin-top: 1.8rem; text-align: center; }
+@container (max-width: 20rem) {
+  .dashboard-inputs, .kiosk-channels { grid-template-columns: 1fr; }
+  .dashboard-inputs li:first-child::after { display: none; }
+}
 @container (min-width: 30rem) {
   .delivery-flow ol { grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); }
-  .delivery-flow li + li::before {
+  .delivery-flow ol li + li::before {
     top: calc(50% - .5rem);
     left: calc(-1.4rem - 1px);
     transform: none;
@@ -318,6 +331,7 @@
   .case-toc ol { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: 0 1rem; }
 }
 @media (max-width: 37em) {
+  .case-heading-row { padding-block: .3rem; }
   .case-pcb, .case-footer { width: calc(100% - 1.5rem); }
   .case-card-body, .case-content-layout, .case-contact-edge { padding: 1.05rem; }
   .case-summary { grid-template-columns: minmax(0,1fr); gap: .8rem; }
@@ -327,10 +341,11 @@
   .schematic-house,.schematic-garment { height: 5.7rem; }
 }
 @media print {
-  .case-page .case-enquiry, .delivery-flow li + li::before { display: none; }
+  .case-page .case-enquiry, .delivery-flow li + li::before, .dashboard-inputs li::after { display: none; }
+  .case-heading-row, .booking-rules { padding: 0; margin: 0; text-align: left; }
   .delivery-flow { padding: 0; margin-block: .6rem; }
   .delivery-flow ol { display: block; list-style: decimal; padding-left: 1.5rem; }
-  .delivery-flow li, .delivery-flow ol + ol { margin: 0; padding: 0; }
+  .delivery-flow li { margin: 0; padding: 0; }
   .delivery-flow strong { display: inline; margin-right: .5rem; }
   .case-pcb,.case-footer,.case-card-body,.case-card-shell,.case-hero,.case-hero-grid,.case-content-layout,.case-article,.case-chip,.case-summary,.case-section,.case-callout { display: block; width: auto; padding: 0; margin: 0; border: 0; box-shadow: none; background: var(--surface); color: var(--ink); }
   .case-breadcrumb,.case-metal-bracket,.case-stamp,.case-toc,.case-contact-edge,.case-footer,.case-hero-action,.case-figure,.case-card-body::before,.case-chip::before,.case-chip::after { display: none; }
