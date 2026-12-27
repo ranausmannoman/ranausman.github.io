@@ -143,7 +143,7 @@
           <h2>What should happen when a developer ships a fix?</h2>
           <p>Picture a client halfway through testing a kiosk. An engineer finishes a change and publishes a build. The kiosk checks for updates. Should it install that build?</p>
           <p>“Keep the kiosk up to date” sounds clear until you put those two people in the same sentence. The engineer needs quick feedback. The client needs to know which version they’re checking and whether they can reproduce yesterday’s result.</p>
-          <p>On <a href="/case-studies/quicktake-health.html#challenge">QuickTake Health</a>, the clinical and wellness apps shared code. Each needed a place for development builds and a separate channel for user acceptance testing (UAT). A clinical kiosk under client review had to keep receiving clinical UAT updates even as developers published other builds.</p>
+          <p>On QuickTake Health, the clinical and wellness apps shared code. Each needed a place for development builds and a separate channel for user acceptance testing (UAT). A clinical kiosk under client review had to keep receiving clinical UAT updates even as developers published other builds.</p>
           <p>That last sentence gives the team a test. Publish a development build and check what the client’s kiosk offers next. A good architecture discussion often ends with a sentence that specific.</p>
         </section>
         <section id="decision" tabindex="-1">
@@ -174,11 +174,11 @@
             <li>Which teams need to agree on the handoff, and who owns it after release?</li>
             <li>What observation would make us pause or reverse the decision?</li>
           </ul>
-          <p>At <a href="/case-studies/guestay.html#decisions">Guestay</a>, the activity was managing bookings while screens moved to a new dashboard. There, the important choice was to keep the booking rules together. On the kiosks, the useful choice was to keep updates separate. The best opening question for either review is the same. What must two people be able to do at the same time without getting in each other’s way?</p>
+          <p>At <a href="/case-studies/guestay.html#decisions">Guestay</a>, staff needed to manage bookings while we moved screens to a new dashboard. We kept <a href="/notes/dashboard-migration.html#rules">one set of booking rules</a> for both dashboards. On the kiosks, we gave each app its own update channels. One question helps explain both decisions. What must two people be able to do at the same time without getting in each other’s way?</p>
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>
-          <a href="/case-studies/quicktake-health.html#decisions">QuickTake Health’s release channels <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/blog/microservices-vs-modular-monolith.html#releases">When is it worth releasing two parts of a system independently? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/legacy-modernization.html">How do you modernize legacy software without disrupting operations? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <a class="primary" href="/#contact">Discuss a project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>

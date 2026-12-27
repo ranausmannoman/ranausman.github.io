@@ -158,6 +158,7 @@
           <h2>Follow one proposal through the application</h2>
           <p>Use a controlled test account and a known example. Open the apron project as the brand that posted it. Check that P-17 appears, that the manufacturer is the expected one and that the right conversation opens.</p>
           <p>Now open the tote project. The apron proposal should be absent. That second check matters because a screen can include every expected record and still show someone else’s proposal.</p>
+          <p>If the records are correct in the database, check what the application reads from its cache. <a href="/blog/multi-tenant-saas-architecture.html#cache">Two shops with the same invoice number</a> illustrate how a lookup can return the wrong customer’s data even after a clean import.</p>
           <p>Use the application check to decide which relationships to verify across the full dataset. A handful of examples can show you what went wrong. They cannot tell you how many records were affected.</p>
         </section>
         <section id="checklist" tabindex="-1">
@@ -173,7 +174,7 @@
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>
-          <a href="/case-studies/makers-row.html#decisions">How Maker’s Row rehearsed its AWS migration <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/blog/legacy-modernization.html#preview">How to compare two systems without placing the same order twice <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/notes/dashboard-migration.html">How to migrate a live admin dashboard one screen at a time <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/cloud-migration-cost.html">How to estimate a cloud migration budget <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>

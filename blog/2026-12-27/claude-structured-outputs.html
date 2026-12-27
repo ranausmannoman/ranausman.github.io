@@ -137,7 +137,7 @@
         <section id="upgrade" tabindex="-1">
           <h2>One test for each way the request can end</h2>
           <p>Anthropic’s <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Opus migration guide</a> calls the mismatch rare. A team can simulate it before upgrading. Feed a saved success, a mismatch response and a provider error through the ticket handler and count how many assignments each produces.</p>
-          <p>The expected totals are one, zero and zero. Then send the corrected ticket through again. A single assignment after recovery is the check that matters to the person waiting for a reply.</p>
+          <p>The expected totals are one, zero and zero. Then send the corrected ticket through again. If the team uses a queue, try one more test. Stop the handler just after it assigns the ticket and see what happens when <a href="/blog/microservices-vs-modular-monolith.html#recovery">the queue delivers the same job twice</a>. A single assignment after recovery is the check that matters to the person waiting for a reply.</p>
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>

@@ -167,7 +167,8 @@
           <h2>Hand over new orders and finish the old ones</h2>
           <p>Start the trial at one packing station. Route new parcels from that station to the replacement. Leave work already assigned to the original application there until it finishes. This is one way to apply the <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig">Strangler Fig pattern</a>, gradually moving responsibility behind a routing decision.</p>
           <p>Agree on a stop rule before the shift. In this example, a duplicate purchase or a missing tracking number in the driver’s file stops the trial. The shift lead sends fresh work back to the old route. The team reconciles open purchases separately. Switching back cannot cancel a label the carrier already sold.</p>
-          <p>Before adding another station, compare the dispatch list, carrier records and pickup file parcel by parcel. Track late parcels and manual corrections alongside software errors. A release that works only because a supervisor fixes every fifth order needs another round of work.</p>
+          <p>Before adding another station, compare the dispatch list, carrier records and pickup file. Match each parcel ID to its tracking number in all three. A <a href="/notes/migration-record-counts.html#pairs">check for mismatched pairs</a> catches two tracking numbers that have changed places without changing the total.</p>
+          <p>Track late parcels and manual corrections alongside software errors. A release that works only because a supervisor fixes every fifth order needs another round of work.</p>
           <p>Retire the old route once the team can also handle late cancellations, reprints and the carrier’s billing cycle. Give someone responsibility for disabling the old jobs and checking the next invoice. That last check is easy to forget when the truck leaves on time.</p>
         </section>
         <aside class="further" aria-label="Related reading">

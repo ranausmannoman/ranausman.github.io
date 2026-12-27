@@ -169,12 +169,13 @@
           <h2>What if a finished job comes back?</h2>
           <p>A worker publishes a replay and stops before it confirms completion to the queue. The queue delivers the job again. The viewer should still see one replay.</p>
           <p>Give each requested output a stable identity, such as the recording ID, format and revision. Enforce one published entry for that combination. A retry can return the existing entry. A deliberate edit gets a new revision. This is an example of the <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling">duplicate delivery problem in queued systems</a>, and both designs need to handle it.</p>
+          <p>Retries get trickier when a job spends money. If a carrier accepts an order for a shipping label but the worker never gets a reply, <a href="/blog/legacy-modernization.html#timeout">how can the team retry without buying a second label?</a></p>
           <p>For a separate service, I’d also want someone on call who can trace a recording across the two systems, spot a growing backlog and roll back a bad worker release without taking the studio down.</p>
           <p>For the conference as originally described, I’d keep the modules together and test four workers. I’d split out replay once independent fixes were worth the extra support work and the team could demonstrate a safe rollback with jobs still in the queue.</p>
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>
-          <a href="/case-studies/roundhere.html#decisions">Recording and replay at RoundHere <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/blog/technical-solution-architect.html#brief">What to include in an architecture decision brief <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/multi-tenant-saas-architecture.html">How do you design a scalable multi-tenant SaaS architecture? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <a class="primary" href="/#contact">Discuss your architecture <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>

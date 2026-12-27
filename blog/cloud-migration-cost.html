@@ -150,7 +150,7 @@
         </section>
         <section id="workload" tabindex="-1">
           <h2>Price the same service on both sides</h2>
-          <p>Start with the busiest period the portal needs to handle. Look at application usage, database load, stored files and how much data leaves the platform. Check how long the team retains backups and how quickly it must restore service after a failure. A cheaper design that loses a recovery option changes what the business is buying.</p>
+          <p>Start with the busiest period the portal needs to handle. Look at application usage, database load, stored files and how much data leaves the platform. Check how long the team retains backups and how quickly it must restore service after a failure. If customers share a database, time how long it takes to <a href="/blog/multi-tenant-saas-architecture.html#restore">restore one customer’s records</a>. A cheaper design that loses a recovery option changes what the business is buying.</p>
           <p>For a sample month, allow $900 for application servers, $1,000 for the database, $300 for storage and backups, $250 for outbound traffic and $350 for monitoring and support. That gives us $2,800 a month, or $33,600 a year.</p>
           <p>For a real estimate, enter the region, service sizes, operating hours and expected usage into a tool such as the <a href="https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html">AWS Pricing Calculator</a>. Save the assumptions with the estimate. If half the traffic comes from one monthly export, measure that export before committing to a transfer budget.</p>
         </section>
@@ -178,7 +178,7 @@
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>
-          <a href="/case-studies/makers-row.html#decisions">How Maker’s Row rehearsed its AWS migration <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/notes/dashboard-migration.html#release">When is it safe to switch staff to a new dashboard? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/legacy-modernization.html">How do you modernize legacy software without disrupting operations? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <a class="primary" href="/#contact">Discuss a migration <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
