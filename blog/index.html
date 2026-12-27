@@ -35,9 +35,11 @@
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-x1-blog1">
+  <link rel="stylesheet" href="/motherboard/edition.css?v=ru-x1-edition1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <script src="/motherboard/site.js?v=ru-x1-blog1" defer></script>
+  <script src="/motherboard/edition.js?v=ru-x1-edition1" defer></script>
 </head>
 <body class="note-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -97,47 +99,264 @@
   </header>
   <section id="daily" aria-labelledby="daily-heading">
     <div class="ruled-title"><h2 id="daily-heading">Daily stories</h2><time datetime="2026-12-27">27 December 2026</time></div>
-    <div class="edition" id="edition-2026-12-27">
-      <article class="cover-story">
-        <img class="story-art" width="600" height="400" src="/assets/editorial/robotics.svg" alt="">
-        <div class="story-info">
-          <div class="kicker"><span>Robotics</span> · 3 min read</div>
-          <h3><a href="/blog/2026-12-27/factory-robot-legs.html">Does a factory robot need legs?</a></h3>
-          <p>Kawasaki builds a robot that can climb stairs. Its chief executive doubts the case for putting humanoids on a mass production line. A look at the company’s less photogenic machines helps explain why.</p>
+    <div id="edition-2026-12-27" class="daily-edition">
+      <div class="feed-tools story-tools" hidden>
+        <div role="group" aria-label="Filter daily stories by topic">
+          <button type="button" value="all" aria-pressed="true">All</button>
+          <button type="button" value="cyber" aria-pressed="false">Security &amp; privacy</button>
+          <button type="button" value="ai" aria-pressed="false">AI &amp; computing</button>
+          <button type="button" value="machines" aria-pressed="false">Robotics &amp; transport</button>
+          <button type="button" value="space" aria-pressed="false">Space</button>
+          <button type="button" value="quantum" aria-pressed="false">Quantum</button>
         </div>
-      </article>
-      <article class="side-story">
-        <img class="story-art" width="600" height="400" src="/assets/editorial/space.svg" alt="">
-        <div class="story-info">
-          <div class="kicker"><span>Space</span> · 2 min read</div>
-          <h3><a href="/blog/2026-12-27/iss-cooling-repair.html">The clamp that took up half a spacewalk</a></h3>
-
+        <label class="story-search">
+          <span class="sr-only">Search daily stories</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" placeholder="Search stories" autocomplete="off">
+        </label>
+      </div>
+      <div class="story-status">
+        <span role="status">40 stories</span>
+        <button type="button" hidden>Clear filters</button>
+      </div>
+      <div class="edition">
+        <article class="cover-story" data-beat="machines" data-summary="Kawasaki makes humanoids and doubts their value on a production line. A four-second cycle and an eight-minute delay explain how both can make sense.">
+          <img class="story-art" width="600" height="400" src="/assets/editorial/robotics.svg" alt="">
+          <div class="story-info">
+            <div class="kicker"><span>Robotics</span> · 3 min read</div>
+            <h3><a href="/blog/2026-12-27/factory-robot-legs.html">Does a factory robot need legs?</a></h3>
+            <p>Kawasaki builds a robot that can climb stairs. Its chief executive doubts the case for putting humanoids on a mass production line. A look at the company’s less photogenic machines helps explain why.</p>
+          </div>
+        </article>
+        <article class="side-story" data-beat="space" data-summary="Two astronauts returned to work on the space station’s cooling system on 27 December after a clamp held up the first attempt to remove a failed pump.">
+          <img class="story-art" width="600" height="400" src="/assets/editorial/space.svg" alt="">
+          <div class="story-info">
+            <div class="kicker"><span>Space</span> · 2 min read</div>
+            <h3><a href="/blog/2026-12-27/iss-cooling-repair.html">The clamp that took up half a spacewalk</a></h3>
+          </div>
+        </article>
+        <article class="side-story" data-beat="ai" data-summary="SK hynix chose eight memory layers for its first HBM4E production run. That leaves a 128 GB difference in an example with eight stacks per processor.">
+          <img class="story-art" width="600" height="400" src="/assets/editorial/memory.svg" alt="">
+          <div class="story-info">
+            <div class="kicker"><span>Chips</span> · 3 min read</div>
+            <h3><a href="/blog/2026-12-27/sk-hynix-hbm4e-production.html">SK hynix starts HBM4E production with a smaller stack</a></h3>
+          </div>
+        </article>
+        <article class="side-story" data-beat="cyber" data-summary="Samsung Pakistan lists different security end dates for the Galaxy S26 and S26 FE. What the seven-month gap means for a new or second-hand phone.">
+          <img class="story-art" width="600" height="400" src="/assets/editorial/mobile.svg" alt="">
+          <div class="story-info">
+            <div class="kicker"><span>Mobile security</span> · 2 min read</div>
+            <h3><a href="/blog/2026-12-27/galaxy-s26-security-support.html">Which Galaxy S26 gets seven extra months of security updates?</a></h3>
+          </div>
+        </article>
+        <article class="side-story" data-beat="ai" data-summary="Things 3.26 lets AI assistants add tasks from a chat. Compare cloud access with the Mac connection before giving an assistant access to existing projects.">
+          <img class="story-art" width="600" height="400" src="/assets/editorial/tasks.svg" alt="">
+          <div class="story-info">
+            <div class="kicker"><span>AI tools</span> · 3 min read</div>
+            <h3><a href="/blog/2026-12-27/things-chatgpt-claude.html">Can ChatGPT read your to-do list in Things?</a></h3>
+          </div>
+        </article>
+      </div>
+      <section class="digest" aria-labelledby="stories-cyber">
+        <h3 id="stories-cyber">Cybersecurity &amp; privacy</h3>
+        <div class="digest-grid">
+          <article data-beat="cyber">
+            <div class="kicker"><span>Device security</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/pakistan-apple-update.html">The extra digit in Pakistan’s iPhone update alert</a></h4>
+            <p>Pakistan’s National CERT urged iPhone and iPad owners to check their software. Apple lists a backup security fix in 27.3.1 and explains who may be at risk.</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Online shopping</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/holiday-shopping-ad-receipt.html">The screenshot to save before a holiday sale ends</a></h4>
+            <p>The US FTC’s holiday shopping alert explains which details to save when ordering online in case the parcel arrives late, looks different or never turns up.</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Data privacy</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/sompo-survey-comments.html">What was in the comments box on Sompo’s surveys?</a></h4>
+            <p>Sompo Japan is reviewing up to 960,000 records with survey comments after a supplier incident. A blank text box complicates the count of sensitive data.</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Travel privacy</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/eurostar-booking-alert.html">A Eurostar booking is worth checking twice</a></h4>
+            <p>Eurostar’s supplier incident left payment and passport details outside the reported breach. A message about a real journey still warrants a separate check.</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Privacy data</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/uk-breach-report-totals.html">The UK came within 49 breach reports of a full-year record</a></h4>
+            <p>The UK recorded 3,270 cyber incidents involving personal data in nine months. The regulator explains why counting rows can give readers a different answer.</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Business security</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/cyber-holiday-handover.html">Who answers a security alert when the office is closed?</a></h4>
+            <p>Australia’s holiday security advisory raises a practical question for small teams. Can the person covering the break reach someone authorised to act?</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Online safety</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/tiktok-screen-time-eu.html">What happens at minute 61 on TikTok?</a></h4>
+            <p>The EU fined TikTok €1.91 billion over its design. TikTok plans to appeal. The two sides disagree about how well the app helps people stop scrolling.</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Digital rights</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/age-check-privacy.html">Who keeps the selfie after an age check?</a></h4>
+            <p>The UK reviewed 14 age-check providers. Some processed images on the device. Users still faced uncertainty about who handles their data and how to appeal.</p>
+          </article>
+          <article data-beat="cyber">
+            <div class="kicker"><span>Scam protection</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/android-saved-contact-warning.html">Why Android might warn you about a call from Mum</a></h4>
+            <p>Google expanded fake call detection to India in December. The protection has a surprising requirement involving the phone at the other end.</p>
+          </article>
         </div>
-      </article>
-      <article class="side-story">
-        <img class="story-art" width="600" height="400" src="/assets/editorial/memory.svg" alt="">
-        <div class="story-info">
-          <div class="kicker"><span>Chips</span> · 3 min read</div>
-          <h3><a href="/blog/2026-12-27/sk-hynix-hbm4e-production.html">SK hynix starts HBM4E production with a smaller stack</a></h3>
-
+      </section>
+      <section class="digest" aria-labelledby="stories-ai">
+        <h3 id="stories-ai">AI, software &amp; hardware</h3>
+        <div class="digest-grid">
+          <article data-beat="ai">
+            <div class="kicker"><span>AI research</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/egnium-training-data-challenge.html">Can a better dataset win on the same CPU?</a></h4>
+            <p>VIDRAFT’s new competition gives entrants the same training engine and asks them to improve what it learns from a small file of text.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Infrastructure</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/texas-ai-campus-power-lease.html">An AI tenant signs for all 180 MW at a Texas campus</a></h4>
+            <p>A New Era Energy lease in Ector County commits a tenant to 180 MW. The contract reveals who pays for unused space and when rent starts.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Browsers</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/arc-browser-shutdown.html">Arc has closed. What happens to your tabs?</a></h4>
+            <p>Arc stopped working on Mac and Windows on December 22. Local exports still work, and there are a few surprises when moving Spaces and link rules to Dia.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Developer tools</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/devin-iphone-ipad.html">Devin brings code review to the iPhone and iPad</a></h4>
+            <p>Cognition’s Devin app runs coding jobs in the cloud and brings decisions to a phone. A simple invoice bug shows where mobile review helps.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Hardware</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/samsung-socamm2-server-memory.html">Why Samsung laid its server memory flat</a></h4>
+            <p>Samsung’s SOCAMM2 team details how it made mobile memory replaceable in a server and built a test platform before a suitable server board existed.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Developer tools</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/claude-structured-outputs.html">Claude 5.6 adds a failure case for structured replies</a></h4>
+            <p>Claude Opus 5.6 and Sonnet 5.6 can report a schema mismatch. Here’s how to catch it before an app acts on a reply.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>On-device AI</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/liquid-ai-dflash2-phone.html">How a second model sped up AI on a Galaxy phone</a></h4>
+            <p>Liquid AI measured a jump from 40 to 178 text tokens a second on a Galaxy S26 Ultra. A second, smaller model did the guessing.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>AI tools</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/meta-muse-network.html">Meta’s Muse assistants can now compare calendars</a></h4>
+            <p>Meta’s Muse Network lets invited assistants coordinate plans. A shared trip shows how calendar availability, approvals and a group planner fit together.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>AI research</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/olmo-training-google-tpus.html">How Olmo uses 4.1 billion parameters per token</a></h4>
+            <p>Ai2 and Google Cloud describe a 17.8-day training run for the next Olmo model and why only a fraction of its parameters contribute to each token.</p>
+          </article>
         </div>
-      </article>
-      <article class="side-story">
-        <img class="story-art" width="600" height="400" src="/assets/editorial/mobile.svg" alt="">
-        <div class="story-info">
-          <div class="kicker"><span>Mobile security</span> · 2 min read</div>
-          <h3><a href="/blog/2026-12-27/galaxy-s26-security-support.html">Which Galaxy S26 gets seven extra months of security updates?</a></h3>
-
+      </section>
+      <section class="digest" aria-labelledby="stories-machines">
+        <h3 id="stories-machines">Robotics, autonomous machines &amp; transport</h3>
+        <div class="digest-grid">
+          <article data-beat="machines">
+            <div class="kicker"><span>Self-driving cars</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/berlin-robotaxi-mapping.html">What does a Berlin robotaxi permit buy you?</a></h4>
+            <p>Verne can map Berlin and prepare for robotaxi trials. A look at Zagreb shows how much the booking screen can hide about a ride.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Factory automation</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/toyota-motomachi-assembly.html">How Toyota plans to rebuild a factory that can make nine models</a></h4>
+            <p>Toyota plans to stop the mass-production lines at Motomachi in 2029. Building different cars in sequence poses a problem for its new robots.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Autonomous vehicles</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/motional-las-vegas-robotaxi.html">Who tells a driverless taxi it’s time to leave?</a></h4>
+            <p>In Las Vegas, Motional’s driverless IONIQ 5 lets riders start a trip from the Uber app or a cabin screen. Here’s what happens between matching and moving.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Rail technology</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/nj-transit-multilevel-power-cars.html">The first new NJ Transit double-deckers still need a locomotive</a></h4>
+            <p>New Jersey’s first four Multilevel III cars carry passengers. A later version can haul two other coaches and change how trains leave each stop.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Aviation</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/vietjet-a330neo-cabin.html">Same Airbus, 92 more seats. Where do they go?</a></h4>
+            <p>Vietjet’s first A330-900 carries 389 seats. A comparison with Malaysia Airlines shows how differently two airlines can use the same aircraft type.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Drone delivery</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/amazon-zipline-drone-pod.html">Why Amazon wants a second route through the air</a></h4>
+            <p>Amazon plans to add Zipline at smaller US sites in 2027. The aircraft will stay above the customer while a tethered pod carries the package down.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Marine engineering</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/mirai-ii-winter-ice-trial.html">Japan can move an icebreaker’s delivery date. Can it move winter?</a></h4>
+            <p>Sea trials pushed the handover of Japan’s research vessel Mirai II into January. Its crew still needs winter ice in the Sea of Okhotsk.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Robotics</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/spot-veho-doorstep-delivery.html">Who shows a delivery robot where the lawn begins?</a></h4>
+            <p>In a Boston-area test, a human maps the way to the door for Spot. How often the four-legged robot can reuse that route may determine its value.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Robot learning</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/mimic-video-robot-grasp.html">What does a robot learn from watching a hand move?</a></h4>
+            <p>Black Forest Labs has acquired mimic. Their joint experiment asks whether predicting a video helps a robot recover when its fingers miss.</p>
+          </article>
         </div>
-      </article>
-      <article class="side-story">
-        <img class="story-art" width="600" height="400" src="/assets/editorial/tasks.svg" alt="">
-        <div class="story-info">
-          <div class="kicker"><span>AI tools</span> · 3 min read</div>
-          <h3><a href="/blog/2026-12-27/things-chatgpt-claude.html">Can ChatGPT read your to-do list in Things?</a></h3>
-
+      </section>
+      <section class="digest" aria-labelledby="stories-space">
+        <h3 id="stories-space">Space technology &amp; astronomy</h3>
+        <div class="digest-grid">
+          <article data-beat="space">
+            <div class="kicker"><span>Space technology</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/hubble-hydrogen-ds-tuc.html">Hubble spotted hydrogen heading the wrong way</a></h4>
+            <p>Light from a young star revealed hydrogen falling back toward it. How astronomers pieced together a magnetic link to the planet DS Tuc A b.</p>
+          </article>
+          <article data-beat="space">
+            <div class="kicker"><span>Space technology</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/curiosity-mars-selfie.html">Curiosity’s record-breaking selfie took two cameras and six days</a></h4>
+            <p>The Mars rover passed Opportunity on its 5,112th sol. The engineering behind its portrait explains why there is no single shutter time for the image.</p>
+          </article>
+          <article data-beat="space">
+            <div class="kicker"><span>Spaceflight</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/loxsat-oxygen-transfer.html">Three ways to move liquid oxygen when there’s no downhill</a></h4>
+            <p>LOXSAT will test three ways to transfer liquid oxygen between tanks in orbit. One puts heat to work in a mission that also has to keep the tanks cold.</p>
+          </article>
+          <article data-beat="space">
+            <div class="kicker"><span>Autonomous flight</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/moonfall-lunar-drones.html">Why NASA is testing a Moon drone with propellers</a></h4>
+            <p>The lunar drones will use rocket engines. A commercial quadcopter near Los Angeles is helping NASA test how they decide where to land.</p>
+          </article>
         </div>
-      </article>
+      </section>
+      <section class="digest" aria-labelledby="stories-quantum">
+        <h3 id="stories-quantum">Quantum computing &amp; sensing</h3>
+        <div class="digest-grid">
+          <article data-beat="quantum">
+            <div class="kicker"><span>Quantum sensing</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/infleqtion-rydberg-radio-sensor.html">What does a radio signal look like to an atom?</a></h4>
+            <p>Infleqtion wants to buy Rydberg Technologies. Its sensors measure radio waves by watching how light passes through a gas of atoms.</p>
+          </article>
+          <article data-beat="quantum">
+            <div class="kicker"><span>Quantum computing</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/aalto-quantum-processor-wiring.html">How much room does a qubit need outside the chip?</a></h4>
+            <p>Aalto University’s quantum lab aims to move control electronics closer to qubits. How much space will the rest of the machine need as it grows?</p>
+          </article>
+          <article data-beat="quantum">
+            <div class="kicker"><span>Quantum computing</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/canada-quantum-champions-second-phase.html">Who can apply for Canada’s next round of quantum funding?</a></h4>
+            <p>Canada proposed up to C$200 million for the second phase of its quantum programme. Eligibility starts with the four companies from the first round.</p>
+          </article>
+          <article data-beat="quantum">
+            <div class="kicker"><span>Quantum computing</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-27/cesium-atoms-one-fiber.html">One optical fiber, 200 traps and a question about the neighbors</a></h4>
+            <p>Researchers at Waseda and RIKEN used light to address individual cesium atoms beside a shared optical fiber. Here’s what the experiment actually measured.</p>
+          </article>
+        </div>
+      </section>
     </div>
   </section>
   <section id="guides" aria-labelledby="guides-heading">
@@ -317,6 +536,111 @@
         },
         {
           "@id": "https://ranausman.dev/blog/2026-12-27/things-chatgpt-claude.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/pakistan-apple-update.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/holiday-shopping-ad-receipt.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/sompo-survey-comments.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/eurostar-booking-alert.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/uk-breach-report-totals.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/cyber-holiday-handover.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/tiktok-screen-time-eu.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/age-check-privacy.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/android-saved-contact-warning.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/egnium-training-data-challenge.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/texas-ai-campus-power-lease.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/arc-browser-shutdown.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/devin-iphone-ipad.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/samsung-socamm2-server-memory.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/claude-structured-outputs.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/liquid-ai-dflash2-phone.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/meta-muse-network.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/olmo-training-google-tpus.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/berlin-robotaxi-mapping.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/toyota-motomachi-assembly.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/motional-las-vegas-robotaxi.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/nj-transit-multilevel-power-cars.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/vietjet-a330neo-cabin.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/amazon-zipline-drone-pod.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/mirai-ii-winter-ice-trial.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/spot-veho-doorstep-delivery.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/mimic-video-robot-grasp.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/hubble-hydrogen-ds-tuc.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/curiosity-mars-selfie.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/loxsat-oxygen-transfer.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/moonfall-lunar-drones.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/infleqtion-rydberg-radio-sensor.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/aalto-quantum-processor-wiring.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/canada-quantum-champions-second-phase.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-27/cesium-atoms-one-fiber.html#article"
         },
         {
           "@id": "https://ranausman.dev/blog/technical-solution-architect.html#article"

@@ -1,0 +1,133 @@
+/* The full edition is readable without scripts, including in print. */
+.story-tools { border: 0; padding: 0; gap: .75rem; }
+.story-tools button { border-color: var(--line); }
+.story-search {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding-inline: .8rem;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--metal-3);
+  flex: 1 1 14rem;
+  max-width: 23rem;
+  min-width: 0;
+}
+.story-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.story-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  min-height: 42px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+.story-search input::placeholder { color: var(--ink-3); opacity: 1; }
+.story-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  color: var(--ink-2);
+  font: .84rem/1.5 var(--mono);
+}
+.story-status button {
+  background: none;
+  color: var(--accent);
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.digest { margin-top: clamp(2rem,4vw,3.8rem); }
+.digest > h3 {
+  font-size: clamp(1.5rem,2.2vw,2rem);
+  letter-spacing: -.035em;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--trace);
+  text-wrap: balance;
+}
+.digest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  column-gap: clamp(1.5rem,4vw,4rem);
+}
+.digest article {
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(1.2rem,2.2vw,1.85rem);
+  position: relative;
+}
+.digest h4 {
+  font-size: clamp(1.25rem,1.7vw,1.58rem);
+  line-height: 1.2;
+  font-weight: 565;
+  letter-spacing: -.03em;
+  margin: .46rem 0 .6rem;
+  text-wrap: pretty;
+}
+.digest p {
+  color: var(--ink-2);
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+.digest a::after { content: ""; position: absolute; inset: 0; }
+.digest a:is(:hover,:focus-visible) { color: var(--accent); }
+.filtered .edition { row-gap: 1.3rem; }
+.filtered .edition article {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  align-items: center;
+  gap: 1rem;
+  grid-row: auto;
+  border: 0;
+  padding: 0;
+}
+.filtered .edition .story-art { height: auto; }
+.filtered .edition .story-info { margin: 0; }
+.filtered .edition .cover-story h3 { font-size: clamp(1.13rem, 1.6vw, 1.42rem); line-height: 1.23; }
+.filtered .cover-story p { display: none; }
+.filtered .edition[hidden] + .digest, .filtered .digest[hidden] + .digest { margin-top: .8rem; }
+
+/* Key figures use selectable text alongside the illustration. */
+.story-facts { margin: 0; background: var(--surface); border: 1px solid var(--line); }
+.story-facts img { display: block; width: 100%; height: auto; }
+.story-facts dl { margin: 0; padding: .3rem clamp(.85rem,2vw,1.6rem); }
+.story-facts dl div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: .6rem;
+  padding-block: .78rem;
+}
+.story-facts dl div + div { border-top: 1px solid var(--line); }
+.story-facts dt { color: var(--ink-2); font: .9rem/1.5 var(--mono); }
+.story-facts dd { margin: 0; text-align: right; font-weight: 570; color: var(--accent); }
+@media (max-width: 68em) {
+  .story-search { max-width: none; }
+}
+@media (max-width: 56em) {
+  .digest-grid { grid-template-columns: minmax(0,1fr); }
+  .story-tools [role="group"] { flex: 1 0 100%; }
+}
+@media (max-width: 36em) {
+  .story-tools [role="group"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .story-tools button { padding: .35rem .2rem; line-height: 1.2; }
+  .story-status { font-size: .78rem; }
+  .story-status button { flex-shrink: 0; }
+  .story-facts dt { font-size: .8rem; }
+  .story-facts dd { font-size: .92rem; }
+}
+@media print {
+  .story-facts img, .story-status { display: none; }
+  .digest-grid { display: block; }
+  .story-facts { break-inside: avoid; }
+}
