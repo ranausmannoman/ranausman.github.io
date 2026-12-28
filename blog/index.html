@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="/motherboard/edition.css?v=ru-0aa3e81bd4df">
   <link rel="stylesheet" href="/motherboard/topics.css?v=ru-273b46ec69a9">
   <link rel="stylesheet" href="/motherboard/project-paths.css?v=ru-7f590f0613fb">
-  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-1d816dd5f561">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-1a56e9881c3b" defer></script>
@@ -129,7 +129,7 @@
         </label>
       </div>
       <div class="story-status">
-        <span role="status">52 stories</span>
+        <span role="status">53 stories</span>
         <button type="button" hidden>Clear filters</button>
       </div>
       <div class="dated-stories" id="edition-2026-12-28" role="group" aria-label="28 December 2026">
@@ -447,6 +447,11 @@
       <section class="digest" id="background-guides" aria-labelledby="background-heading">
         <h3 id="background-heading">Background guides</h3>
         <div class="digest-grid">
+          <article data-beat="ai" data-summary="Daybreak Red access and evaluation conditions for security reviews by OpenAI and Anthropic.">
+            <div class="kicker"><span>AI releases · 21 Dec 2026 announcements</span></div>
+            <h4><a href="/blog/briefs/gpt-6-2-cyber-claude-5-6.html">GPT‑6.2 Cyber and Claude 5.6 in a release review</a></h4>
+            <p>Which customers get the model? A detail about access and a footnote about safeguards change how to interpret two vendor announcements.</p>
+          </article>
           <article data-beat="ai">
             <div class="kicker"><span>OpenAI · 18 Dec announcement</span></div>
             <h4><a href="/blog/2026-12-28/intel-mac-chatgpt-codex-support.html">OpenAI ends Intel Mac support for ChatGPT and Codex on 15 January</a></h4>
@@ -495,7 +500,7 @@
       <li>
         <a href="/blog/topics/cybersecurity/">
           <img src="/assets/editorial/mobile.svg" width="600" height="400" alt="" loading="lazy">
-          <span><strong>Cybersecurity</strong><small>Data breaches, scams and privacy</small></span>
+          <span><strong>Cybersecurity</strong><small>Patching, recovery, scams and privacy</small></span>
           <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
         </a>
       </li>
@@ -516,15 +521,35 @@
       <li>
         <a href="/blog/topics/quantum-computing/">
           <img src="/assets/editorial/briefs/fiber.svg" width="480" height="184" alt="" loading="lazy">
-          <span><strong>Quantum computing</strong><small>Qubits, sensors and research</small></span>
+          <span><strong>Quantum computing</strong><small>Qubits, sensors and encryption</small></span>
           <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
         </a>
       </li>
     </ul>
   </section>
   <section id="guides" aria-labelledby="guides-heading">
-    <div class="ruled-title"><h2 id="guides-heading">Software architecture guides</h2><span>11 articles</span></div>
+    <div class="ruled-title"><h2 id="guides-heading">Software architecture guides</h2><span>13 articles</span></div>
     <ul class="guide-list" role="list">
+      <li>
+        <a href="/blog/verify-ai-generated-code.html">
+          <svg class="guide-icon" viewBox="-28 -4 152 104" aria-hidden="true" focusable="false" stroke="var(--accent)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="86" height="79" rx="5"/><path d="M24 26h12m-12 19h12M24 64h12m18-32h18l-6-7m6 7-6 7M54 56h18m-12-7-6 7 6 7"/></svg>
+          <div><div class="kicker"><span>AI-assisted development</span> · Worked example</div>
+            <h3>How do you verify AI-generated code?</h3>
+            <p>Reorder three rows and watch one studio lose a credit. Use ten sample cases to review an AI-assisted change and decide what should block a release.</p>
+          </div>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/backup-restore-test.html">
+          <svg class="guide-icon" viewBox="-28 -4 152 104" aria-hidden="true" focusable="false" stroke="var(--accent)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36a38 38 0 1 1 1 29M12 15v21h22m15-9v23l17 9"/><path d="M3 49h15M1 57h13"/></svg>
+          <div><div class="kicker"><span>Disaster recovery</span> · Worked example</div>
+            <h3>Did the backup restore meet RTO and RPO?</h3>
+            <p>A database returns in 32 minutes, but the repair desk needs 67. Test recovery time and the gap in restored work orders against two separate targets.</p>
+          </div>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
       <li>
         <a href="/blog/software-architecture-review.html">
           <svg viewBox="-36 -12 168 120" class="guide-icon" aria-hidden="true" focusable="false" stroke="var(--accent)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="11" width="61" height="65" rx="3"/><path d="M22 27h35M22 39h16M22 52h10M72 71l15 15"/><circle cx="58" cy="57" r="19"/></svg>
@@ -676,12 +701,13 @@
   <section class="editorial" aria-labelledby="editorial">
     <div class="ruled-title"><h2 id="editorial" tabindex="-1">About this blog</h2></div>
     <p><a href="/#experience">Rana Usman</a> publishes this blog. The <a href="#guides">architecture guides</a> work through design decisions with examples you can test. The <a href="/#work">case studies</a> describe his role on each project, including work still in development.</p>
-    <p>The <a href="#daily">technology briefs</a> explain announcements, research and reporting from other publications. Each brief links to its sources. Dates on these pages show when the briefs appeared here. The linked sources have their own publication dates.</p>
+    <p>The <a href="#daily">technology briefs</a> explain announcements, research and reporting from other publications. Each brief links to its sources. Publication and editing dates refer to this blog. Announcement dates refer to the original sources. A publisher link identifies who runs the site. A byline names the author of a particular piece.</p>
   </section>
   <a class="more-link" href="/cyber-news/">Explore Cyber News <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
 </main>
 <footer class="page note-footer">
   <p>© 2026 Rana Usman · Lahore, Pakistan</p>
+  <a href="mailto:usman@ranausman.dev">usman@ranausman.dev</a>
   <a href="/blog/">Blog</a>
   <a href="/">Back to portfolio</a>
   <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause motion</button>
@@ -915,6 +941,12 @@
           "@id": "https://ranausman.dev/blog/2026-12-27/cesium-atoms-one-fiber.html#article"
         },
         {
+          "@id": "https://ranausman.dev/blog/verify-ai-generated-code.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/backup-restore-test.html#article"
+        },
+        {
           "@id": "https://ranausman.dev/blog/software-architecture-review.html#article"
         },
         {
@@ -946,6 +978,9 @@
         },
         {
           "@id": "https://ranausman.dev/notes/migration-record-counts.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/briefs/gpt-6-2-cyber-claude-5-6.html#article"
         },
         {
           "@id": "https://ranausman.dev/blog/2026-12-28/intel-mac-chatgpt-codex-support.html#article"

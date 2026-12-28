@@ -1,0 +1,190 @@
+{
+  "description": "Synthetic acceptance cases for splitting whole compute credits. No customer data.",
+  "contract": "Credits and usage are non-negative integers. Each studio ID occurs once. Reject zero total usage. Allocate the whole part of each proportional share, then distribute leftover units in order of decreasing fractional remainder. Break equal remainders by ascending studio ID. Compare by ID, ignoring row order.",
+  "cases": [
+    {
+      "id": "equal",
+      "credits": 10,
+      "usage": [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          1
+        ]
+      ],
+      "expected": {
+        "A": 4,
+        "B": 3,
+        "C": 3
+      }
+    },
+    {
+      "id": "reordered",
+      "credits": 10,
+      "usage": [
+        [
+          "C",
+          1
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          1
+        ]
+      ],
+      "expected": {
+        "A": 4,
+        "B": 3,
+        "C": 3
+      }
+    },
+    {
+      "id": "unequal",
+      "credits": 11,
+      "usage": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          3
+        ],
+        [
+          "C",
+          5
+        ]
+      ],
+      "expected": {
+        "A": 2,
+        "B": 3,
+        "C": 6
+      }
+    },
+    {
+      "id": "two-left",
+      "credits": 2,
+      "usage": [
+        [
+          "C",
+          1
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "A",
+          1
+        ]
+      ],
+      "expected": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      }
+    },
+    {
+      "id": "idle",
+      "credits": 7,
+      "usage": [
+        [
+          "A",
+          0
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          2
+        ]
+      ],
+      "expected": {
+        "A": 0,
+        "B": 2,
+        "C": 5
+      }
+    },
+    {
+      "id": "zero-budget",
+      "credits": 0,
+      "usage": [
+        [
+          "A",
+          1
+        ]
+      ],
+      "expected": {
+        "A": 0
+      }
+    },
+    {
+      "id": "zero-total",
+      "credits": 4,
+      "usage": [
+        [
+          "A",
+          0
+        ],
+        [
+          "B",
+          0
+        ]
+      ],
+      "error": "ZERO_USAGE"
+    },
+    {
+      "id": "duplicate",
+      "credits": 4,
+      "usage": [
+        [
+          "A",
+          2
+        ],
+        [
+          "A",
+          1
+        ]
+      ],
+      "error": "DUPLICATE_ID"
+    },
+    {
+      "id": "negative",
+      "credits": 4,
+      "usage": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          -1
+        ]
+      ],
+      "error": "INVALID_AMOUNT"
+    },
+    {
+      "id": "fraction",
+      "credits": 2.5,
+      "usage": [
+        [
+          "A",
+          1
+        ]
+      ],
+      "error": "INVALID_AMOUNT"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <title>Two questions for a release review</title>
+  <defs>
+    <pattern id="pins" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.25" fill="#64656b" opacity=".45"/></pattern>
+    <pattern id="bus" width="13" height="24" patternUnits="userSpaceOnUse"><rect x="2" width="6" height="24" fill="#b79a72"/></pattern>
+    <g id="board">
+      <rect x="72" y="44" width="142" height="106" fill="url(#bus)"/>
+      <path d="M43 61h188l15 15v57H43z" fill="#292a2d" stroke="#7a756b" stroke-width="2"/>
+      <circle cx="56" cy="75" r="3" fill="#939398"/>
+    </g>
+    <g id="port"><circle r="7" fill="#161619" stroke="currentColor" stroke-width="3"/><circle r="2" fill="currentColor"/></g>
+  </defs>
+  <rect width="600" height="400" fill="#151517"/>
+  <rect width="600" height="400" fill="url(#pins)"/>
+  <g fill="none" stroke="#584f43" stroke-width="1.5">
+    <path d="M0 202h217l38-38h23m-278 52h223l38-38h17M306 0v45l76 76h218M326 0v36l68 68h206M330 400v-40l76-76h194M355 400v-34l65-65h180"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linejoin="round">
+    <path stroke="#f4ad68" d="M238 91h68l53 53v36h61M238 105h62l45 45v44h75"/>
+    <path stroke="#96d3c1" d="M238 294h62l45-45v-33h75M238 308h68l53-53v-25h61"/>
+    <path stroke="#f6f0de" d="M530 200h70"/>
+  </g>
+  <use href="#board"/><use href="#board" y="203"/>
+  <use href="#port" x="306" y="91" color="#f4ad68"/><use href="#port" x="306" y="308" color="#96d3c1"/>
+  <rect x="411" y="143" width="106" height="114" fill="url(#bus)"/>
+  <path d="M390 157h136l13 13v73H390z" fill="#292a2d" stroke="#e8dfc9" stroke-width="2"/>
+  <g font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle">
+    <text x="144" y="104" fill="#ffbe81">ACCESS</text>
+    <text x="144" y="307" fill="#9ddfcd">CONDITIONS</text>
+    <text x="465" y="208" fill="#fff5df">REVIEW</text>
+  </g>
+</svg>

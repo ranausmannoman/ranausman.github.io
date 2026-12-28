@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-3c6c31b00b7a">
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-98b9f11e6dc5">
   <link rel="stylesheet" href="/motherboard/topics.css?v=ru-273b46ec69a9">
-  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-1d816dd5f561">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-1a56e9881c3b" defer></script>
@@ -149,6 +149,21 @@
       </article>
     </div>
   </section>
+  <section class="topic-group" aria-labelledby="verification">
+    <div class="ruled-title"><h2 id="verification" tabindex="-1">What would stop a release?</h2></div>
+    <div class="topic-stories">
+      <article>
+        <div class="kicker"><span>Architecture guide</span></div>
+        <h3><a href="/blog/verify-ai-generated-code.html">How do you verify AI-generated code? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Try a change that passes the total check but gives a credit to the wrong studio. Download the inputs and expected results.</p>
+      </article>
+      <article>
+        <div class="kicker"><span>Architecture guide</span></div>
+        <h3><a href="/blog/backup-restore-test.html">Did the backup restore meet RTO and RPO? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Choose the event that stops the recovery clock. Then check the last complete record against the agreed recovery point.</p>
+      </article>
+    </div>
+  </section>
   <section class="topic-group" aria-labelledby="migrating-a-live-system">
     <div class="ruled-title"><h2 id="migrating-a-live-system">Legacy modernization and data migration</h2></div>
     <div class="topic-stories">
@@ -195,6 +210,7 @@
 </main>
 <footer class="page note-footer">
   <p>© 2026 Rana Usman · Lahore, Pakistan</p>
+  <a href="mailto:usman@ranausman.dev">usman@ranausman.dev</a>
   <a href="/blog/">Blog</a>
   <a href="/">Back to portfolio</a>
   <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause motion</button>
@@ -251,7 +267,7 @@
       "@type": "ItemList",
       "@id": "https://ranausman.dev/blog/topics/software-architecture/#reading",
       "name": "Software architecture",
-      "numberOfItems": 12,
+      "numberOfItems": 14,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -304,24 +320,36 @@
         {
           "@type": "ListItem",
           "position": 9,
+          "name": "How do you verify AI-generated code?",
+          "url": "https://ranausman.dev/blog/verify-ai-generated-code.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Did the backup restore meet RTO and RPO?",
+          "url": "https://ranausman.dev/blog/backup-restore-test.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
           "name": "How do you modernize legacy software without disrupting operations?",
           "url": "https://ranausman.dev/blog/legacy-modernization.html"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 12,
           "name": "How we modernized Guestay’s dashboard without interrupting bookings",
           "url": "https://ranausman.dev/case-studies/guestay.html"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 13,
           "name": "How to migrate a live admin dashboard one screen at a time",
           "url": "https://ranausman.dev/notes/dashboard-migration.html"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 14,
           "name": "Why matching record counts can miss migration errors",
           "url": "https://ranausman.dev/notes/migration-record-counts.html"
         }

@@ -160,3 +160,6 @@
     margin-block-end: .5rem;
   }
 }
+
+/* Keep the address as one accessible string, including in flex footers. */
+a[href^="mailto:"] { overflow-wrap: anywhere; }
