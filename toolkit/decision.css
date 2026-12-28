@@ -1,0 +1,7 @@
+#service-review .service-questions { display: grid; min-width: 0; gap: .85rem; margin-block: 1.1rem; }
+#service-review .service-questions > * { min-width: 0; margin: 0; }
+#service-review select { white-space: normal; min-height: 3rem; height: auto; }
+#service-review .kit-result { margin-block: 1.25rem; }
+#split-list { list-style: none; padding: 0; margin: .6rem 0 1.2rem; }
+#split-list li { border-bottom: 1px solid var(--line); padding-block: .55rem; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+#split-list span { font: 500 .84rem/1.45 var(--mono); color: var(--accent); }

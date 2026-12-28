@@ -373,3 +373,13 @@
  .book-jacket {grid-template-columns:minmax(0,1fr);}
  .contact-intro,.book-authors,.boot-log,.service-tags li {overflow-wrap:anywhere;}
 }
+
+/* The full menu keeps all destinations available on narrow screens. */
+@media (min-width: 45.01rem) and (max-width: 71rem) {
+  .portfolio-page .head-links a[href="/cyber-news/"] { display: none; }
+  .portfolio-page .head-links { gap: .95rem; }
+  .portfolio-page .mast-inner { gap: 1rem; }
+}
+@media (min-width: 45.01rem) and (max-width: 64rem) {
+  .portfolio-page .head-links a[href="#work"] { display: none; }
+}

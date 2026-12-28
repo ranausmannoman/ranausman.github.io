@@ -2,11 +2,18 @@
 
 This repository serves [ranausman.dev](https://ranausman.dev/). The [software architecture guides](https://ranausman.dev/blog/topics/software-architecture/) pair design decisions with the tests a team can run before release.
 
+## Architecture Toolkit
+
+The [seven free tools](https://ranausman.dev/toolkit/) run in the browser. To review a system before taking over delivery, start with a [diagram](https://ranausman.dev/toolkit/diagrams/), capture the [decision](https://ranausman.dev/toolkit/adr/) and export the [migration checks](https://ranausman.dev/toolkit/database-migration/) for the release team. Keep confidential data out of sample inputs.
+
+- [Scope a software architecture review](https://ranausman.dev/blog/software-architecture-review.html) using a handover where label counts disagree.
+- [Evaluate a health AI pilot](https://ranausman.dev/blog/health-ai-model-evaluation.html) by comparing two builds on the same synthetic observations.
+
 ## Try a decision review
 
 A shop has one coffee grinder left. The sales desk and the website both show it in stock. Two customers try to buy it at once. How would you prevent a second sale?
 
-1. Copy the [Markdown decision record](resources/architecture-decision-record.md) into your project. Give it a short, numbered filename such as `014-reserve-stock.md`.
+1. Copy the [Markdown decision record](resources/architecture-decision-record.md) into your project. Or start with the [editable checkout example](https://ranausman.dev/toolkit/adr/#example). Give your record a short, numbered filename such as `014-reserve-stock.md`.
 2. Write down what each checkout can promise if the stock service stops responding. Compare a fresh stock check, separate allocations and a shared reservation.
 3. Test your choice in the [interactive checkout example](https://ranausman.dev/blog/architecture-decision-record.html). Read the sample record after you make your prediction.
 

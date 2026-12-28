@@ -1,0 +1,14 @@
+#design-practice, #practice-sheet .kit-grid { align-items: start; }
+#practice-brief, #practice-sheet .kit-grid, #design-practice .kit-result { margin-block: 1.1rem; }
+#design-practice .practice-numbers { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit,minmax(min(8rem,100%),1fr)); align-items: end; }
+#design-practice .practice-numbers label { min-width: 0; margin: 0; }
+#practice-curve label, #practice-rubric label { display: flex; gap: .65rem; align-items: flex-start; line-height: 1.45; padding-block: .57rem; cursor: pointer; }
+#practice-curve input, #practice-rubric input { margin: .1rem 0 0; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
+#practice-curve { margin-block: 1rem .6rem; border-block: 1px solid var(--line); }
+#practice-model summary { min-height: 44px; padding-block: .55rem; cursor: pointer; color: var(--accent); font-weight: 600; }
+#practice-model p + p { margin-top: .8rem; }
+#practice-rubric { padding: 0; border: 0; min-width: 0; margin: 0; }
+#practice-rubric legend { font-weight: 600; padding: 0; margin: 0 0 .25rem; }
+#practice-sheet { margin-top: 1.2rem; }
+#practice-error:not(:empty) { margin-top: .6rem; color: var(--accent); }
+#practice-math { color: var(--accent); font-size: clamp(1.6rem,3.4vw,2.65rem); font-variant-numeric: tabular-nums; }

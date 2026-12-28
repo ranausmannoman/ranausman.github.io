@@ -88,7 +88,9 @@
         tag('event', a.hasAttribute('download') ? 'resume_download' : 'resume_view');
       } else if (a.pathname === '/resources/architecture-decision-record.md' && a.hasAttribute('download')) {
         tag('event', 'adr_template_download');
-      } else if (location.pathname.startsWith('/blog/') || location.pathname.startsWith('/notes/')) {
+      } else if (a.pathname.startsWith('/toolkit/') && a.pathname !== location.pathname) {
+        tag('event', 'toolkit_click');
+      } else if (['/blog/', '/notes/', '/toolkit/'].some(prefix => location.pathname.startsWith(prefix))) {
         if (a.pathname.startsWith('/case-studies/')) tag('event', 'case_study_click');
         else if (a.pathname === '/' && a.hash === '#services') tag('event', 'services_click');
         else if (a.pathname === '/' && ['#si-workflows', '#approach', '#work', '#experience', '#cybersecurity'].includes(a.hash)) {
@@ -97,6 +99,15 @@
       }
     }
   });
+  // Track explicit toolkit actions without collecting fields, notes, labels or file contents.
+  if (location.pathname.startsWith('/toolkit/')) {
+    document.addEventListener('ru:tool-download', () => {
+      if (enabled) tag('event', 'toolkit_download');
+    });
+    document.addEventListener('ru:tool-copy', () => {
+      if (enabled) tag('event', 'toolkit_copy');
+    });
+  }
   document.addEventListener('ru:email-copied', () => {
     if (enabled) tag('event', 'email_copy');
   });
@@ -121,7 +132,7 @@
   panel.className = 'analytics-panel';
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.innerHTML = '<div><h2 id="analytics-heading"></h2>' +
-    '<p>Google Analytics uses optional cookies to measure visits, scrolling, link clicks, downloads and use of the Copy email button. ' +
+    '<p>Google Analytics uses optional cookies to measure visits, scrolling, link clicks, downloads and use of copy buttons. ' +
     '<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p></div>' +
     '<div class="analytics-actions"><button type="button" value="no">Decline</button>' +
     '<button type="button" value="yes">Allow</button></div>';

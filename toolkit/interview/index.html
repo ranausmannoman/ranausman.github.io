@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-elem 'self' https://www.googletagmanager.com/gtag/; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>System design interview playground · Rana Usman</title>
+  <meta name="author" content="Rana Usman">
+  <meta name="description" content="Practice capacity planning for three scenarios. Change a constraint, explain your trade-offs and compare your reasoning against a review checklist.">
+  <link rel="canonical" href="https://ranausman.dev/toolkit/interview/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rana Usman">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="System design interview playground">
+  <meta property="og:description" content="Practice capacity planning for three scenarios. Change a constraint, explain your trade-offs and compare your reasoning against a review checklist.">
+  <meta property="og:url" content="https://ranausman.dev/toolkit/interview/">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/kit-interview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="System design interview playground">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="System design interview playground">
+  <meta name="twitter:description" content="Practice capacity planning for three scenarios. Change a constraint, explain your trade-offs and compare your reasoning against a review checklist.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/kit-interview.png">
+  <meta name="twitter:image:alt" content="System design interview playground">
+  <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
+  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-x1-etch1">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-x1-plex1">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1">
+  <script src="/motherboard/finish.js?v=ru-x1-metal1" blocking="render"></script>
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-blog1">
+  <link rel="stylesheet" href="/motherboard/article.css?v=ru-x1-blog1">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
+  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
+  <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-x1-ga1">
+  <script src="/motherboard/site.js?v=ru-x1-ga1" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-x1-ga3" defer></script>
+  <link rel="stylesheet" href="/toolkit/toolkit.css?v=1">
+  <link rel="stylesheet" href="/toolkit/interview.css?v=1">
+  <script src="/toolkit/toolkit.js?v=1" defer></script>
+  <script src="/toolkit/interview.js?v=1" defer></script>
+</head>
+<body class="note-page">
+  <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="field-via"><circle r="2.25"/><circle r=".65"/></g><g id="field-soic"><rect x="0" y="-13" width="34" height="26" rx="2"/><circle cx="6" cy="-7" r="1.7"/><path d="M5-13v-5h3v5m4 0v-5h3v5m4 0v-5h3v5m4 0v-5h3v5 M5 13v5h3v-5m4 0v5h3v-5m4 0v5h3v-5m4 0v5h3v-5 M-4-8v-9h7"/></g><g id="field-qfn"><rect x="0" y="-16" width="32" height="32" rx="2"/><path d="M4-16v-4m5 4v-4m5 4v-4m5 4v-4m5 4v-4 M4 16v4m5-4v4m5-4v4m5-4v4m5-4v4 M32-9h4m-4 6h4m-4 6h4m-4 6h4 M4-11h4v4"/></g><g id="field-crystal"><rect x="0" y="-7" width="30" height="14" rx="6"/><path d="M2-5h-3v10h3m26-10h4v10h-4"/><rect x="9" y="14" width="9" height="4" rx=".7"/></g><g id="field-header"><rect x="0" y="-9" width="48" height="18" rx="2"/><path d="M4-5h4v4H4zm0 7h4v4H4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4z"/></g><g id="field-test"><circle r="4"/><circle r="1.5"/><path d="M7-8h12m-6-5v11"/></g><g id="field-choke"><rect x="0" y="-13" width="27" height="26" rx="4"/><path d="M4-9h19v18H4z M6-13v-4h15v4M6 13v4h15v-4"/><rect x="34" y="-3" width="9" height="5"/></g><g id="field-array"><path d="M0-9h13v5H0zM0 2h13v5H0zM19-4h13v5H19z M3-9v5m7-5v5M3 2v5m7-5v5m12-11v5m7-5v5"/></g></defs>
+<svg x="1.2%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(1 1)">
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M0 0l12 12"/><line x1="12" y1="12" x2="12" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M12 0l-16 16"/><line x1="-4" y1="16" x2="-4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M-4 0l4 4"/><line x1="0" y1="4" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M4 0l12 12"/><line x1="16" y1="12" x2="16" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M0 0l4 4"/><line x1="4" y1="4" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M8 0l12 12"/><line x1="20" y1="12" x2="20" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M4 0l4 4"/><line x1="8" y1="4" x2="8" y2="100%"/></svg>
+<svg x="8" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="8" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="25%" width="1" height="1" overflow="visible"><path d="M20 0h27l33 -33H100"/><path d="M16 5h32l33 -33H100"/><use class="etched-parts" href="#field-header" transform="translate(100 -33)"/></svg>
+<svg x="0" y="76%" width="1" height="1" overflow="visible"><path d="M4 0h38l19 -19H166"/><use class="etched-parts" href="#field-test" transform="translate(166 -19)"/></svg></g></svg>
+<svg x="98.4%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(-1 1)">
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M0 0l16 16"/><line x1="16" y1="16" x2="16" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="0" y1="0" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M4 0l16 16"/><line x1="20" y1="16" x2="20" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="4" y1="0" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="14%" width="1" height="1" overflow="visible"><path d="M20 0h27l32 32H134"/><path d="M16 5h32l32 32H134"/><use class="etched-parts" href="#field-soic" transform="translate(134 32)"/></svg>
+<svg x="0" y="68%" width="1" height="1" overflow="visible"><path d="M4 0h38l23 -23H79"/><use class="etched-parts" href="#field-crystal" transform="translate(79 -23)"/></svg></g></svg>
+<svg x="56%" y="93" width="1" height="1" overflow="visible"><g class="etched-traces"><path d="M2 -85v46l59 59h121"/><path d="M7 -89v50l59 59h116"/><path d="M12 -93v54l59 59h111"/><use class="etched-parts" href="#field-array" transform="translate(182 23)"/></g></svg>
+<svg class="pcb-field" data-seed="989" width="100%" height="100%" viewBox="0 0 1366 900" preserveAspectRatio="none"><path class="etched-traces" d="M110 31H167l0 0V31H339M110 34H167l0 0V34H339M110 31V98l-66 66H44V282M113 31V98l-66 66H47V282M339 31H426l82 82V113H552M552 113H623l49 -49V64H742M552 116H623l49 -49V67H742M552 113V119l-87 87H453V216M555 113V119l-87 87H456V216M742 64H763l54 54V118H902M742 67H763l54 54V121H902M902 118H954l55 -55V63H1092M902 121H954l55 -55V66H1092M902 118V158l-7 7H895V323M905 118V158l-7 7H898V323M902 118h23l23 23h13M1092 63H1137l35 35V98H1204M1092 63V176l5 5H1097V326M1092 63h37l27 27h13M1204 98V134l122 122H1326V294M1207 98V134l122 122H1329V294M44 282H122l26 26V308H275M44 285H122l26 26V311H275M44 282V325l84 84H128V485M44 282h24l9 9h13M275 308H322l92 -92V216H453M275 311H322l92 -92V219H453M275 308V343l-8 8H267V452M275 308h38l18 18h13M453 216V379l8 8H461V473M456 216V379l8 8H464V473M684 252H714l71 71V323H895M684 255H714l71 71V326H895M684 252V293l-15 15H669V390M687 252V293l-15 15H672V390M895 323V352l-72 72H823V446M898 323V352l-72 72H826V446M895 323h24l21 21h13M1097 326H1177l32 -32V294H1326M1097 329H1177l32 -32V297H1326M1326 294h25l15 15h13M128 485H207l33 -33V452H267M267 452H397l21 21V473H461M267 455H397l21 21V476H461M267 452h51l18 18h13M461 473V529l48 48H509V618M464 473V529l48 48H512V618M1009 499V544l108 108H1117V670M1012 499V544l108 108H1120V670M1243 491h22l12 12h13M136 634H172l52 -52V582H319M319 582V696l5 5H324V822M322 582V696l5 5H327V822M509 618V682l-63 63H446V868M512 618V682l-63 63H449V868M741 585H803l67 67V652H891M741 585V625l-95 95H646V790M744 585V625l-95 95H649V790M891 652H977l18 18V670H1117M891 655H977l18 18V673H1117M891 652V681l-18 18H873V819M1117 670H1146l1 -1V669H1243M1117 673H1146l1 -1V672H1243M1117 670V698l-86 86H1031V798M1117 670h29l15 15h13M1243 669V779l51 51H1294V871M1246 669V779l51 51H1297V871M102 819H150l3 3V822H324M324 822H368l46 46V868H446M324 825H368l46 46V871H446M324 822h37l20 20h13M646 790H705l29 29V819H873M646 793H705l29 29V822H873M646 790h23l25 25h13M873 819H919l21 -21V798H1031M873 822H919l21 -21V801H1031M1031 798H1157l73 73V871H1294M1031 801H1157l73 73V874H1294M1294 871h38l16 16h13"/><g class="etched-parts"><use href="#field-header" transform="translate(110 31) scale(0.8)"/><use href="#field-header" transform="translate(339 31) rotate(90) scale(0.65)"/><use href="#field-header" transform="translate(552 113) scale(0.65)"/><use href="#field-soic" transform="translate(742 64) rotate(180) scale(1.85)"/><use href="#field-via" transform="translate(902 118) scale(0.8)"/><use href="#field-array" transform="translate(961 141) scale(.6)"/><use href="#field-via" transform="translate(1092 63) rotate(90) scale(0.8)"/><use href="#field-array" transform="translate(1169 90) scale(.6)"/><use href="#field-via" transform="translate(1204 98) rotate(90) scale(1.35)"/><use href="#field-via" transform="translate(44 282) rotate(180)"/><use href="#field-array" transform="translate(90 291) scale(.6)"/><use href="#field-qfn" transform="translate(275 308) rotate(270) scale(1.85)"/><use href="#field-array" transform="translate(344 326) scale(.6)"/><use href="#field-via" transform="translate(453 216) scale(0.65)"/><use href="#field-choke" transform="translate(684 252) rotate(270) scale(0.8)"/><use href="#field-soic" transform="translate(895 323)"/><use href="#field-array" transform="translate(953 344) scale(.6)"/><use href="#field-header" transform="translate(1097 326) rotate(270) scale(0.8)"/><use href="#field-choke" transform="translate(1326 294) scale(1.85)"/><use href="#field-array" transform="translate(1379 309) scale(.6)"/><use href="#field-array" transform="translate(128 485) rotate(270) scale(1.85)"/><use href="#field-via" transform="translate(267 452) rotate(180) scale(1.35)"/><use href="#field-array" transform="translate(349 470) scale(.6)"/><use href="#field-via" transform="translate(461 473) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(669 390) rotate(270) scale(1.35)"/><use href="#field-choke" transform="translate(823 446) rotate(90) scale(0.65)"/><use href="#field-via" transform="translate(1009 499) rotate(180) scale(0.65)"/><use href="#field-array" transform="translate(1243 491) rotate(270) scale(0.65)"/><use href="#field-array" transform="translate(1290 503) scale(.6)"/><use href="#field-qfn" transform="translate(136 634) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(319 582) rotate(270)"/><use href="#field-array" transform="translate(509 618) scale(0.65)"/><use href="#field-via" transform="translate(741 585) rotate(270) scale(0.8)"/><use href="#field-via" transform="translate(891 652) rotate(180) scale(0.8)"/><use href="#field-soic" transform="translate(1117 670) scale(0.65)"/><use href="#field-array" transform="translate(1174 685) scale(.6)"/><use href="#field-qfn" transform="translate(1243 669) rotate(90) scale(0.65)"/><use href="#field-soic" transform="translate(102 819) rotate(270)"/><use href="#field-via" transform="translate(324 822) rotate(180)"/><use href="#field-array" transform="translate(394 842) scale(.6)"/><use href="#field-array" transform="translate(446 868) rotate(180) scale(0.8)"/><use href="#field-choke" transform="translate(646 790) scale(0.65)"/><use href="#field-array" transform="translate(707 815) scale(.6)"/><use href="#field-choke" transform="translate(873 819) rotate(180)"/><use href="#field-via" transform="translate(1031 798) rotate(180) scale(1.85)"/><use href="#field-array" transform="translate(1294 871) rotate(90) scale(1.85)"/><use href="#field-array" transform="translate(1361 887) scale(.6)"/></g></svg>
+</svg>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><svg class="mast-etch" width="0" height="0" aria-hidden="true" focusable="false" viewBox="0 0 1366 68" preserveAspectRatio="xMidYMid slice">
+  <g class="etched-traces" transform="translate(133 0)"><path d="M-200 43H116l24-24h175l23 23h46l18-18h94l15 15h100m-811 9H118l24-24h170l23 23h52l18-18h90l15 15h101 M635 3v17l17 17h88l20 20h125l28-28h206l21 21h340m-843-50v16l17 17h88l20 20h120l28-28h211l21 21h337"/></g>
+  <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
+</svg><div class="mast-inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Case studies</a><a href="/blog/">Blog</a><a href="/toolkit/" aria-current="true">Toolkit</a><a href="/#contact">Contact</a></nav>
+  <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Case studies</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>AI workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/toolkit/"><span>+</span>Architecture tools</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
+  </details>
+  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
+    <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
+  </button></div>
+</div></header>
+<main class="page kit" id="main" tabindex="-1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/toolkit/">Architecture Toolkit</a><span aria-hidden="true">/</span><span aria-current="page">System design</span></nav>
+  <header class="kit-top">
+    <div>
+      <p class="kit-tag">Free tool</p>
+      <h1>System design interview playground</h1>
+      <p>Practice capacity planning for three scenarios. Change a constraint, explain your trade-offs and compare your reasoning against a review checklist.</p>
+    </div>
+    <svg viewBox="0 0 96 96" class="kit-mark" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="82" height="58" rx="4"/><path d="M32 85h32M48 70v15M20 38l14-10 14 10-14 10zM58 28h16M58 39h11M30 58h35"/></svg>
+  </header>
+  <div class="kit-sub"><span>No sign-up</span><span>Inputs stay in this tab</span><span>Export before leaving</span></div>
+  <noscript><p class="kit-result">Enable JavaScript for interactive calculations and exports. The guidance and reading links below work without it.</p></noscript>
+<div class="kit-work">
+<section class="kit-grid" id="design-practice" aria-label="Interview workspace">
+  <div class="kit-panel">
+    <h2>Choose a design problem</h2>
+    <label class="kit-field">Interview scenario
+      <select disabled id="practice-topic">
+        <option value="replay">Process a batch of live recordings</option>
+        <option value="tickets">Handle a burst of ticket requests</option>
+        <option value="orders">Catch up after a warehouse outage</option>
+      </select>
+    </label>
+    <p id="practice-brief">A studio ends several live shows together. Viewers expect every replay by the same deadline. Each worker processes one whole recording at a time. How would you keep live events responsive?</p>
+    <div class="practice-numbers">
+      <label class="kit-field"><span id="practice-total-label">Recordings</span><input disabled id="practice-total" type="number" min="1" max="1000000" step="1" required value="8"></label>
+      <label class="kit-field"><span id="practice-rate-label">Minutes per job</span><input disabled id="practice-rate" type="number" min="1" max="1000000" step="1" required value="12"></label>
+      <label class="kit-field"><span id="practice-time-label">Deadline in minutes</span><input disabled id="practice-time" type="number" min="1" max="1000000" step="1" required value="30"></label>
+    </div>
+    <p role="alert" class="kit-hint" id="practice-error"></p>
+    <div id="practice-curve" hidden>
+      <label><input type="checkbox" id="practice-change"><span id="practice-twist">One worker is down for the whole batch.</span></label>
+    </div>
+    <p class="kit-hint" id="practice-question">A worker stops after writing the replay file. How will the next attempt know what viewers can already see?</p>
+  </div>
+  <section class="kit-panel" aria-labelledby="practice-math">
+    <div class="kit-tag" id="practice-round">Capacity estimate</div>
+    <div aria-live="polite" aria-atomic="true">
+      <h2 id="practice-math">4 workers</h2>
+      <p id="practice-equation">30 ÷ 12 leaves time for 2 complete jobs per worker. Round 8 ÷ 2 up to get 4 workers.</p>
+    </div>
+    <div class="kit-result">
+      <h3 id="practice-assume">What the estimate assumes</h3>
+      <p id="practice-limit">All recordings arrive together. Every worker runs at the same pace. Allow extra time for startup, file transfers and retries.</p>
+    </div>
+    <details id="practice-model">
+      <summary>Compare with one possible design</summary>
+      <p id="practice-approach">Give live traffic and replay processing separate capacity. Queue one job for each recording. Store the published version and only expose a complete file. A retry checks that version before publishing again.</p>
+      <p id="practice-trade">More workers can shorten the wait in the queue. Extra workers also compete for storage bandwidth. Measure both wait time and processing time before raising concurrency.</p>
+    </details>
+  </section>
+</section>
+<section id="practice-sheet" class="kit-panel" aria-labelledby="practice-heading" hidden>
+  <h2 id="practice-heading">Build your answer</h2>
+  <div class="kit-grid">
+    <div>
+      <label class="kit-field">Sketch the request path and explain your trade-off
+        <textarea rows="7" id="practice-notes" placeholder="What do you promise the user? Where can the request wait? What happens if the reply is lost?"></textarea>
+      </label>
+      <p class="kit-hint">Each scenario keeps its own notes while this page stays open. Download a worksheet before leaving.</p>
+    </div>
+    <fieldset id="practice-rubric">
+      <legend>Check what your answer covers</legend>
+      <label><input type="checkbox"><span id="practice-check-a"></span></label>
+      <label><input type="checkbox"><span id="practice-check-b"></span></label>
+      <label><input type="checkbox"><span id="practice-check-c"></span></label>
+      <label><input type="checkbox"><span id="practice-check-d"></span></label>
+    </fieldset>
+  </div>
+  <div class="kit-actions">
+    <button type="button" class="kit-btn" id="practice-save">Download worksheet</button>
+    <button type="button" class="kit-btn secondary" id="practice-copy">Copy Markdown</button>
+    <button type="button" class="kit-btn secondary" id="practice-defaults">Restore numbers</button>
+  </div>
+  <p id="practice-status" class="kit-hint" role="status"></p>
+</section>
+<section class="kit-copy" aria-labelledby="practice-guide">
+  <h2 id="practice-guide">How to use a 30-minute practice round</h2>
+  <p>Spend five minutes clarifying what counts as success. Is a replay ready when a file exists or when a viewer can play it? Does a ticket request need an immediate seat assignment, or would a place in line be enough?</p>
+  <p>Take ten minutes to estimate capacity and trace a single request. Introduce the extra constraint. Use the next ten minutes to find the first part of your design that breaks. Finish with a five-minute review of the cost, the recovery path and one measurement that could prove your assumptions wrong.</p>
+  <p>These exercises use invented workloads and idealized rates. A useful follow-up is to <a href="/blog/missed-webhook-recovery.html">trace a missing cancellation</a> or see how <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS handles retries with request identifiers</a>.</p>
+</section>
+</div>
+  <section class="kit-next" aria-labelledby="next-title">
+    <div><h2 id="next-title">Bring a decision to review</h2>
+    <p>I’m <a href="/#experience" rel="author">Rana Usman</a>, a Technical Solution Architect. Tell me what your team needs to ship, what could go wrong and when you need a decision.</p>
+    <p><a href="/#contact">Discuss your project <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></p></div>
+    <nav aria-label="Related architecture resources"><a href="/blog/technical-solution-architect.html">How a Technical Solution Architect compares designs <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/software-architecture-review.html">What to expect from an architecture review <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/">All seven architecture tools <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></nav>
+  </section>
+</main>
+<footer class="page note-footer">
+  <p>© 2026 Rana Usman · Lahore, Pakistan</p>
+  <a href="/blog/">Blog</a>
+  <a href="/">Back to portfolio</a>
+  <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause motion</button>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ranausman.dev/toolkit/interview/",
+      "url": "https://ranausman.dev/toolkit/interview/",
+      "name": "System design interview playground",
+      "description": "Practice capacity planning for three scenarios. Change a constraint, explain your trade-offs and compare your reasoning against a review checklist.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "image": "https://ranausman.dev/assets/social/kit-interview.png",
+      "author": {
+        "@id": "https://ranausman.dev/#person"
+      },
+      "isPartOf": {
+        "@id": "https://ranausman.dev/toolkit/"
+      },
+      "breadcrumb": {
+        "@id": "https://ranausman.dev/toolkit/interview/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://ranausman.dev/toolkit/interview/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ranausman.dev/toolkit/interview/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ranausman.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Architecture Toolkit",
+          "item": "https://ranausman.dev/toolkit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "System design",
+          "item": "https://ranausman.dev/toolkit/interview/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://ranausman.dev/toolkit/interview/#app",
+      "name": "System design interview playground",
+      "url": "https://ranausman.dev/toolkit/interview/",
+      "description": "Practice capacity planning for three scenarios. Change a constraint, explain your trade-offs and compare your reasoning against a review checklist.",
+      "author": {
+        "@id": "https://ranausman.dev/#person"
+      },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript enabled",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ranausman.dev/#person",
+      "name": "Rana Usman",
+      "jobTitle": "Technical Solution Architect",
+      "url": "https://ranausman.dev/"
+    }
+  ]
+}
+</script>
+</body>
+</html>

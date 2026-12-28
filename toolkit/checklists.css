@@ -1,0 +1,55 @@
+.review .review-start {
+  display: grid;
+  gap: .9rem;
+  grid-template-columns: minmax(0,1fr);
+}
+.review .review-start p { max-width: 77ch; }
+.review .review-live { padding-bottom: .25rem; }
+.review .review-count { font: 600 clamp(1.04rem,2.2vw,1.4rem)/1.35 var(--sans); }
+.review .review-state { color: var(--ink-2); margin-top: .25rem; }
+.review progress {
+  display: block;
+  width: 100%;
+  margin-top: .85rem;
+  height: .5rem;
+  border: none;
+  appearance: none;
+  background: var(--line);
+  color: var(--accent);
+}
+.review progress::-webkit-progress-bar { background: var(--line); }
+.review progress::-webkit-progress-value { background: var(--accent); }
+.review progress::-moz-progress-bar { background: var(--accent); }
+.review .review-reset { border-left: .18rem solid var(--accent); padding-left: .9rem; }
+.review .review-reset .kit-actions { margin-top: .6rem; }
+.review .review-phase { padding-top: clamp(1.8rem,4vw,3rem); }
+.review .review-phase > h2 { padding-bottom: .75rem; }
+.review .review-step {
+  display: grid;
+  grid-template-columns: 1.35fr minmax(16rem,1fr);
+  align-items: start;
+  gap: 1rem clamp(1rem,5vw,4rem);
+  padding-block: clamp(1.1rem,2.8vw,2rem);
+  border-top: 1px solid var(--line);
+}
+.review .review-step > * { min-width: 0; }
+.review .review-step h3 { margin-block: .45rem; font-size: clamp(1.125rem,2vw,1.35rem); line-height: 1.26; }
+.review .review-step h3 + p { color: var(--ink-2); max-width: 61ch; }
+.review .review-step .kit-tag { color: var(--ink-2); white-space: normal; }
+.review .review-controls { display: grid; grid-template-columns: minmax(0,1fr); gap: .7rem; }
+.review .review-controls .kit-field { margin: 0; }
+.review .review-controls textarea { min-height: 4.5rem; resize: vertical; }
+.review .review-step:is([data-status="Blocked"],[data-status="Verified"]) .kit-tag,
+.review .review-prompt { color: var(--accent); }
+.review .review-prompt { font-size: .925rem; }
+.review .review-prompt:empty { display: none; }
+.review .review-end { border-block: 1px solid var(--line); padding-block: 1.2rem; margin-bottom: 1.5rem; }
+.review .review-end a { display: inline-flex; align-items: center; min-height: 44px; gap: .35rem; }
+.review [data-jump]:disabled { opacity: .65; cursor: default; }
+@media (max-width: 46em) {
+  .review .review-step { grid-template-columns: minmax(0,1fr); }
+}
+@media print {
+  .review .review-step { break-inside: avoid; }
+  .review .kit-actions, .review .review-reset { display: none; }
+}
