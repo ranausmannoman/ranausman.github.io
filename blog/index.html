@@ -35,13 +35,13 @@
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-x1-blog1">
-  <link rel="stylesheet" href="/motherboard/edition.css?v=ru-x1-edition1">
+  <link rel="stylesheet" href="/motherboard/edition.css?v=ru-x1-edition2">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-x1-ga1">
   <script src="/motherboard/site.js?v=ru-x1-ga1" defer></script>
   <script src="/motherboard/analytics.js?v=ru-x1-ga1" defer></script>
-  <script src="/motherboard/edition.js?v=ru-x1-edition1" defer></script>
+  <script src="/motherboard/edition.js?v=ru-x1-edition2" defer></script>
 </head>
 <body class="note-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -100,8 +100,8 @@
     <nav aria-label="Blog sections"><a href="#daily">Daily stories</a><a href="#guides">Architecture guides</a></nav>
   </header>
   <section id="daily" aria-labelledby="daily-heading">
-    <div class="ruled-title"><h2 id="daily-heading">Daily stories</h2><time datetime="2026-12-27">27 December 2026</time></div>
-    <div id="edition-2026-12-27" class="daily-edition">
+    <div class="ruled-title"><h2 id="daily-heading">Daily stories</h2></div>
+    <div class="daily-edition">
       <div class="feed-tools story-tools" hidden>
         <div role="group" aria-label="Filter daily stories by topic">
           <button type="button" value="all" aria-pressed="true">All</button>
@@ -110,6 +110,7 @@
           <button type="button" value="machines" aria-pressed="false">Robotics &amp; transport</button>
           <button type="button" value="space" aria-pressed="false">Space</button>
           <button type="button" value="quantum" aria-pressed="false">Quantum</button>
+          <button type="button" value="energy" aria-pressed="false">Energy</button>
         </div>
         <label class="story-search">
           <span class="sr-only">Search daily stories</span>
@@ -118,9 +119,52 @@
         </label>
       </div>
       <div class="story-status">
-        <span role="status">40 stories</span>
+        <span role="status">45 stories</span>
         <button type="button" hidden>Clear filters</button>
       </div>
+      <div class="dated-stories" id="edition-2026-12-28" role="group" aria-label="28 December 2026">
+        <div class="ruled-title"><time datetime="2026-12-28">28 December 2026</time></div>
+        <div class="edition">
+          <article class="cover-story" data-beat="cyber" data-summary="Vodafone says a breach affected fewer than 25,000 UK customers. How to verify a notice independently and find out which information was involved.">
+            <img class="story-art" width="600" height="400" src="/assets/editorial/2026-12-28/phone.svg" alt="">
+            <div class="story-info">
+              <div class="kicker"><span>Mobile security</span> · 2 min read</div>
+              <h3><a href="/blog/2026-12-28/vodafone-uk-breach-notice.html">How to verify a Vodafone UK breach notice</a></h3>
+              <p>Vodafone UK customers could still make calls while the company dealt with a breach of customer information. On 27 December, the company said it had emailed the people affected. How do you check a warning when the warning itself could be a scam?</p>
+            </div>
+          </article>
+          <article class="side-story" data-beat="ai" data-summary="Ling 3.3 Flash improved accuracy by 2.2 percentage points on AA-Omniscience. A worked example shows where the much larger fall in its error measure comes from.">
+            <img class="story-art" width="600" height="400" src="/assets/editorial/2026-12-28/benchmark.svg" alt="">
+            <div class="story-info">
+              <div class="kicker"><span>AI evaluation</span> · 2 min read</div>
+              <h3><a href="/blog/2026-12-28/ling-flash-hallucination-rate.html">Ling 3.3 Flash reports fewer hallucinations. What changed?</a></h3>
+            </div>
+          </article>
+          <article class="side-story" data-beat="space" data-summary="Rocket Lab put an imaging satellite into a 470 km orbit. The time between flights tells a flood team very little about when it can get a fresh image.">
+            <img class="story-art" width="600" height="400" src="/assets/editorial/2026-12-28/earth-observation.svg" alt="">
+            <div class="story-info">
+              <div class="kicker"><span>Earth observation</span> · 2 min read</div>
+              <h3><a href="/blog/2026-12-28/rocket-lab-earth-observation-revisit.html">Two Rocket Lab flights and the wait for a fresh satellite image</a></h3>
+            </div>
+          </article>
+          <article class="side-story" data-beat="energy" data-summary="Samsung launches EHS All In One in South Korea. A late shower and a full tank show when summer cooling can help heat water and when the benefit runs out.">
+            <img class="story-art" width="600" height="400" src="/assets/editorial/2026-12-28/heat.svg" alt="">
+            <div class="story-info">
+              <div class="kicker"><span>Home energy</span> · 2 min read</div>
+              <h3><a href="/blog/2026-12-28/samsung-ehs-heat-recovery.html">How Samsung’s heat pump can cool a room and warm a shower</a></h3>
+            </div>
+          </article>
+          <article class="side-story" data-beat="space" data-summary="A sea launch added 12 satellites to Geespace’s network. Its message limit helps explain why a boat might send an engine warning before the full log.">
+            <img class="story-art" width="600" height="400" src="/assets/editorial/2026-12-28/buoy.svg" alt="">
+            <div class="story-info">
+              <div class="kicker"><span>Satellite networks</span> · 2 min read</div>
+              <h3><a href="/blog/2026-12-28/geespace-buoy-message.html">What fits in a 1,930-byte message from a buoy?</a></h3>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="dated-stories" id="edition-2026-12-27" role="group" aria-label="27 December 2026">
+        <div class="ruled-title"><time datetime="2026-12-27">27 December 2026</time></div>
       <div class="edition">
         <article class="cover-story" data-beat="machines" data-summary="Kawasaki makes humanoids and doubts their value on a production line. A four-second cycle and an eight-minute delay explain how both can make sense.">
           <img class="story-art" width="600" height="400" src="/assets/editorial/robotics.svg" alt="">
@@ -359,6 +403,7 @@
           </article>
         </div>
       </section>
+      </div>
     </div>
   </section>
   <section id="guides" aria-labelledby="guides-heading">
@@ -524,6 +569,21 @@
         "jobTitle": "Technical Solution Architect"
       },
       "blogPost": [
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/vodafone-uk-breach-notice.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/ling-flash-hallucination-rate.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/rocket-lab-earth-observation-revisit.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/samsung-ehs-heat-recovery.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/geespace-buoy-message.html#article"
+        },
         {
           "@id": "https://ranausman.dev/blog/2026-12-27/factory-robot-legs.html#article"
         },

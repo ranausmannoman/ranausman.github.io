@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+<title>Ling Flash on AA-Omniscience, illustrated per 1,000 questions</title>
+<desc>Estimated from rounded rates. 3.2 Flash yields 318 correct, 237 wrong and 445 partial or skipped. 3.3 Flash yields 340 correct, 137 wrong and 523 partial or skipped.</desc>
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#ACD3E3" opacity=".24"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2-2M0 8L8 0M6 10L10 6" stroke="#7794A5" opacity=".38" stroke-width="2"/></pattern>
+</defs>
+<path d="M0 0H600V400H0Z" fill="#141416"/><path d="M0 0H600V400H0Z" fill="url(#grid)"/>
+<g font-family="monospace" fill="#F3F1E7">
+<text x="36" y="45" font-size="22" letter-spacing="1">ESTIMATES PER 1,000 QUESTIONS</text>
+<path d="M36 62H564M36 326H564" stroke="#6f797f" stroke-width="2"/>
+<text x="36" y="105" font-size="24" font-weight="bold">Ling 3.2 Flash</text>
+<rect x="36.00" y="121" width="167.90" height="58" fill="#9dd5ed" stroke="#141416" stroke-width="2"/><text x="119.95" y="159" text-anchor="middle" font-size="26" font-weight="bold" fill="#141416">318</text>
+<rect x="203.90" y="121" width="125.14" height="58" fill="#FFD21A" stroke="#141416" stroke-width="2"/><text x="266.47" y="159" text-anchor="middle" font-size="26" font-weight="bold" fill="#141416">237</text>
+<rect x="329.04" y="121" width="234.96" height="58" fill="#29373F" stroke="#141416" stroke-width="2"/><rect x="329.04" y="121" width="234.96" height="58" fill="url(#hatch)"/><text x="446.52" y="159" text-anchor="middle" font-size="26" font-weight="bold" fill="#FFF">445</text>
+<text x="36" y="231" font-size="24" font-weight="bold">Ling 3.3 Flash</text>
+<rect x="36.00" y="247" width="179.52" height="58" fill="#9dd5ed" stroke="#141416" stroke-width="2"/><text x="125.76" y="285" text-anchor="middle" font-size="26" font-weight="bold" fill="#141416">340</text>
+<rect x="215.52" y="247" width="72.34" height="58" fill="#FFD21A" stroke="#141416" stroke-width="2"/><text x="251.69" y="285" text-anchor="middle" font-size="26" font-weight="bold" fill="#141416">137</text>
+<rect x="287.86" y="247" width="276.14" height="58" fill="#29373F" stroke="#141416" stroke-width="2"/><rect x="287.86" y="247" width="276.14" height="58" fill="url(#hatch)"/><text x="425.93" y="285" text-anchor="middle" font-size="26" font-weight="bold" fill="#FFF">523</text>
+<rect x="36" y="353" width="19" height="19" fill="#9dd5ed" stroke="#D3D9DB"/><text x="65" y="371" font-size="21">Correct</text>
+<rect x="192" y="353" width="19" height="19" fill="#FFD21A" stroke="#D3D9DB"/><text x="221" y="371" font-size="21">Wrong</text>
+<rect x="315" y="353" width="19" height="19" fill="url(#hatch)" stroke="#D3D9DB"/><text x="344" y="371" font-size="21">Partial / skipped</text>
+</g></svg>

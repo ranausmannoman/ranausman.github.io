@@ -8,7 +8,7 @@
     const topics = Array.from(tools.querySelectorAll("button"));
     const status = edition.querySelector('[role="status"]');
     const clear = edition.querySelector(".story-status button");
-    const sections = edition.querySelectorAll(".edition, .digest");
+    const sections = edition.querySelectorAll(".dated-stories, .edition, .digest");
     const stories = Array.from(edition.querySelectorAll("article[data-beat]"), item => {
       const topic = topics.find(button => button.value === item.dataset.beat);
       const text = [topic.textContent, item.textContent, item.dataset.summary].join(" ");
