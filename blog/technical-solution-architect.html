@@ -39,7 +39,7 @@
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-x1-ga1">
   <script src="/motherboard/site.js?v=ru-x1-ga1" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-x1-ga1" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-x1-ga2" defer></script>
 </head>
 <body class="note-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -176,6 +176,7 @@
           </ul>
           <p>For the kiosk example, I’d write, “Give each app separate development and UAT channels so engineers can ship during client testing. QA will check the update on a physical kiosk. Pause the rollout if the device offers a build from another channel.”</p>
           <p>At <a href="/case-studies/guestay.html#decisions">Guestay</a>, staff needed to manage bookings while we moved screens to a new dashboard. We kept <a href="/notes/dashboard-migration.html#rules">one set of booking rules</a> for both dashboards. On the kiosks, we gave each app its own update channels. One question helps explain both decisions. What must two people be able to do at the same time without getting in each other’s way?</p>
+          <p>Once the team agrees, keep the reasoning with the code. This <a href="/blog/architecture-decision-record.html">worked example of an architecture decision record</a> shows how to capture a rejected option and the evidence that would put it back on the table.</p>
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>

@@ -37,11 +37,12 @@
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/edition.css?v=ru-x1-edition2">
   <link rel="stylesheet" href="/motherboard/topics.css?v=ru-x1-topics1">
+  <link rel="stylesheet" href="/motherboard/project-paths.css?v=ru-x1-paths1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-x1-ga1">
   <script src="/motherboard/site.js?v=ru-x1-ga1" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-x1-ga1" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-x1-ga2" defer></script>
   <script src="/motherboard/edition.js?v=ru-x1-edition2" defer></script>
 </head>
 <body class="note-page">
@@ -98,8 +99,16 @@
 <main class="page journal" id="main" tabindex="-1">
   <header class="journal-heading">
     <h1>Technology <em>blog</em></h1>
-    <nav aria-label="Blog sections"><a href="#topics">Browse topics <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#guides">Architecture guides</a></nav>
+    <nav aria-label="Blog sections"><a href="#daily">Latest <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#topics">Topics</a><a href="#guides">Architecture guides</a></nav>
   </header>
+  <aside class="project-paths" aria-labelledby="project-paths-title">
+    <div>
+      <h2 id="project-paths-title">Case studies</h2>
+      <a href="/#services">My services <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+    </div>
+    <a href="/case-studies/makers-row.html"><span><small>Maker’s Row</small>Rehearsing an AWS migration</span> <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+    <a href="/case-studies/guestay.html"><span><small>Guestay</small>Two dashboards, one booking system</span> <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+  </aside>
   <section id="daily" aria-labelledby="daily-heading">
     <div class="ruled-title"><h2 id="daily-heading">Daily technology news</h2></div>
     <div class="daily-edition">
@@ -514,8 +523,21 @@
     </ul>
   </section>
   <section id="guides" aria-labelledby="guides-heading">
-    <div class="ruled-title"><h2 id="guides-heading">Software architecture guides</h2><span>8 articles</span></div>
+    <div class="ruled-title"><h2 id="guides-heading">Software architecture guides</h2><span>9 articles</span></div>
     <ul class="guide-list" role="list">
+      <li>
+        <a href="/blog/architecture-decision-record.html">
+          <svg viewBox="-112 -88 224 176" class="guide-icon" aria-hidden="true" focusable="false"><g stroke="var(--accent)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="var(--accent-soft)">
+            <path d="M-6 68H-49a8 8 0 0 1-8-8V-61a8 8 0 0 1 8-8h60l34 34v23M11-69v34h34M-35-14h51M-35 7h24M-35 28h12"/>
+            <circle cx="32" cy="35" r="34"/><path d="m16 35 11 11 21-23" fill="none"/>
+          </g></svg>
+          <div><div class="kicker"><span>Software architecture</span> · 6 min read</div>
+            <h3>How do you write an architecture decision record?</h3>
+            <p>Two customers want the last grinder in the shop. Compare three ways to prevent a double sale, then download the decision record template.</p>
+          </div>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
       <li>
         <a href="/blog/missed-webhook-recovery.html">
           <svg viewBox="-112 -88 224 176" class="guide-icon" aria-hidden="true" focusable="false"><g stroke="var(--accent)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="var(--accent-soft)">
@@ -866,6 +888,9 @@
         },
         {
           "@id": "https://ranausman.dev/blog/2026-12-27/cesium-atoms-one-fiber.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/architecture-decision-record.html#article"
         },
         {
           "@id": "https://ranausman.dev/blog/missed-webhook-recovery.html#article"

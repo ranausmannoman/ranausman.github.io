@@ -81,7 +81,21 @@
     if (!a) return;
     if (a.protocol === 'mailto:') tag('event', 'email_click');
     else if (a.protocol === 'tel:') tag('event', 'phone_click');
-    else if (a.origin === origin && a.hash === '#contact') tag('event', 'contact_click');
+    else if (a.origin === origin) {
+      if (a.pathname === '/' && a.hash === '#contact') tag('event', 'contact_click');
+      else if (a.pathname === '/assets/Usman_Iqbal_Resume.pdf') {
+        // Opening the CV and explicitly requesting a download are separate actions.
+        tag('event', a.hasAttribute('download') ? 'resume_download' : 'resume_view');
+      } else if (a.pathname === '/resources/architecture-decision-record.md' && a.hasAttribute('download')) {
+        tag('event', 'adr_template_download');
+      } else if (location.pathname.startsWith('/blog/') || location.pathname.startsWith('/notes/')) {
+        if (a.pathname.startsWith('/case-studies/')) tag('event', 'case_study_click');
+        else if (a.pathname === '/' && a.hash === '#services') tag('event', 'services_click');
+        else if (a.pathname === '/' && ['#si-workflows', '#approach', '#work', '#experience', '#cybersecurity'].includes(a.hash)) {
+          tag('event', 'portfolio_section_click');
+        }
+      }
+    }
   });
   document.addEventListener('ru:email-copied', () => {
     if (enabled) tag('event', 'email_copy');
@@ -107,7 +121,7 @@
   panel.className = 'analytics-panel';
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.innerHTML = '<div><h2 id="analytics-heading"></h2>' +
-    '<p>Google Analytics uses optional cookies to measure page visits, scrolling and link clicks. ' +
+    '<p>Google Analytics uses optional cookies to measure visits, scrolling, link clicks, downloads and use of the Copy email button. ' +
     '<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p></div>' +
     '<div class="analytics-actions"><button type="button" value="no">Decline</button>' +
     '<button type="button" value="yes">Allow</button></div>';
