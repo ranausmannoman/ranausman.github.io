@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+<title>A factory shift and a robot’s operating hours</title>
+<desc>Illustrative eight-hour shift with five operating hours. For the same 360 parts, each operating hour accounts for 72 parts and each scheduled hour for 45 parts.</desc>
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#add7ea" opacity=".2"/></pattern>
+  <pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 10 0" stroke="#627583" stroke-width="2"/></pattern>
+  <rect id="slot" width="59" height="52" rx="3"/>
+  <path id="plus" d="M-7 0H7M0-7V7" stroke="#95a5af"/>
+</defs>
+<path fill="#141416" d="M0 0H600V400H0Z"/><path fill="url(#grid)" d="M0 0H600V400H0Z"/>
+<use href="#plus" x="26" y="24"/><use href="#plus" x="574" y="24"/><use href="#plus" x="26" y="376"/><use href="#plus" x="574" y="376"/>
+<g font-family="monospace" fill="#F3F1E7">
+  <text x="300" y="58" text-anchor="middle" font-size="25" font-weight="bold">EXAMPLE · 360 PARTS PER SHIFT</text>
+  <path d="M40 117V98H560V117M40 193V215H362V193" stroke="#bcd9e7" stroke-width="2" fill="none"/>
+  <path d="M170 98H430M73 215H329" stroke="#141416" stroke-width="30"/>
+  <text x="300" y="105" font-size="21" text-anchor="middle">8 scheduled hours</text>
+  <g transform="translate(40 129)" fill="#ffd21a">
+    <use href="#slot"/><use href="#slot" x="66"/><use href="#slot" x="132"/><use href="#slot" x="198"/><use href="#slot" x="264"/>
+    <g fill="url(#stripe)" stroke="#94b1c0" stroke-width="1.5"><use href="#slot" x="330"/><use href="#slot" x="396"/><use href="#slot" x="462"/></g>
+  </g>
+  <text x="200" y="222" font-size="21" text-anchor="middle" fill="#ffd21a">5 operating hours</text>
+  <path d="M40 253H560M300 272V359" stroke="#58636d"/>
+  <g text-anchor="middle">
+    <text font-size="45" font-weight="bold" x="167" y="311" fill="#ffd21a">72</text>
+    <text font-size="20" x="167" y="347">parts / operating h</text>
+    <text font-size="45" font-weight="bold" x="433" y="311" fill="#bcd9e7">45</text>
+    <text font-size="20" x="433" y="347">parts / scheduled h</text>
+  </g>
+</g>
+</svg>

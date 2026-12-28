@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-x1-blog1">
   <link rel="stylesheet" href="/motherboard/edition.css?v=ru-x1-edition2">
+  <link rel="stylesheet" href="/motherboard/topics.css?v=ru-x1-topics1">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-x1-work1">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-x1-work1">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-x1-ga1">
@@ -97,7 +98,7 @@
 <main class="page journal" id="main" tabindex="-1">
   <header class="journal-heading">
     <h1>Tech <em>blog</em></h1>
-    <nav aria-label="Blog sections"><a href="#daily">Daily stories</a><a href="#guides">Architecture guides</a></nav>
+    <nav aria-label="Blog sections"><a href="#topics">Browse topics <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#guides">Architecture guides</a></nav>
   </header>
   <section id="daily" aria-labelledby="daily-heading">
     <div class="ruled-title"><h2 id="daily-heading">Daily stories</h2></div>
@@ -119,7 +120,7 @@
         </label>
       </div>
       <div class="story-status">
-        <span role="status">45 stories</span>
+        <span role="status">50 stories</span>
         <button type="button" hidden>Clear filters</button>
       </div>
       <div class="dated-stories" id="edition-2026-12-28" role="group" aria-label="28 December 2026">
@@ -162,6 +163,36 @@
             </div>
           </article>
         </div>
+      <section class="digest" aria-labelledby="updates-2026-12-28">
+        <h3 id="updates-2026-12-28">OpenAI, Anthropic and industrial robotics</h3>
+        <div class="digest-grid">
+          <article data-beat="ai">
+            <div class="kicker"><span>AI audio</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-28/chatgpt-codex-sound-effects.html">OpenAI adds sound effects to ChatGPT and Codex</a></h4>
+            <p>OpenAI’s sound generator can layer effects, speech and music. A four-second gap in a video demo shows how to time a cue and when to use an audio editor.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Claude Projects</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-28/claude-project-messaging.html">Claude project messaging enters beta. What gets shared?</a></h4>
+            <p>Anthropic’s Claude messaging beta lets two projects exchange a note. A concert ticket sale shows how that permission differs from sharing files.</p>
+          </article>
+          <article data-beat="machines">
+            <div class="kicker"><span>Industrial robotics</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-28/china-humanoid-robot-output.html">China’s humanoid robot forecast tops 100,000 units for 2026</a></h4>
+            <p>China expects to produce more than 100,000 humanoid robots in 2026. A BMW factory trial shows what to measure after a machine leaves its manufacturer.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Mac support</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-28/intel-mac-chatgpt-codex-support.html">OpenAI ends Intel Mac support for ChatGPT and Codex on 15 January</a></h4>
+            <p>OpenAI ends support for Intel Macs on 15 January 2027. Check the ChatGPT app, local project files and the machine that runs scheduled Codex jobs.</p>
+          </article>
+          <article data-beat="ai">
+            <div class="kicker"><span>Claude Code</span> · 2 min read</div>
+            <h4><a href="/blog/2026-12-28/claude-code-advisor-january.html">Claude Code’s advisor turns off by default in January</a></h4>
+            <p>Anthropic will turn off Claude Code’s advisor by default in two stages in January 2027. Check your date and see what the second model reviewed.</p>
+          </article>
+        </div>
+      </section>
       </div>
       <div class="dated-stories" id="edition-2026-12-27" role="group" aria-label="27 December 2026">
         <div class="ruled-title"><time datetime="2026-12-27">27 December 2026</time></div>
@@ -181,11 +212,11 @@
             <h3><a href="/blog/2026-12-27/iss-cooling-repair.html">The clamp that took up half a spacewalk</a></h3>
           </div>
         </article>
-        <article class="side-story" data-beat="ai" data-summary="SK hynix chose eight memory layers for its first HBM4E production run. That leaves a 128 GB difference in an example with eight stacks per processor.">
+        <article class="side-story" data-beat="ai" data-summary="SK hynix is making 32 GB HBM4E stacks first. See how eight layers compare with twelve and what the 16 GB gap per stack means for an AI processor.">
           <img class="story-art" width="600" height="400" src="/assets/editorial/memory.svg" alt="">
           <div class="story-info">
             <div class="kicker"><span>Chips</span> · 3 min read</div>
-            <h3><a href="/blog/2026-12-27/sk-hynix-hbm4e-production.html">SK hynix starts HBM4E production with a smaller stack</a></h3>
+            <h3><a href="/blog/2026-12-27/sk-hynix-hbm4e-production.html">SK hynix begins HBM4E production — why 32 GB instead of 48 GB?</a></h3>
           </div>
         </article>
         <article class="side-story" data-beat="cyber" data-summary="Samsung Pakistan lists different security end dates for the Galaxy S26 and S26 FE. What the seven-month gap means for a new or second-hand phone.">
@@ -195,7 +226,7 @@
             <h3><a href="/blog/2026-12-27/galaxy-s26-security-support.html">Which Galaxy S26 gets seven extra months of security updates?</a></h3>
           </div>
         </article>
-        <article class="side-story" data-beat="ai" data-summary="Things 3.26 lets AI assistants add tasks from a chat. Compare cloud access with the Mac connection before giving an assistant access to existing projects.">
+        <article class="side-story" data-beat="ai" data-summary="Things 3.26 lets OpenAI’s ChatGPT and Anthropic’s Claude add tasks from a chat. Compare cloud access with the Mac connection before giving an assistant access to existing projects.">
           <img class="story-art" width="600" height="400" src="/assets/editorial/tasks.svg" alt="">
           <div class="story-info">
             <div class="kicker"><span>AI tools</span> · 3 min read</div>
@@ -284,7 +315,7 @@
           <article data-beat="ai">
             <div class="kicker"><span>Developer tools</span> · 2 min read</div>
             <h4><a href="/blog/2026-12-27/claude-structured-outputs.html">Claude 5.6 adds a failure case for structured replies</a></h4>
-            <p>Claude Opus 5.6 and Sonnet 5.6 can report a schema mismatch. Here’s how to catch it before an app acts on a reply.</p>
+            <p>Anthropic’s Claude Opus 5.6 and Sonnet 5.6 can report a schema mismatch. Here’s how to catch it before an app acts on a reply.</p>
           </article>
           <article data-beat="ai">
             <div class="kicker"><span>On-device AI</span> · 2 min read</div>
@@ -348,8 +379,8 @@
           </article>
           <article data-beat="machines">
             <div class="kicker"><span>Robot learning</span> · 2 min read</div>
-            <h4><a href="/blog/2026-12-27/mimic-video-robot-grasp.html">What does a robot learn from watching a hand move?</a></h4>
-            <p>Black Forest Labs has acquired mimic. Their joint experiment asks whether predicting a video helps a robot recover when its fingers miss.</p>
+            <h4><a href="/blog/2026-12-27/mimic-video-robot-grasp.html">Black Forest Labs acquires mimic to bring video AI to robotics</a></h4>
+            <p>Black Forest Labs acquired Swiss robotics firm mimic. Their FLUX-mimic model uses video predictions to help a robot adjust its grip after a missed pick.</p>
           </article>
         </div>
       </section>
@@ -405,6 +436,67 @@
       </section>
       </div>
     </div>
+  </section>
+  <section id="topics" aria-labelledby="topics-heading">
+    <div class="ruled-title"><h2 id="topics-heading">Browse by topic</h2></div>
+    <ul class="topic-directory" role="list">
+      <li>
+        <a href="/blog/topics/software-architecture/">
+          <img src="/assets/editorial/briefs/blocks.svg" width="480" height="184" alt="" loading="lazy">
+          <span><strong>Software architecture</strong><small>Service boundaries, migration and cost</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/topics/ai/">
+          <img src="/assets/editorial/memory.svg" width="600" height="400" alt="" loading="lazy">
+          <span><strong>Artificial intelligence</strong><small>Models, evaluation and hardware</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/topics/openai/">
+          <img src="/assets/editorial/2026-12-28/sound.svg" width="600" height="400" alt="" loading="lazy">
+          <span><strong>OpenAI news</strong><small>ChatGPT, Codex and product releases</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/topics/anthropic/">
+          <img src="/assets/editorial/2026-12-28/projects.svg" width="600" height="400" alt="" loading="lazy">
+          <span><strong>Anthropic news</strong><small>Claude, Claude Code and API updates</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/topics/cybersecurity/">
+          <img src="/assets/editorial/mobile.svg" width="600" height="400" alt="" loading="lazy">
+          <span><strong>Cybersecurity</strong><small>Data breaches, scams and privacy</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/topics/robotics/">
+          <img src="/assets/editorial/robotics.svg" width="600" height="400" alt="" loading="lazy">
+          <span><strong>Robotics</strong><small>Automation, vehicles and delivery</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/topics/space/">
+          <img src="/assets/editorial/space.svg" width="600" height="400" alt="" loading="lazy">
+          <span><strong>Space technology</strong><small>Satellites, spacecraft and missions</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/topics/quantum-computing/">
+          <img src="/assets/editorial/briefs/fiber.svg" width="480" height="184" alt="" loading="lazy">
+          <span><strong>Quantum computing</strong><small>Qubits, sensors and research</small></span>
+          <span class="ui-arrow arrow-right" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
   </section>
   <section id="guides" aria-labelledby="guides-heading">
     <div class="ruled-title"><h2 id="guides-heading">Architecture guides</h2><span>7 articles</span></div>
@@ -536,7 +628,33 @@
       },
       "mainEntity": {
         "@id": "https://ranausman.dev/blog/#blog"
-      }
+      },
+      "hasPart": [
+        {
+          "@id": "https://ranausman.dev/blog/topics/software-architecture/"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/topics/ai/"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/topics/openai/"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/topics/anthropic/"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/topics/cybersecurity/"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/topics/robotics/"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/topics/space/"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/topics/quantum-computing/"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -583,6 +701,21 @@
         },
         {
           "@id": "https://ranausman.dev/blog/2026-12-28/geespace-buoy-message.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/chatgpt-codex-sound-effects.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/claude-project-messaging.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/china-humanoid-robot-output.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/intel-mac-chatgpt-codex-support.html#article"
+        },
+        {
+          "@id": "https://ranausman.dev/blog/2026-12-28/claude-code-advisor-january.html#article"
         },
         {
           "@id": "https://ranausman.dev/blog/2026-12-27/factory-robot-legs.html#article"

@@ -1,29 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ranausman.dev/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/quicktake-health.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/makers-row.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/case-studies/guestay.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/case-studies/guestay.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/roundhere.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/openvitals.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/notes/dashboard-migration.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/notes/migration-record-counts.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/technical-solution-architect.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/microservices-vs-modular-monolith.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/software-architecture/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/ai/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/openai/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/anthropic/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/cybersecurity/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/robotics/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/space/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/quantum-computing/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/technical-solution-architect.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/microservices-vs-modular-monolith.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/multi-tenant-saas-architecture.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/legacy-modernization.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/legacy-modernization.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/cloud-migration-cost.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-28/vodafone-uk-breach-notice.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-28/ling-flash-hallucination-rate.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-28/rocket-lab-earth-observation-revisit.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-28/samsung-ehs-heat-recovery.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-28/geespace-buoy-message.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/factory-robot-legs.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/iss-cooling-repair.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/sk-hynix-hbm4e-production.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-28/chatgpt-codex-sound-effects.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-28/claude-project-messaging.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-28/china-humanoid-robot-output.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-28/intel-mac-chatgpt-codex-support.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-28/claude-code-advisor-january.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/factory-robot-legs.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/iss-cooling-repair.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/sk-hynix-hbm4e-production.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/galaxy-s26-security-support.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/things-chatgpt-claude.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/things-chatgpt-claude.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/pakistan-apple-update.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/holiday-shopping-ad-receipt.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/sompo-survey-comments.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -35,29 +48,29 @@
   <url><loc>https://ranausman.dev/blog/2026-12-27/android-saved-contact-warning.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/egnium-training-data-challenge.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/texas-ai-campus-power-lease.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/arc-browser-shutdown.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/devin-iphone-ipad.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/samsung-socamm2-server-memory.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/arc-browser-shutdown.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/devin-iphone-ipad.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/samsung-socamm2-server-memory.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/claude-structured-outputs.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/liquid-ai-dflash2-phone.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/meta-muse-network.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/meta-muse-network.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/olmo-training-google-tpus.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/berlin-robotaxi-mapping.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/toyota-motomachi-assembly.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/toyota-motomachi-assembly.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/motional-las-vegas-robotaxi.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/nj-transit-multilevel-power-cars.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/vietjet-a330neo-cabin.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/amazon-zipline-drone-pod.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/mirai-ii-winter-ice-trial.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/spot-veho-doorstep-delivery.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/mimic-video-robot-grasp.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/mimic-video-robot-grasp.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/hubble-hydrogen-ds-tuc.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/curiosity-mars-selfie.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/loxsat-oxygen-transfer.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/moonfall-lunar-drones.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/infleqtion-rydberg-radio-sensor.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/aalto-quantum-processor-wiring.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/aalto-quantum-processor-wiring.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/canada-quantum-champions-second-phase.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/cesium-atoms-one-fiber.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/cesium-atoms-one-fiber.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/cyber-news/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

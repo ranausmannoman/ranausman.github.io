@@ -119,6 +119,7 @@
 .case-eyebrow, .case-status { font: .8rem/1.55 var(--mono); }
 .case-eyebrow { color: var(--led); margin-bottom: .6rem; letter-spacing: normal; }
 .case-title { color: var(--component-mark); margin: 0 0 1.3rem; font: 550 clamp(2.35rem,4.65vw,4.85rem)/1.09 var(--sans); letter-spacing: -.042em; }
+.case-title-long { font-size: clamp(1.65rem, 2.65vw, 2.75rem); line-height: 1.14; text-wrap: balance; }
 .case-status strong { display: block; font-weight: 600; margin-bottom: .25rem; }
 .case-hero-detail { margin-top: 1.55rem; }
 .case-hero-detail > * + * { margin-top: .85rem; }

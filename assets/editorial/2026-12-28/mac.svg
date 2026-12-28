@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>A laptop displays a browser and chat bubble between an Intel chip and an M-series chip.</title>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" stroke="#A3D2E6" opacity=".12"/>
+    <circle r="1.5" fill="#A3D2E6" opacity=".46"/>
+  </pattern>
+  <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 6L6 0M-1 1L1-1M5 7L7 5" stroke="#08090B" stroke-width="1.65" opacity=".52"/>
+  </pattern>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.05" fill="#ACD3E3" opacity=".29"/>
+  </pattern>
+  <radialGradient id="ink"><stop stop-color="#252D36"/><stop offset="1" stop-color="#111317"/></radialGradient>
+  <radialGradient id="feather"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="veil"><rect width="600" height="400" fill="url(#feather)"/></mask>
+  <path id="cross" d="M0-7V7M-7 0H7" stroke="#888F9A" stroke-width="1.5"/>
+  <g id="screw" stroke="#0B0C0E" stroke-width="1.5"><circle r="3.75" fill="#F3F1E7"/><path d="M-1.5 1.5L1.5-1.5"/></g>
+</defs>
+<rect width="600" height="400" fill="url(#ink)"/>
+<rect width="600" height="400" fill="url(#grid)" mask="url(#veil)"/>
+<use href="#cross" x="41" y="41"/><use href="#cross" x="559" y="41"/>
+<use href="#cross" x="41" y="359"/><use href="#cross" x="559" y="359"/>
+<g stroke="#ACD3E3" stroke-width="1.5">
+  <path d="M66 217V94H122M534 217V94H478" stroke-dasharray="3 6"/>
+  <path d="M105 110L120 94L105 78M495 110L480 94L495 78M246 352H354M247 346V358M353 346V358" opacity=".74"/>
+  <path d="M35 268H102M36 276H113M565 268H498M564 276H487" stroke="#525F6E"/>
+</g>
+<g stroke="#090B0E" stroke-width="4">
+  <rect x="119" y="44" width="362" height="241" rx="18" fill="#929DA6"/>
+  <rect x="124" y="49" width="352" height="229" rx="14" fill="#101419"/>
+  <path d="M133 258V67Q133 58 142 58H458Q467 58 467 67V258Z" stroke="#465A68" stroke-width="1.2" fill="#233642"/>
+  <path d="M133 258V67Q133 58 142 58H458Q467 58 467 67V258Z" fill="url(#dots)" stroke="none"/>
+  <path d="M266 55H334V65Q334 71 328 71H272Q266 71 266 65Z" fill="#101419" stroke="none"/>
+  <circle cx="300" cy="61" r="2.9" fill="#556B76" stroke="#090B0E" stroke-width="1"/>
+  <path d="M119 273H481L526 311H74Z" fill="#F3F1E7"/>
+  <path d="M74 311H526L516 324Q512 329 503 329H97Q88 329 84 324Z" fill="#83939E"/>
+  <path d="M261 311H339L334 316H266Z" fill="#525F6E" stroke-width="1.4"/>
+  <path d="M149 278H451L470 294H130Z" fill="#36444F" stroke-width="1.7"/>
+  <path d="M146 283H454M139 289H461" stroke-width="2"/>
+  <path d="M253 299H347L354 306H246Z" stroke="#70777B" stroke-width="1.2"/>
+</g><path d="M170 279l-13.0 14 M190 279l-11.0 14 M210 279l-9.0 14 M230 279l-7.0 14 M250 279l-5.0 14 M270 279l-3.0 14 M290 279l-1.0 14 M310 279l1.0 14 M330 279l3.0 14 M350 279l5.0 14 M370 279l7.0 14 M390 279l9.0 14 M410 279l11.0 14 M430 279l13.0 14" stroke="#090B0E" stroke-width="2"/>
+<g stroke="#090B0E" stroke-width="3">
+  <rect x="171" y="92" width="268" height="145" rx="10" fill="#101419"/>
+  <rect x="166" y="85" width="268" height="145" rx="10" fill="#A9D5E7"/>
+  <path d="M166 113H434V221Q434 230 425 230H175Q166 230 166 221Z" fill="#11181D"/>
+  <g fill="#1E3441" stroke="none"><circle cx="180" cy="99" r="3.5"/><circle cx="191" cy="99" r="3.5"/><circle cx="202" cy="99" r="3.5"/></g>
+  <rect x="225" y="93" width="172" height="12" rx="6" fill="#F3F1E7" stroke-width="1.5"/>
+  <path d="M410 99H422M416 93V105" stroke-width="2"/>
+</g>
+<g transform="translate(248 171)" stroke="#ACD3E3" stroke-width="2.8">
+  <circle r="39" fill="#21343F"/>
+  <ellipse rx="18" ry="39"/>
+  <path d="M-38 0H38M0-39V39M-33-20Q0-13 33-20M-33 20Q0 13 33 20"/>
+</g>
+<g transform="translate(302 133)">
+  <path d="M9 0H82Q92 0 92 10V44Q92 54 82 54H44L23 72V54H9Q0 54 0 44V10Q0 0 9 0Z" stroke="#080A0C" stroke-width="3" fill="#FFD21A"/>
+  <path d="M9 6H70" stroke="#FFF2BE" stroke-width="2"/>
+  <g fill="#13161B"><circle cx="25" cy="27" r="5.5"/><circle cx="46" cy="27" r="5.5"/><circle cx="67" cy="27" r="5.5"/></g>
+</g>
+<g transform="translate(138 276) rotate(-11)" stroke="#090B0E" stroke-width="4">
+  <path transform="rotate(0)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(0)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/><path transform="rotate(90)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(90)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/><path transform="rotate(180)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(180)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/><path transform="rotate(270)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(270)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/>
+  <rect x="-52" y="-52" width="106" height="109" rx="8" fill="#5B6774"/>
+  <rect x="-53" y="-55" width="106" height="106" rx="8" fill="#151B23"/>
+  <rect x="-50" y="-52" width="100" height="100" rx="7" fill="url(#dots)" stroke="#ACD3E3" stroke-width="1.5"/>
+  <rect x="-41" y="-43" width="82" height="82" rx="5" fill="#ACD3E3" stroke-width="2"/>
+  <path d="M-35-35H18M-35-35V-28" stroke="#F8F3DA" stroke-width="2.3"/>
+  <circle cx="31" cy="29" r="2.6" fill="#151B23" stroke="none"/>
+  <text y="8" font-family="Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="-.9" fill="#10151A" stroke="none" text-anchor="middle">Intel</text>
+</g>
+<g transform="translate(462 276) rotate(11)" stroke="#090B0E" stroke-width="4">
+  <path transform="rotate(0)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(0)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/><path transform="rotate(90)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(90)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/><path transform="rotate(180)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(180)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/><path transform="rotate(270)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#07090C" stroke-width="9"/><path transform="rotate(270)" d="M-40 -50v-12 M-30 -50v-12 M-20 -50v-12 M-10 -50v-12 M0 -50v-12 M10 -50v-12 M20 -50v-12 M30 -50v-12 M40 -50v-12" stroke="#CDD3D6" stroke-width="5"/>
+  <rect x="-52" y="-52" width="106" height="109" rx="8" fill="#5B6774"/>
+  <rect x="-53" y="-55" width="106" height="106" rx="8" fill="#151B23"/>
+  <rect x="-50" y="-52" width="100" height="100" rx="7" fill="url(#dots)" stroke="#FFD21A" stroke-width="1.5"/>
+  <rect x="-41" y="-43" width="82" height="82" rx="5" fill="#FFD21A" stroke-width="2"/>
+  <path d="M-35-35H18M-35-35V-28" stroke="#F8F3DA" stroke-width="2.3"/>
+  <circle cx="31" cy="29" r="2.6" fill="#151B23" stroke="none"/>
+  <text y="15" font-family="Arial, sans-serif" font-weight="700" font-size="50" letter-spacing="-.9" fill="#10151A" stroke="none" text-anchor="middle">M</text>
+</g>
+</svg>
