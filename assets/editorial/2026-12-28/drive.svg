@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>A yellow car approaching a street crossing with a fan of sensor lines ahead of it.</title>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" stroke="#A3D2E6" opacity=".12"/>
+    <circle r="1.5" fill="#A3D2E6" opacity=".46"/>
+  </pattern>
+  <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 6L6 0M-1 1L1-1M5 7L7 5" stroke="#08090B" stroke-width="1.65" opacity=".52"/>
+  </pattern>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.05" fill="#ACD3E3" opacity=".29"/>
+  </pattern>
+  <radialGradient id="ink"><stop stop-color="#252D36"/><stop offset="1" stop-color="#111317"/></radialGradient>
+  <radialGradient id="feather"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="veil"><rect width="600" height="400" fill="url(#feather)"/></mask>
+  <path id="cross" d="M0-7V7M-7 0H7" stroke="#888F9A" stroke-width="1.5"/>
+  <g id="screw" stroke="#0B0C0E" stroke-width="1.5"><circle r="3.75" fill="#F3F1E7"/><path d="M-1.5 1.5L1.5-1.5"/></g>
+</defs>
+<rect width="600" height="400" fill="url(#ink)"/>
+<rect width="600" height="400" fill="url(#grid)" mask="url(#veil)"/>
+<use href="#cross" x="41" y="41"/><use href="#cross" x="559" y="41"/>
+<use href="#cross" x="41" y="359"/><use href="#cross" x="559" y="359"/>
+<defs>
+  <linearGradient id="scan" x1="0" x2="1" y1="0" y2="0">
+    <stop stop-color="#FFD21A" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#FFD21A" stop-opacity=".035"/>
+  </linearGradient>
+  <pattern id="paving" width="54" height="22" patternUnits="userSpaceOnUse">
+    <path d="M0 0V22" stroke="#08090B" stroke-width="4"/>
+  </pattern>
+  <path id="shell" d="M-95-29Q-94-42-78-44L-48-46H48Q80-46 91-35Q100-27 100 0Q100 27 91 35Q80 46 48 46H-48L-78 44Q-94 42-95 29Q-99 0-95-29Z"/>
+  <g id="car" stroke="#090B0E" stroke-width="3.7">
+    <use href="#shell" x="6" y="8" fill="#08090B"/>
+    <use href="#shell" x="3" y="5" fill="#596776"/>
+    <use href="#shell" x="3" y="5" fill="url(#stripe)"/>
+    <use href="#shell" fill="currentColor"/>
+    <path d="M-90-20L-89-30Q-88-38-76-38L-44-40H50Q78-40 84-32" stroke="#FFF4C7" stroke-width="2.8"/>
+    <path d="M-88 34Q-54 40-39 40H53Q75 40 88 30" stroke="#090B0E" stroke-width="3" opacity=".45"/>
+    <path d="M-82-24L-88-20V20L-82 24M65-31L79-24L82 0L79 24L65 31" stroke-width="2.4" opacity=".55"/>
+    <path d="M-69-21Q-73 0-69 21L-60 31Q-35 37 28 35L52 28Q63 0 52-28L28-35Q-35-37-60-31Z" fill="#203344"/>
+    <path d="M-61-24L-48-19Q-52 0-48 19L-61 24Q-69 0-61-24Z" fill="#446175" stroke-width="2.5"/>
+    <path d="M25-23L50-30Q63 0 50 30L25 23Q31 0 25-23Z" fill="#335467" stroke-width="2.7"/>
+    <path d="M30 15L50-13L51-5L34 18ZM-64 5L-52-11V-5L-63 10Z" fill="#ACD3E3" opacity=".68" stroke="none"/>
+    <path d="M-48-20L-58-31M-48 20L-58 31M-19-35V35M9-35V35M24-22L35-33M24 22L35 33" stroke-width="3.2"/>
+    <path d="M-44-23Q-50 0-44 23Q-14 26 24 23Q31 0 24-23Q-14-26-44-23Z" fill="currentColor" stroke-width="2.9"/>
+    <path d="M-37-18H14" stroke="#FFF4C7" stroke-width="2.5"/>
+    <path d="M-35 18H11" stroke-width="2.1" opacity=".4"/>
+    <path d="M-87-33L-81-32V-15H-89ZM-87 33L-81 32V15H-89Z" fill="#F3F1E7" stroke-width="2"/>
+    <path d="M82-33Q95-30 94-12H88ZM82 33Q95 30 94 12H88Z" fill="#F3F1E7" stroke-width="2.4"/>
+    <path d="M94-6V6" stroke-width="2.7"/>
+    <path d="M27-44L24-55Q39-56 38-44ZM27 44L24 55Q39 56 38 44Z" fill="currentColor" stroke-width="3"/>
+  </g>
+</defs>
+<g transform="rotate(-12 300 200)">
+  <path d="M-50 60H650V315H-50Z" fill="#202933"/>
+  <path d="M-50 60H650V315H-50Z" fill="url(#dots)" opacity=".45"/>
+  <g stroke="#090B0E" stroke-width="3">
+    <path d="M-50 43H650V61H-50ZM-50 314H650V332H-50Z" fill="#657481"/>
+    <path d="M-50 43H650V61H-50ZM-50 314H650V332H-50Z" fill="url(#paving)"/>
+    <path d="M-50 45H650M-50 316H650" stroke="#ACD3E3" stroke-width="2.4"/>
+  </g>
+  <path d="M-50 72H650M-50 303H650" stroke="#ACD3E3" opacity=".6" stroke-width="2"/>
+  <path d="M-29 188H462M577 188H650" stroke="#F3F1E7" stroke-dasharray="38 26" stroke-width="5.5" opacity=".8"/>
+  <path d="M477 86H557M477 112H557M477 138H557M477 164H557M477 190H557M477 216H557M477 242H557M477 268H557M477 294H557" stroke="#F3F1E7" stroke-linecap="butt" stroke-width="14" opacity=".7"/>
+  <path d="M462 199V297M571 80V177" stroke="#F3F1E7" stroke-width="4"/>
+  <g stroke="#ACD3E3" stroke-width="2.2">
+    <path d="M147 120H104L118 106M104 120L118 134M162 120H192" stroke-width="4"/>
+    <path d="M38 240H114M53 229H102M60 251H100"/>
+    <path d="M241 361H354M241 354V368M354 354V368M250 357L242 361L250 365M345 357L353 361L345 365" opacity=".64" stroke-width="1.5"/>
+  </g>
+  <use href="#car" transform="translate(333 128) rotate(180) scale(.82)" color="#96BACC"/>
+  <g stroke="#ACD3E3" stroke-width="2.5">
+    <path d="M240 95V81H255M411 81H426V95M240 162V176H255M411 176H426V162"/>
+  </g>
+  <path d="M320 241L440 156Q493 229 451 311Z" fill="url(#scan)"/>
+  <path d="M320 241L440 156M320 241L451 311" stroke="#FFD21A" stroke-width="2" stroke-dasharray="4 6"/>
+  <g stroke="#FFD21A" stroke-width="3.5">
+    <path d="M351 218Q367 240 354 260"/>
+    <path d="M377 201Q405 239 382 275"/>
+    <path d="M404 182Q444 237 411 289" opacity=".85"/>
+    <path d="M430 164Q478 238 439 304" opacity=".6" stroke-dasharray="6 8"/>
+  </g>
+  <use href="#car" transform="translate(228 242) scale(.97)" color="#FFD21A"/>
+  <circle cx="324" cy="241" r="7.5" fill="#FFD21A" stroke="#08090B" stroke-width="3"/>
+</g>
+</svg>

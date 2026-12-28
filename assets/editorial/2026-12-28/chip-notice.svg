@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>A microprocessor connected to a calendar marked 15 for the proposed congressional notice period.</title>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" stroke="#A3D2E6" opacity=".12"/>
+    <circle r="1.5" fill="#A3D2E6" opacity=".46"/>
+  </pattern>
+  <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 6L6 0M-1 1L1-1M5 7L7 5" stroke="#08090B" stroke-width="1.65" opacity=".52"/>
+  </pattern>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.05" fill="#ACD3E3" opacity=".29"/>
+  </pattern>
+  <radialGradient id="ink"><stop stop-color="#252D36"/><stop offset="1" stop-color="#111317"/></radialGradient>
+  <radialGradient id="feather"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="veil"><rect width="600" height="400" fill="url(#feather)"/></mask>
+  <path id="cross" d="M0-7V7M-7 0H7" stroke="#888F9A" stroke-width="1.5"/>
+  <g id="screw" stroke="#0B0C0E" stroke-width="1.5"><circle r="3.75" fill="#F3F1E7"/><path d="M-1.5 1.5L1.5-1.5"/></g>
+</defs>
+<rect width="600" height="400" fill="url(#ink)"/>
+<rect width="600" height="400" fill="url(#grid)" mask="url(#veil)"/>
+<use href="#cross" x="41" y="41"/><use href="#cross" x="559" y="41"/>
+<use href="#cross" x="41" y="359"/><use href="#cross" x="559" y="359"/>
+<defs>
+  <g id="contact" stroke="#090B0E" stroke-width="2">
+    <rect x="-4.5" y="-124" width="9" height="25" rx="2" fill="#ACD3E3"/>
+    <path d="M-2-120V-111H3" fill="none" stroke="#F3F1E7" stroke-width="1.75"/>
+  </g>
+  <g id="edge">
+    <use href="#contact" x="-80"/><use href="#contact" x="-64"/><use href="#contact" x="-48"/><use href="#contact" x="-32"/><use href="#contact" x="-16"/>
+    <use href="#contact"/><use href="#contact" x="16"/><use href="#contact" x="32"/><use href="#contact" x="48"/><use href="#contact" x="64"/><use href="#contact" x="80"/>
+  </g>
+  <g id="bank">
+    <rect x="-32" y="-13" width="64" height="26" rx="3" fill="#ACD3E3" stroke="#090B0E" stroke-width="2"/>
+    <rect x="-30" y="-11" width="60" height="22" fill="url(#stripe)"/>
+    <path d="M-30-9H30M-30 10H30" stroke="#F3F1E7" stroke-width="1.4"/>
+  </g>
+  <g id="ring" stroke="#090B0E">
+    <circle cy="8" r="8" fill="#252D36" stroke-width="2"/>
+    <rect x="-6" y="-22" width="12" height="32" rx="6" fill="#ACD3E3" stroke-width="3"/>
+    <path d="M-2-16V1" stroke="#F3F1E7" stroke-width="3"/>
+  </g>
+</defs>
+<g stroke="#ACD3E3" stroke-width="1.6" opacity=".65">
+  <path d="M50 108Q54 46 151 37M117 343Q216 391 291 327M410 340Q533 384 562 278" stroke-dasharray="3 6"/>
+  <path d="M285 53H401M285 47V59M401 47V59M293 49L286 53L293 57M393 49L400 53L393 57M45 305H99M56 312H132M70 319H110"/>
+  <path d="M326 206V97L343 80H392M335 213V103L350 88H394M252 323H294L310 307H401M266 331H298L314 315H399"/>
+</g>
+<g stroke="#FFD21A" stroke-width="3">
+  <path d="M266 169H316L337 148H380M263 252H316L343 279H395"/>
+  <circle cx="316" cy="169" r="4.4" fill="#131A21"/>
+  <circle cx="316" cy="252" r="4.4" fill="#131A21"/>
+</g>
+<g transform="translate(173 193) rotate(-8)">
+  <use href="#edge"/><use href="#edge" transform="rotate(90)"/><use href="#edge" transform="rotate(180)"/><use href="#edge" transform="rotate(270)"/>
+  <g stroke="#090B0E" stroke-width="4">
+    <path d="M-92-102H101L111-92V100L101 110H-92L-102 100V-92Z" fill="#596776"/>
+    <path d="M-92-102H101L111-92V100L101 110H-92L-102 100V-92Z" fill="url(#stripe)"/>
+    <path d="M-94-105H94L105-94V94L94 105H-94L-105 94V-94Z" fill="#ACD3E3"/>
+    <rect x="-97" y="-97" width="194" height="194" rx="6" fill="#19232D" stroke-width="2.5"/>
+    <rect x="-97" y="-97" width="194" height="194" rx="6" fill="url(#dots)" stroke="none"/>
+    <rect x="-79" y="-79" width="158" height="158" rx="5" fill="#596776"/>
+    <rect x="-73" y="-73" width="146" height="146" rx="3" fill="#09111B" stroke="#F3F1E7" stroke-width="2"/>
+    <g fill="#FFD21A" stroke-width="2.4">
+      <path d="M-66-66H-3V-3H-66Z"/>
+      <path d="M3 3H66V66H3Z"/>
+    </g>
+    <g stroke="#413916" stroke-width="1.8">
+      <path d="M-56-56H-12V-12H-56ZM-49-49H-19V-19H-49ZM-42-42H-26V-26H-42Z"/>
+      <path d="M12 12H56V56H12ZM19 19H49V49H19ZM26 26H42V42H26Z"/>
+    </g>
+    <use href="#bank" x="35" y="-52"/><use href="#bank" x="35" y="-18"/>
+    <use href="#bank" x="-35" y="18"/><use href="#bank" x="-35" y="52"/>
+  </g>
+  <use href="#screw" x="87" y="-87"/><use href="#screw" x="87" y="87"/><use href="#screw" x="-87" y="87"/>
+  <circle cx="-87" cy="-87" r="4" fill="#FFD21A"/>
+</g>
+<path d="M300 214H347" stroke="#FFD21A" stroke-width="5"/>
+<path d="M340 204L356 214L340 224Z" fill="#FFD21A"/>
+<g transform="translate(455 206) rotate(6)" stroke="#090B0E" stroke-width="4">
+  <rect x="-85" y="-89" width="185" height="210" rx="13" fill="#596776"/>
+  <rect x="-85" y="-89" width="185" height="210" rx="13" fill="url(#stripe)"/>
+  <rect x="-90" y="-96" width="185" height="209" rx="11" fill="#ACD3E3"/>
+  <path d="M-94-92Q-94-103-83-103H80Q91-103 91-92V66L52 105H-83Q-94 105-94 94Z" fill="#F3F1E7"/>
+  <path d="M-94-92Q-94-103-83-103H80Q91-103 91-92V-52H-94Z" fill="#FFD21A"/>
+  <path d="M-94-60H91V-52H-94Z" fill="url(#stripe)" stroke="none"/>
+  <path d="M52 105V78Q52 66 64 66H91Z" fill="#FFD21A" stroke-width="3"/>
+  <use href="#ring" x="-62" y="-92"/><use href="#ring" x="-21" y="-92"/>
+  <use href="#ring" x="20" y="-92"/><use href="#ring" x="61" y="-92"/>
+  <path fill="#131A21" stroke="none" d="M-62-9L-40-29H-24V44H-8V61H-62V44H-44V-5L-56 5ZM7-29H58V-12H24L22 4C45-4 65 9 65 30Q65 63 31 63Q12 63 0 51L11 37Q20 46 31 46Q45 46 45 32Q45 13 18 22L3 17Z"/>
+  <path d="M-70 82H30" stroke="#596776" stroke-width="2" stroke-dasharray="5 5"/>
+</g>
+</svg>
