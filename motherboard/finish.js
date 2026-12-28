@@ -27,6 +27,9 @@
   }
 
   apply(finish);
+  // Reserve controls during parsing only. Remove empty slots if an optional
+  // deferred enhancement is blocked or fails before it can reveal them.
+  root.classList.add('enhancing');
   // Storage events also cover a removed preference or localStorage.clear().
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) {
@@ -34,6 +37,7 @@
     }
   });
   document.addEventListener('DOMContentLoaded', () => {
+    root.classList.remove('enhancing');
     apply(root.dataset.finish);
     document.querySelector('[data-switch]').addEventListener('click', () => {
       const next = root.dataset.finish === 'dark' ? 'light' : 'dark';

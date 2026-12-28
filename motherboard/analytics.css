@@ -1,3 +1,5 @@
+.analytics-jump { font-size: .875rem; }
+.analytics-settings, .analytics-panel :is(button, a) { scroll-margin-block: .5rem; }
 .analytics-settings {
   background: none;
   border: 0;
@@ -16,7 +18,7 @@
   bottom: max(.85rem, env(safe-area-inset-bottom));
   margin: .85rem auto max(.85rem, env(safe-area-inset-bottom));
   width: min(54rem, calc(100% - 1.7rem));
-  max-height: 80vh;
+  max-height: 50vh;
   overflow: auto;
   display: flex;
   align-items: center;
@@ -53,4 +55,20 @@
 }
 @media print {
   .analytics-panel, .analytics-settings { display: none !important; }
+}
+@media screen {
+  .analytics-panel { container: consent / inline-size; }
+  @container consent (width < 13rem) {
+    .analytics-actions { flex-direction: column; }
+    .analytics-actions button { flex: auto; }
+  }
+}
+/* Leave the whole viewport available to a reader at high zoom. The panel
+   stays immediately after the settings button in reading and tab order. */
+@media screen and (max-height: 21em) {
+  .analytics-panel { position: static; max-height: none; overflow: visible; }
+}
+@media screen and (max-width: 19em) {
+  .analytics-panel { width: 96%; padding: .45rem .55rem; }
+  .analytics-panel h2 { font-size: 1rem; }
 }

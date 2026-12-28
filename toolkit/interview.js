@@ -1,4 +1,5 @@
 (() => {
+  if (!window.RUKit) return;
   const el = id => document.getElementById('practice-' + id);
   const keys = ['total', 'rate', 'time'];
   const checks = Array.from(el('rubric').querySelectorAll('input'));
@@ -65,6 +66,10 @@
     const checked = checks.map(box => box.checked);
     const notes = el('notes').value;
     memory[current] = {values, changed, checked, notes};
+    for (const key of keys) {
+      if (el(key).validity.valid) el(key).removeAttribute('aria-invalid');
+      else el(key).setAttribute('aria-invalid', 'true');
+    }
     const valid = keys.every(key => el(key).validity.valid);
     const [result, explanation] = valid ? capacity(...values.map(Number), changed) : ['Check your inputs', 'The estimate needs all three values.'];
     el('round').textContent = changed ? 'With the extra constraint' : 'Minimum capacity';

@@ -1,0 +1,34 @@
+# Local portfolio regression checks
+
+Run `python3 tests/site.py` at the repository root with Python 3.9 or later.
+It reads the HTML, sitemap, robots, local references and asset keys without a server.
+After editing a stylesheet, script or font, run `python3 tests/site.py --refresh-assets`
+and review the resulting query-string changes. Versioned social images are checked
+but must be updated together with their Open Graph, Twitter and structured references.
+
+For the browser tests, use a local static server and an existing compatible
+Playwright Core and browser installation. For example, in one terminal run
+
+```sh
+python3 -m http.server 4188 --bind 127.0.0.1
+```
+
+In another terminal at the repository root, set `BROWSER_BIN` to the Chrome
+executable, and `PLAYWRIGHT_PATH` to the existing playwright-core module directory
+if it is outside the Node module search path. Then run
+
+```sh
+node tests/navigation.cjs
+node tests/shortcuts.cjs
+node tests/consent.cjs
+node tests/loading.cjs
+node tests/tools.cjs
+WIDTH=1440 node tests/tools.cjs
+```
+
+Set `ENGINE=webkit` and choose a matching installed WebKit binary and runner for
+a second engine. On macOS the WebKit tests use Option-Tab to include links.
+Override `PREVIEW_URL` for a different local port. Requests are restricted to the
+local preview and controlled browser fixtures. Downloads use disposable browser
+contexts. The delay and layout-shift assertion in loading.cjs is Chromium-only.
+These checks do not measure production traffic or prove search indexing.

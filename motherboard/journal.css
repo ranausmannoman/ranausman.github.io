@@ -75,7 +75,13 @@
 .guide-list p { max-width: 78ch; margin-block-start: .5rem; }
 .journal li a:hover { color: var(--accent); background: var(--surface-2); }
 .more-link { margin-top: 1.2rem; }
-.daily-article .author { margin-top: 1.55rem; font: .875rem/1.5 var(--mono); }
+.daily-article .author { margin-top: 1rem; gap: 0 1rem; font: .875rem/1.5 var(--mono); }
+.daily-article .author a { font: 550 .98rem/1.4 var(--sans); }
+.daily-article .story-date { overflow-wrap: anywhere; }
+.journal .ruled-title > a { order: 2; font-size: .95rem; display: inline-flex; align-items: center; min-height: 44px; }
+.journal .editorial { margin-top: clamp(2.6rem, 5vw, 5rem); }
+.journal .editorial p, .topic-page .review-path { max-width: 70ch; margin-block: .85rem; font-size: 1.08rem; }
+.journal :is(.ruled-title, .editorial, .review-path) a { color: var(--accent); text-decoration: underline; }
 .daily-article .note-lead { grid-template-columns: 1.18fr 1fr; }
 .daily-article .note-heading h1 { font-size: clamp(2.15rem, 3.95vw, 3.85rem); }
 .note-example td[colspan], .note-example th[colspan] { text-align: start; }
@@ -84,6 +90,11 @@
 /* Publisher headlines use their own timestamp and an outbound arrow. */
 .journal-intro { font-size: 1.17rem; margin: -.25rem 0 1.7rem; max-width: 65ch; }
 .feed-tools { border-block: 1px solid var(--metal-3); padding-block: .65rem; justify-content: space-between; gap: .6rem; }
+/* Lay out the real wrapping controls before attaching their listeners. With
+   scripting disabled the static stories and publisher links need no controls. */
+@media screen {
+  :root.enhancing .feed-tools[hidden] { display: flex !important; visibility: hidden; }
+}
 .feed-tools [role="group"] { gap: .35rem; }
 .feed-tools button, #more-news {
   display: inline-flex;
@@ -101,10 +112,17 @@
 }
 .feed-tools button:is(:hover,:focus-visible), #more-news { border-color: var(--accent); }
 .feed-tools button[aria-pressed=true], #more-news:hover { background: var(--accent); color: var(--on-accent); }
+@media (forced-colors: active) {
+  .feed-tools button[aria-pressed=true] {
+    border-color: Highlight;
+    text-decoration: underline double;
+    text-underline-offset: .15em;
+  }
+}
 #refresh span { color: var(--accent); font-size: 1.4rem; }
-#refresh:disabled { cursor: progress; color: var(--ink-3); }
+#refresh[aria-disabled="true"] { cursor: progress; color: var(--ink-3); }
 #more-news { margin-top: 1.1rem; }
-.feed-status { font: .84rem/1.55 var(--mono); color: var(--ink-2); margin-block: .9rem; }
+.feed-status { font: .84rem/1.55 var(--mono); color: var(--ink-2); margin-block: .9rem; min-block-size: 2lh; }
 .headlines a {
   grid-template-columns: 7rem 5rem minmax(0,1fr) 11.5rem;
   padding: 1.18rem 1rem;
@@ -112,6 +130,10 @@
 }
 .headlines time, .beat, .source, .news-reading a span:first-child { font: .825rem/1.55 var(--mono); color: var(--ink-2); }
 .headline { font-size: clamp(1.04rem,1.5vw,1.25rem); line-height: 1.38; font-weight: 520; letter-spacing: -.018em; }
+.headlines .headline { min-block-size: 2lh; align-content: center; }
+@media (max-width: 23em) {
+  .headlines .headline { min-block-size: 3lh; }
+}
 .headlines .beat, .news-reading a span:first-child, .source .ui-arrow { color: var(--accent); }
 .source { text-align: right; display: flex; align-items: center; justify-content: end; gap: .6rem; }
 .news-reading a { grid-template-columns: 10rem 1fr 1.2rem; padding: 1.12rem 1rem; font-size: 1.14rem; font-weight: 500; }
@@ -132,6 +154,7 @@
 @media (max-width: 36em) {
   .journal-heading { padding-bottom: .85rem; }
   .journal-heading nav { gap: 0 1rem; }
+  .journal-heading nav a { min-width: 0; }
   .side-story { grid-template-columns: minmax(5rem, 28%) 1fr; }
   .kicker { font-size: .75rem; }
   .side-story h3 { font-size: 1.1rem; }
@@ -151,7 +174,7 @@
   .story-art, .feed-tools, #more-news, .journal-heading nav { display: none; }
   .journal li, .journal article { break-inside: avoid; margin-bottom: 1rem; }
 }
-.note-copy section p, .note-heading .standfirst, .cover-story .story-info > p, .guide-list p, .journal-intro {
+.note-copy section p, .note-heading .standfirst, .cover-story .story-info > p, .guide-list p {
   text-align: justify;
   text-align-last: start;
   hyphens: auto;

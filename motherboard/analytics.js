@@ -138,9 +138,19 @@
     '<button type="button" value="yes">Allow</button></div>';
   document.body.append(panel);
 
+  // Keep the first skip link and offer a second one for the non-modal choices.
+  // They follow the footer in tab order, even when the panel is sticky.
+  const jump = document.createElement('a');
+  jump.className = 'skip analytics-jump';
+  jump.href = '#analytics-choice';
+  jump.textContent = 'Analytics choices';
+  panel.tabIndex = -1;
+  document.querySelector('.skip')?.after(jump);
+
   let choice = readChoice();
   function show(open) {
     panel.hidden = !open;
+    jump.hidden = !open;
     settings.setAttribute('aria-expanded', String(open));
     panel.querySelector('h2').textContent = choice === null ? 'Allow analytics cookies?' :
       'Analytics cookies are ' + (choice ? 'on' : 'off');
@@ -155,19 +165,23 @@
     show(true);
     panel.querySelector('button').focus();
   });
-  // Keep keyboard users' next link visible above the sticky controls.
+  // Only adjust keyboard stops behind the sticky panel. Fragment targets can
+  // span several screens. The browser already aligns their start for us.
   document.addEventListener('focusin', event => {
-    if (panel.hidden || panel.contains(event.target) || !event.target.matches(':focus-visible')) return;
+    if (panel.hidden || panel.contains(event.target) || event.target.tabIndex < 0 ||
+        !event.target.matches(':focus-visible') || getComputedStyle(panel).position !== 'sticky') return;
     const link = event.target.getBoundingClientRect();
     const bar = panel.getBoundingClientRect();
     if (link.bottom > bar.top && link.left < bar.right && link.right > bar.left) {
-      window.scrollBy({ top: link.bottom - bar.top + 12, behavior: 'instant' });
+      const mast = document.querySelector('.mast').getBoundingClientRect();
+      const top = Math.min(link.bottom - bar.top + 12, link.top - mast.bottom - 12);
+      if (top > 0) window.scrollBy({top, behavior: 'instant'});
     }
   });
   panel.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     show(false);
-    settings.focus({ preventScroll: true });
+    settings.focus();
   });
   for (const button of panel.querySelectorAll('button')) {
     button.addEventListener('click', () => {
@@ -177,7 +191,7 @@
         localStorage.setItem(key, JSON.stringify({ allow, until: Date.now() + lifetime * 1000 }));
       } catch { /* Keep the choice for this page only. */ }
       apply(allow);
-      if (restoreFocus) settings.focus({ preventScroll: true });
+      if (restoreFocus) settings.focus();
     });
   }
   window.addEventListener('storage', event => {

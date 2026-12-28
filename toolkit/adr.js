@@ -1,4 +1,5 @@
 (() => {
+  if (!window.RUKit) return;
   const get = id => document.getElementById('adr-' + id);
   const root = get('fields');
   const fields = [...root.querySelectorAll('input, select, textarea')];
@@ -46,4 +47,5 @@
   } else {
     render();
   }
+  for (const control of document.querySelectorAll('#example [disabled]')) control.disabled = false;
 })();

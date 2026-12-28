@@ -1,4 +1,5 @@
 (() => {
+  if (!window.RUKit) return;
   const get = id => document.getElementById('split-' + id);
   const checks = [
     ['writes', 'Write ownership', 'Trace a full day of writes, including scheduled imports. Route changes through one module and verify that no other code still writes directly to its records.'],

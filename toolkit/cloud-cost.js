@@ -1,4 +1,5 @@
 (() => {
+  if (!window.RUKit) return;
   const get = id => document.getElementById(id);
   const inputs = [...get('cost-model').querySelectorAll('input')];
   const currency = get('money');
@@ -20,6 +21,7 @@
     get('cost-error').textContent = hint;
     get('balance').hidden = !!hint;
     get('cost-empty').hidden = !hint;
+    if (hint) get('cost-empty').textContent = 'Correct the highlighted inputs for a comparison.';
     if (hint) return;
     const money = n => currency.value + ' ' + n.toLocaleString('en-US');
     const ongoing = cloud + ops + kept;
@@ -61,4 +63,5 @@
   get('cost-save').addEventListener('click', () => summary && RUKit.download('cloud-migration-estimate.md', summary, 'text/markdown'));
   get('cost-copy').addEventListener('click', () => summary && RUKit.copy(summary, get('cost-status')));
   update();
+  for (const control of document.querySelectorAll('#cost-model [disabled]')) control.disabled = false;
 })();

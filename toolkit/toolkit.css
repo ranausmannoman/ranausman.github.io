@@ -105,3 +105,19 @@
  .kit-top .kit-board {display:none;}
  .kit-hero h1 {max-width:100%;}
 }
+
+/* These panels have an initial HTML layout. Keep it while the deferred
+   enhancement starts, without exposing inactive controls to the tab order. */
+@media screen {
+  :root.enhancing .kit-work :is(.review-live,#practice-curve,#practice-sheet,#split-gates)[hidden] {
+    display: block !important;
+    visibility: hidden;
+  }
+  :root.enhancing .kit-work :is([data-review-actions],#split-presets)[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+}
+
+/* Keep long native option text inside its field at large WebKit text sizes. */
+.kit-work :is(#dg-pattern, #practice-topic) { overflow: hidden; text-overflow: ellipsis; }

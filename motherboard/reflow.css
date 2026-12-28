@@ -89,3 +89,74 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Text-only zoom can enlarge rem units without triggering viewport breakpoints.
+   Collapse the mast against its actual space. The chapter menu keeps every link. */
+@media screen {
+  .mast { container: mast / inline-size; }
+  /* Keep Toolkit and Cyber News together in the shortcut row. Both
+     destinations remain in the chapter menu when the row collapses. */
+  .head-links a { white-space: nowrap; }
+  @container mast (width <= 71rem) {
+    .mast-inner, .head-links { gap: .95rem; }
+  }
+  @container mast (width <= 64rem) {
+    .head-links a:first-child { display: none; }
+  }
+  @container mast (width < 55rem) {
+    .mast-inner :is(.mini-art, .dbg-unit, .switch small) { display: none; }
+    .mast-inner { gap: .75rem; }
+    .mast-inner .switch-seat { padding-left: .65rem; }
+  }
+  @container mast (width < 45rem) {
+    .mast-inner .head-links { display: none; }
+    .mast-inner .navigator { position: static; }
+    .mast-inner .navigator nav {
+      position: absolute;
+      inset: 100% var(--gutter) auto;
+      width: auto;
+      max-height: calc(100dvh - 5rem);
+      overflow-wrap: anywhere;
+    }
+  }
+  @container mast (width < 24rem) {
+    .mast-inner { gap: .4rem; }
+    .mast-inner .switch-seat { padding-left: .4rem; }
+    .mast-inner .light-mark { display: none; }
+  }
+  @container mast (width < 20rem) {
+    .mast-inner .brand-name { display: none; }
+    .mast-inner .brand { gap: 0; }
+    .mast-inner .switch-seat { padding: 0; border: none; }
+    .mast-inner .switch { gap: .18rem; }
+  }
+  @container mast (width < 14rem) {
+    .mast-inner {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      padding-block: .2rem;
+      gap: 0 .25rem;
+    }
+    .mast-inner .brand { grid-area: 1 / 1; }
+    .mast-inner .navigator { grid-area: 1 / 2; justify-self: end; }
+    .mast-inner .switch-seat { grid-area: 2 / 1 / 3 / 3; justify-self: end; }
+  }
+  .assembly { overflow-wrap: anywhere; }
+  .fitness-grid > *, .shoe-sheet, .process-list li > * { min-width: 0; }
+  .shoe-sheet h3 { max-width: 100%; }
+}
+
+/* At very high zoom a pinned mast can be taller than the viewport. Keep
+   the chapter menu in the document too, without a nested scroll area. */
+@media screen and (max-height: 21em) {
+  .mast { position: relative; }
+  :root [id] { scroll-margin-top: .5rem; }
+  .mast-inner:has(.navigator[open]) { flex-wrap: wrap; align-items: start; }
+  .mast-inner .navigator[open] { grid-area: auto / 1 / auto / -1; width: 100%; }
+  .mast-inner .navigator[open] nav {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin-block-end: .5rem;
+  }
+}

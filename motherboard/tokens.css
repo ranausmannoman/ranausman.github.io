@@ -63,14 +63,14 @@
 }
 @font-face {
   font-family: 'IBM Plex Sans';
-  src: url('fonts/plex-sans-latin-wght.woff2?v=ru-x1-plex1') format('woff2');
+  src: url('fonts/plex-sans-latin-wght.woff2?v=ru-e2291e842cf5') format('woff2');
   font-style: normal;
   font-weight: 100 700;
   font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('fonts/plex-mono-latin-400.woff2?v=ru-x1-plex1') format('woff2');
+  src: url('fonts/plex-mono-latin-400.woff2?v=ru-08949f728dc5') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;

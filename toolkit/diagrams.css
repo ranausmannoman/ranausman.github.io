@@ -29,3 +29,14 @@
   #diagram-studio .dg-editor, #diagram-studio .kit-actions, #dg-message, #dg-source { display: none; }
   .dg-panels { display: block; break-inside: avoid; }
 }
+/* The first SVG is a 492 × 324 viewBox. A pattern with a note can grow. */
+#dg-art .dg-flow {
+  aspect-ratio: 492 / 324;
+  display: grid;
+  align-content: center;
+  gap: .45rem;
+  width: 100%;
+  padding: .5rem .5rem .5rem 2.25rem;
+}
+.dg-flow li { background: var(--surface-2); padding: .18rem .6rem; }
+.dg-flow li::marker { color: var(--accent); }

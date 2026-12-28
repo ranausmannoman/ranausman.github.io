@@ -65,7 +65,9 @@
   color: var(--ink);
   font: 550 .9rem/1.4 var(--sans);
 }
-.board-trigger { display: none; }
+/* Keep the nav outside the disclosure so it is always available on wide
+   screens, even in browsers that hide a closed details subtree from AT. */
+.board-disclosure { display: none; }
 
 /* Each expansion card opens its full case study. */
 .work-index { padding-block: 0 clamp(2rem,4vw,4rem); overflow-wrap: anywhere; }
@@ -130,8 +132,10 @@
   .actions .primary { padding: .72rem 1rem; gap: .8rem; }
   .byline { margin-top: .4rem; }
 
-  /* Without JS the toggle stays hidden and all board links remain usable. */
+  .board-disclosure { display: block; }
+  .board-trigger::-webkit-details-marker { display: none; }
   .board-trigger {
+    list-style: none;
     display: flex;
     align-items: center;
     width: 100%;
@@ -169,9 +173,11 @@
     background: currentColor;
   }
   .board-trigger .extra::after { transform: rotate(90deg); }
-  .board-trigger[aria-expanded="true"] .extra::after { display: none; }
-  .board-trigger[aria-expanded="false"]:not([hidden]) + .board { display: none; }
-  .board-trigger[aria-expanded="true"] + .board { margin-top: .75rem; }
+  .board-disclosure[open] .extra::after,
+  .board-disclosure[open] strong:first-of-type,
+  .board-disclosure:not([open]) strong:last-of-type,
+  .board-disclosure:not([open]) + .board { display: none; }
+  .board-disclosure[open] + .board { margin-top: .75rem; }
   .work-intro { gap: 1rem; }
   .work-intro .status { font-size: .73rem; letter-spacing: .03rem; }
   .work-row { padding: 1.2rem 0; grid-template-columns: 1fr auto; gap: .65rem 1rem; }
@@ -372,14 +378,4 @@
  .book {grid-template-columns:minmax(0,1fr);}
  .book-jacket {grid-template-columns:minmax(0,1fr);}
  .contact-intro,.book-authors,.boot-log,.service-tags li {overflow-wrap:anywhere;}
-}
-
-/* The full menu keeps all destinations available on narrow screens. */
-@media (min-width: 45.01rem) and (max-width: 71rem) {
-  .portfolio-page .head-links a[href="/cyber-news/"] { display: none; }
-  .portfolio-page .head-links { gap: .95rem; }
-  .portfolio-page .mast-inner { gap: 1rem; }
-}
-@media (min-width: 45.01rem) and (max-width: 64rem) {
-  .portfolio-page .head-links a[href="#work"] { display: none; }
 }

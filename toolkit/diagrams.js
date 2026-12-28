@@ -121,31 +121,23 @@
     drafts[key] ||= nodes.map(([,name]) => name);
     get('title').textContent = pattern.selectedOptions[0].textContent;
     document.querySelectorAll('#dg-guide [data-diagram]').forEach(el => el.hidden = el.dataset.diagram !== key);
-    get('fields').replaceChildren(...nodes.map(([role, name], i) => {
-      const label = document.createElement('label');
-      label.className = 'kit-field';
-      const row = document.createElement('span');
-      const badge = document.createElement('b');
-      badge.textContent = letters[i];
-      row.append(badge, role);
-      const field = document.createElement('input');
-      field.type = 'text';
-      field.autocomplete = 'off';
-      field.spellcheck = false;
-      field.maxLength = 24;
+    fields.forEach((field, i) => {
+      const [role, name] = nodes[i];
+      field.labels[0].querySelector('span span').textContent = role;
       field.placeholder = name;
       field.value = drafts[key][i];
-      field.addEventListener('input', () => {
-        drafts[key][i] = field.value.replace(/[\u0000-\u001F\uFFFE\uFFFF]/g,'').replace(/[\uD800-\uDFFF]/gu,'�');
-        message.textContent = '';
-        render();
-      });
-      label.append(row,field);
-      return label;
-    }));
+    });
     message.textContent = '';
     render();
   }
+  const fields = [...get('fields').querySelectorAll('input')];
+  fields.forEach((field, i) => {
+    field.addEventListener('input', () => {
+      drafts[pattern.value][i] = field.value.replace(/[\u0000-\u001F\uFFFE\uFFFF]/g,'').replace(/[\uD800-\uDFFF]/gu,'�');
+      message.textContent = '';
+      render();
+    });
+  });
   pattern.addEventListener('change', build);
   get('restore').addEventListener('click', () => {
     delete drafts[pattern.value];
@@ -166,6 +158,6 @@
     }
   });
   new MutationObserver(render).observe(document.documentElement, {attributes:true,attributeFilter:['data-finish']});
-  studio.hidden = false;
   build();
+  for (const control of studio.querySelectorAll('[disabled]')) control.disabled = false;
 })();

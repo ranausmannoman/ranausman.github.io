@@ -1,0 +1,235 @@
+"""Check the checked-in site without a network connection. Run with Python 3.9+."""
+import argparse
+from collections import Counter, defaultdict
+from datetime import date, datetime
+from functools import lru_cache
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import unquote, urljoin, urlsplit
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://ranausman.dev"
+FILES = sorted(p for p in ROOT.rglob("*.html") if not any(
+    part.startswith(".") or part in ("tests", "node_modules") for part in p.relative_to(ROOT).parts))
+ASSETS = re.compile(r'((?:src|href)=")(/[\w./-]+\.(?:js|css|woff2))(?:\?v=[\w.-]+)?(")')
+FONTS = re.compile(r"(url\(')(fonts/[\w.-]+\.woff2)(?:\?v=[\w.-]+)?('\))")
+errors = []
+
+
+@lru_cache(None)
+def version(path):
+    return "v=ru-" + sha256(path.read_bytes()).hexdigest()[:12]
+
+
+def refresh(path, pattern, base):
+    source = path.read_text(encoding="utf-8")
+
+    def replace(match):
+        left, url, right = match.groups()
+        return left + url + "?" + version(base / url.lstrip("/")) + right
+
+    updated = pattern.sub(replace, source)
+    if source != updated:
+        path.write_text(updated, encoding="utf-8")
+        print("Updated", path.relative_to(ROOT))
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.url = "/" + path.relative_to(ROOT).as_posix().removesuffix("index.html")
+        self.ids, self.fields = Counter(), defaultdict(list)
+        self.refs, self.schema, self.labels = [], [], []
+        self.in_head = self.in_main = False
+        self.collect = None
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def check(self, ok, message):
+        if not ok:
+            errors.append(self.url + " — " + message)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        if tag == "main":
+            self.in_main = True
+        if "id" in a:
+            self.ids[a["id"]] += 1
+        for ref in ("aria-labelledby", "aria-describedby", "aria-controls", "for"):
+            self.labels.extend(a.get(ref, "").split())
+        if tag == "title" and self.in_head or tag == "h1":
+            self.collect = tag
+            self.fields[tag].append("")
+        if tag == "meta":
+            self.fields[a.get("property", a.get("name", ""))].append(a.get("content", ""))
+        if tag == "link" and "canonical" in a.get("rel", "").split():
+            self.fields["canonical"].append(a.get("href", ""))
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self.collect = "ld"
+            self.fields["ld"].append("")
+        if tag == "time" and self.in_main and "datetime" in a:
+            self.fields["dates"].append(a["datetime"])
+        if tag == "img":
+            self.check("alt" in a and a.get("width") and a.get("height"), "Check image " + a.get("src", ""))
+        for key in ("src", "href", "poster"):
+            if key in a:
+                self.refs.append((tag, a[key], self.in_main))
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "main":
+            self.in_main = False
+        if tag == self.collect or tag == "script" and self.collect == "ld":
+            self.collect = None
+
+    def handle_data(self, data):
+        if self.collect:
+            self.fields[self.collect][-1] += data
+
+    def one(self, key):
+        values = self.fields[key]
+        self.check(len(values) == 1 and values[0].strip(), "Expected one nonempty " + key)
+        return values[0].strip() if values else ""
+
+    def dates(self, article):
+        # Accept honest day precision. When a time is supplied it needs an offset.
+        values = {}
+        for key in ("datePublished", "dateModified"):
+            raw = article.get(key)
+            if raw is None:
+                continue
+            try:
+                if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+                    values[key] = date.fromisoformat(raw)
+                else:
+                    stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                    self.check("T" in raw and stamp.utcoffset() is not None, key + " needs a timezone")
+                    values[key] = stamp.date()
+            except (ValueError, TypeError):
+                self.check(False, "Invalid " + key)
+        published = values.get("datePublished")
+        if published:
+            day = published.isoformat()
+            self.check(day in [v[:10] for v in self.fields["dates"]], "Publication date differs from visible date")
+            self.check(self.one("article:published_time")[:10] == day, "Open Graph date mismatch")
+            self.check(values.get("dateModified", published) >= published, "Modified before publication")
+        if re.match(r"/blog/\d{4}-", self.url):
+            self.check(published and self.url.split("/")[2] == published.isoformat(), "Edition date mismatch")
+
+    def metadata(self):
+        for key in ("title", "description", "h1"):
+            self.one(key)
+        self.check(all(v == 1 for v in self.ids.values()), "Duplicate ID")
+        for label in set(self.labels) - self.ids.keys():
+            self.check(False, "Missing label or control #" + label)
+        robots = " ".join(self.fields["robots"]).lower()
+        if self.url == "/404.html":
+            self.check("noindex" in robots, "Missing noindex")
+            return
+        self.check("noindex" not in robots, "Unexpected noindex")
+        for key in ("canonical", "og:url"):
+            self.check(self.one(key) == SITE + self.url, key + " does not match page URL")
+        for key in ("og:type", "og:title", "og:description", "twitter:card", "twitter:title", "twitter:description"):
+            self.one(key)
+        for key in ("og:image", "twitter:image"):
+            image = self.one(key)
+            self.check(image.startswith(SITE + "/"), key + " must be an absolute site URL")
+            self.refs.append(("image", image, False))
+        for raw in self.fields["ld"]:
+            try:
+                doc = json.loads(raw)
+                self.schema.extend(doc.get("@graph", [doc]))
+            except (ValueError, AttributeError):
+                self.check(False, "Invalid JSON-LD")
+        for node in self.schema:
+            if node.get("@type") in ("Article", "BlogPosting", "NewsArticle"):
+                self.dates(node)
+        types = {node.get("@type") for node in self.schema}
+        self.check(("BreadcrumbList" if self.url != "/" else "ProfilePage") in types, "Missing structured data")
+        if re.match(r"/blog/\d{4}-", self.url):
+            posts = [n for n in self.schema if n.get("@type") == "BlogPosting"]
+            self.check(len(posts) == 1, "Expected one BlogPosting")
+            sources = {url for tag, url, main in self.refs if main and tag == "a" and url.startswith("https://")
+                       and not url.startswith(SITE + "/")}
+            for post in posts:
+                image = self.one("og:image")
+                self.check(image == self.one("twitter:image") == post.get("image"), "Story image mismatch")
+                self.check(sources and sources == set(post.get("citation", [])), "Citations differ from source links")
+                self.check(post.get("publisher", {}).get("name") and any(
+                    tag == "a" and url == "/blog/#editorial" for tag, url, _ in self.refs), "Check publisher context")
+
+
+def check():
+    pages = {p.url: p for p in map(Page, FILES)}
+    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    locs = [e.findtext("{*}loc") for e in sitemap]
+    wanted = {SITE + u for u in pages if u != "/404.html"}
+    if len(locs) != len(set(locs)) or set(locs) != wanted:
+        errors.append(f"Duplicate or inconsistent sitemap entries. Difference {wanted ^ set(locs)}")
+    for e, url in zip(sitemap, locs):
+        try:
+            date.fromisoformat(e.findtext("{*}lastmod") or "")
+        except ValueError:
+            errors.append(f"Invalid sitemap date for {url}")
+    if f"Sitemap: {SITE}/sitemap.xml" not in (ROOT / "robots.txt").read_text().splitlines():
+        errors.append("Check robots.txt sitemap location")
+
+    graph = defaultdict(set)
+    for url, page in pages.items():
+        page.metadata()
+        for tag, value, _ in page.refs:
+            target = urlsplit(urljoin(SITE + url, value))
+            if target.netloc != "ranausman.dev":
+                continue
+            path = unquote(target.path)
+            if path in pages:
+                if tag == "a":
+                    graph[url].add(path)
+                if target.fragment:
+                    page.check(unquote(target.fragment) in pages[path].ids, "Missing fragment " + value)
+            else:
+                asset = ROOT / path.lstrip("/")
+                page.check(asset.is_file(), "Missing target " + value)
+                if asset.is_file() and (asset.suffix in (".css", ".js", ".woff2") or
+                                        tag == "image" and target.query.startswith("v=ru-")):
+                    page.check(target.query == version(asset), "Stale cache key " + value)
+    for key in ("title", "description"):
+        counts = Counter(page.one(key) for page in pages.values())
+        errors.extend("Duplicate " + key + " — " + v for v, n in counts.items() if n > 1)
+    for css in ROOT.glob("*/*.css"):
+        for url in re.findall(r'''url\(['"]?([^'")]+)''', css.read_text()):
+            if url.startswith("#"):
+                continue
+            path = urlsplit(url)
+            asset = css.parent / path.path
+            if not asset.is_file() or (asset.suffix == ".woff2" and path.query != version(asset)):
+                errors.append(f"Check CSS resource {css.name} {url}")
+    seen, todo = set(), ["/"]
+    while todo:
+        url = todo.pop()
+        if url not in seen:
+            seen.add(url)
+            todo.extend(graph[url])
+    errors.extend("Unreachable from home " + url for url in set(pages) - seen - {"/404.html"})
+    print(f"{len(pages)} HTML files, {len(locs)} sitemap entries, {len(seen)} pages reachable from home")
+    for issue in errors:
+        print(issue, file=sys.stderr)
+    sys.exit(bool(errors))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh-assets", action="store_true", help="Refresh CSS, JS and font query hashes before checking")
+    if parser.parse_args().refresh_assets:
+        refresh(ROOT / "motherboard/tokens.css", FONTS, ROOT / "motherboard")
+        for html in FILES:
+            refresh(html, ASSETS, ROOT)
+    check()

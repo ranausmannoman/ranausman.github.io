@@ -132,23 +132,14 @@
     motionState();
   });
 
-  // Keep the mobile disclosure out of the desktop layout, even after a resize.
-  const boardToggle = document.querySelector('.board-trigger');
-  if (board && boardToggle) {
-    const compactBoard = matchMedia('(max-width: 52em), (max-aspect-ratio: 1/1)');
-    const syncToggle = () => { boardToggle.hidden = !compactBoard.matches; };
-    const setOpen = open => {
-      boardToggle.setAttribute('aria-expanded', String(open));
-      boardToggle.querySelector('strong').textContent = open ? 'Close the board' : 'Explore the board';
-      queueLocate();
-    };
-    syncToggle();
-    compactBoard.addEventListener('change', syncToggle);
-    boardToggle.addEventListener('click', () => setOpen(boardToggle.getAttribute('aria-expanded') !== 'true'));
-    boardToggle.parentElement.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !boardToggle.offsetWidth) return;
-      setOpen(false);
-      boardToggle.focus();
+  // Native disclosure handles activation even if this script never loads.
+  const disclosure = document.querySelector('.board-disclosure');
+  if (board && disclosure) {
+    disclosure.addEventListener('toggle', queueLocate);
+    disclosure.parentElement.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !disclosure.open || !disclosure.offsetWidth) return;
+      disclosure.open = false;
+      disclosure.querySelector('summary').focus();
     });
   }
 

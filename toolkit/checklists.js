@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (!window.RUKit) return;
   const root = document.querySelector('[data-review]');
   if (!root) return;
   const scope = root.querySelector('.review-scope');

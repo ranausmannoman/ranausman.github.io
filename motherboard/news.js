@@ -24,6 +24,7 @@
   let selected = 'All';
   let summary = status.textContent;
   let lastCheck = 0;
+  let pending = null;
 
   async function readFeed([topic, source, url], manual) {
     const controller = new AbortController();
@@ -45,7 +46,7 @@
         if (!title || title.length > 260 || !Number.isFinite(published) || published > Date.now()) continue;
         let target;
         try { target = new URL(field('link')); } catch { continue; }
-        if (target.origin !== new URL(url).origin || target.username || target.password) continue;
+        if (target.protocol !== 'https:' || target.origin !== new URL(url).origin || target.username || target.password) continue;
         target.hash = '';
         items.push({topic, source, title, published, href: target.href});
       }
@@ -89,12 +90,22 @@
       item.hidden = !match || ++count > limit;
     }
     more.hidden = count <= limit;
-    status.textContent = count ? summary : 'No headlines available for this topic. Try another topic or refresh.';
+    status.textContent = pending ? 'Headlines ready. Select Refresh to update.'
+      : count ? summary : 'No headlines for this topic. Try another or refresh.';
+  }
+
+  function showPending() {
+    headlineList.replaceChildren(...pending.nodes);
+    summary = pending.summary;
+    pending = null;
+    filterStories();
   }
 
   async function update(manual = false) {
-    if (refresh.disabled) return;
-    refresh.disabled = true;
+    if (refresh.getAttribute('aria-disabled') === 'true') return;
+    if (manual && pending) return showPending();
+    // Keep keyboard focus on the button while the publishers respond.
+    refresh.setAttribute('aria-disabled', 'true');
     status.textContent = 'Checking publisher feeds…';
     const results = await Promise.all(feeds.map(feed => readFeed(feed, manual)));
     lastCheck = Date.now();
@@ -111,14 +122,20 @@
       const older = Array.from(headlineList.children).filter(item => !topics.has(item.dataset.topic) && !seen.has(item.firstElementChild.href));
       nodes.push(...older);
       nodes.sort((a,b) => Date.parse(b.querySelector('time').dateTime) - Date.parse(a.querySelector('time').dateTime));
-      headlineList.replaceChildren(...nodes);
-      const incomplete = results.some(list => !list.length);
-      summary = 'Checked ' + dateFormat.format(lastCheck) + ' · ' + new Date(lastCheck).toISOString().slice(11,16) + ' UTC';
-      if (incomplete) summary += ' · Some feeds are unavailable. Earlier links may appear.';
+      const reached = results.filter(list => list.length).length;
+      const time = new Date(lastCheck).toISOString().slice(11,16);
+      pending = {nodes, summary: 'Checked ' + time + ' UTC · ' + reached + '/' + feeds.length + ' feeds' +
+        (reached < feeds.length ? '. Saved links may appear.' : '')};
     } else {
-      summary = 'Couldn’t reach publishers. Showing previously saved headlines by publication date.';
+      summary = 'Feeds unavailable. Showing saved headlines.';
     }
-    refresh.disabled = false;
+    refresh.removeAttribute('aria-disabled');
+    // Read current DOM state only. Never replace a link under a reader's
+    // pointer or keyboard focus. Keep just the new list in this document.
+    const hold = document.hidden || headlineList.matches(':hover, :active, :focus-within') ||
+      more.matches(':focus, :hover') || refresh.getBoundingClientRect().bottom < 0 ||
+      (!manual && (scrollY > 0 || selected !== 'All' || limit > batchSize));
+    if (pending && !hold) return showPending();
     filterStories();
   }
 
@@ -137,7 +154,7 @@
   });
   refresh.addEventListener('click', () => update(true));
   const checkDue = () => {
-    if (!document.hidden && Date.now() - lastCheck >= 3600000 && !headlineList.contains(document.activeElement)) update();
+    if (!pending && !document.hidden && Date.now() - lastCheck >= 3600000 && !headlineList.contains(document.activeElement)) update();
   };
   document.addEventListener('visibilitychange', checkDue);
   setInterval(checkDue, 3600000);
