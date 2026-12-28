@@ -7,15 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>Why Matching Record Counts Can Miss Migration Errors</title>
+  <title>Data migration validation beyond record counts · Rana Usman</title>
   <meta name="author" content="Rana Usman">
-  <meta name="description" content="See how matching record counts can hide migration errors. Compare a sample import and use a checklist to verify relationships before switching systems.">
+  <meta name="description" content="Two proposals swap projects while every row count still matches. Use a data migration checklist to compare ID mappings, verify ownership and test user access.">
   <link rel="canonical" href="https://ranausman.dev/notes/migration-record-counts.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Why matching record counts can miss migration errors">
-  <meta property="og:description" content="See how matching record counts can hide migration errors. Compare a sample import and use a checklist to verify relationships before switching systems.">
+  <meta property="og:description" content="Two proposals swap projects while every row count still matches. Use a data migration checklist to compare ID mappings, verify ownership and test user access.">
   <meta property="og:url" content="https://ranausman.dev/notes/migration-record-counts.html">
   <meta property="og:image" content="https://ranausman.dev/assets/social/migration-record-counts.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Why matching record counts can miss migration errors, by Rana Usman. A magnifying glass over a database on the RU-X1 chip.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Why matching record counts can miss migration errors">
-  <meta name="twitter:description" content="See how matching record counts can hide migration errors. Compare a sample import and use a checklist to verify relationships before switching systems.">
+  <meta name="twitter:description" content="Two proposals swap projects while every row count still matches. Use a data migration checklist to compare ID mappings, verify ownership and test user access.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/migration-record-counts.png">
   <meta name="twitter:image:alt" content="Why matching record counts can miss migration errors, by Rana Usman. A magnifying glass over a database on the RU-X1 chip.">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -84,9 +84,9 @@
   <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
 </svg><div class="mast-inner">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
-  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/blog/">Blog</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Case studies</a><a href="/blog/">Blog</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
   <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Case studies</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>AI workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
   </details>
   <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
     <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
@@ -136,33 +136,34 @@
           <li><a href="#counts"><span aria-hidden="true">01</span>Record counts</a></li>
           <li><a href="#pairs"><span aria-hidden="true">02</span>Compare relationships</a></li>
           <li><a href="#workflow"><span aria-hidden="true">03</span>Test a workflow</a></li>
-          <li><a href="#checklist"><span aria-hidden="true">04</span>Rehearsal checklist</a></li>
+          <li><a href="#checklist"><span aria-hidden="true">04</span>Validation checklist</a></li>
         </ol>
       </nav>
       <div class="note-copy">
         <section id="counts" tabindex="-1">
-          <h2>What a record count can tell you</h2>
-          <p>When I led migration rehearsals for <a href="/case-studies/makers-row.html#decisions">the AWS migration at Maker’s Row</a>, we compared record counts and checked application behavior before switching environments. Counts gave us a quick way to look for missing or extra data. The next question was what a person could do with those records.</p>
+          <h2>Why can row counts match after a faulty migration?</h2>
+          <p>When I led rehearsals for <a href="/case-studies/makers-row.html#decisions">the AWS migration at Maker’s Row</a>, we compared record counts and checked application behavior before switching environments. Counts gave us a quick way to look for missing or extra data. The next question was what a person could do with those records.</p>
           <p>Imagine a marketplace with two projects and two proposals. Each project gets one proposal. During an import, the proposals change places. You still have two projects, two proposals and one proposal per project. Even the totals for individual projects match.</p>
           <p>This is a hypothetical example. It illustrates a risk to check during a rehearsal. It does not describe an incident at Maker’s Row.</p>
         </section>
         <section id="pairs" tabindex="-1">
-          <h2>Compare the relationships that matter</h2>
+          <h2>How do you validate relationships after a data migration?</h2>
           <p>In the <a href="#example">before-and-after table</a>, proposal P-17 belongs to the apron project. After the import, it points to the tote project. Both projects exist, so a check for missing project IDs alone would also pass.</p>
-          <p>The smallest useful check here is the pair of values that should travel together. For every proposal, compare its stable reference and its project reference before and after the import. A difference in either pair deserves an explanation.</p>
-          <h3>When the new system assigns different IDs</h3>
+          <p>Match each proposal by its stable reference and compare the project it belongs to on each side. P-17 moved from Apron to Tote, and P-24 moved from Tote to Apron. The reconciliation report should show two changed assignments, even though it lists zero missing proposals.</p>
+          <h3>What if the target database assigns new IDs?</h3>
           <p>A new database may assign a different internal ID to the same project. Use an agreed business reference or the migration’s ID mapping to match the two versions. First check that the mapping has one clear destination for each source record. Set aside missing and ambiguous mappings for review.</p>
+          <p>For example, suppose the migration maps the apron project from ID 15 to ID 81. A proposal pointing to 81 in the target database passes that check. A proposal still pointing to 15 could now belong to a different project.</p>
           <p>Compare the same point in time, too. If proposals are still arriving during the rehearsal, record the cutoff and reconcile later changes separately.</p>
         </section>
         <section id="workflow" tabindex="-1">
-          <h2>Follow one proposal through the application</h2>
+          <h2>Check user access after the import</h2>
           <p>Use a controlled test account and a known example. Open the apron project as the brand that posted it. Check that P-17 appears, that the manufacturer is the expected one and that the right conversation opens.</p>
           <p>Now open the tote project. The apron proposal should be absent. That second check matters because a screen can include every expected record and still show someone else’s proposal.</p>
           <p>If the records are correct in the database, check what the application reads from its cache. <a href="/blog/multi-tenant-saas-architecture.html#cache">Two shops with the same invoice number</a> illustrate how a lookup can return the wrong customer’s data even after a clean import.</p>
           <p>Use the application check to decide which relationships to verify across the full dataset. A handful of examples can show you what went wrong. They cannot tell you how many records were affected.</p>
         </section>
         <section id="checklist" tabindex="-1">
-          <h2>A checklist for the next rehearsal</h2>
+          <h2>Data migration validation checklist</h2>
           <ol>
             <li><strong>Define the comparison.</strong> Agree on the cutoff, the records in scope and any deliberate merges or exclusions.</li>
             <li><strong>Reconcile the totals.</strong> Compare counts for the whole dataset and for meaningful groups, such as active projects for each brand.</li>
@@ -177,6 +178,7 @@
           <a href="/blog/legacy-modernization.html#preview">How to compare two systems without placing the same order twice <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/notes/dashboard-migration.html">How to migrate a live admin dashboard one screen at a time <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/cloud-migration-cost.html">How to estimate a cloud migration budget <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/blog/topics/software-architecture/">Migration case studies and software architecture guides <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <a class="primary" href="/#contact">Discuss a migration <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
       </div>
@@ -198,7 +200,7 @@
       "@id": "https://ranausman.dev/notes/migration-record-counts.html",
       "url": "https://ranausman.dev/notes/migration-record-counts.html",
       "name": "Why matching record counts can miss migration errors",
-      "description": "See how matching record counts can hide migration errors. Compare a sample import and use a checklist to verify relationships before switching systems.",
+      "description": "Two proposals swap projects while every row count still matches. Use a data migration checklist to compare ID mappings, verify ownership and test user access.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
@@ -215,10 +217,10 @@
       "@id": "https://ranausman.dev/notes/migration-record-counts.html#article",
       "headline": "Why matching record counts can miss migration errors",
       "url": "https://ranausman.dev/notes/migration-record-counts.html",
-      "description": "See how matching record counts can hide migration errors. Compare a sample import and use a checklist to verify relationships before switching systems.",
+      "description": "Two proposals swap projects while every row count still matches. Use a data migration checklist to compare ID mappings, verify ownership and test user access.",
       "image": "https://ranausman.dev/assets/social/migration-record-counts.png",
       "inLanguage": "en",
-      "articleSection": "Engineering notes",
+      "articleSection": "Data migration",
       "mainEntityOfPage": {
         "@id": "https://ranausman.dev/notes/migration-record-counts.html"
       },
@@ -231,7 +233,8 @@
       },
       "isPartOf": {
         "@id": "https://ranausman.dev/blog/#blog"
-      }
+      },
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "BreadcrumbList",

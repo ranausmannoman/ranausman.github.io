@@ -7,15 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>How do you design a scalable multi-tenant SaaS architecture? · Rana Usman</title>
+  <title>Multi-tenant SaaS architecture and tenant isolation · Rana Usman</title>
   <meta name="author" content="Rana Usman">
-  <meta name="description" content="Follow two shops with the same invoice number through a shared SaaS system. See how to isolate cached data, test peak load and plan a single-shop restore.">
+  <meta name="description" content="Two shops share an invoice number. Test tenant isolation in a shared cache, measure the impact of a bulk export and restore one tenant’s data.">
   <link rel="canonical" href="https://ranausman.dev/blog/multi-tenant-saas-architecture.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="How do you design a scalable multi-tenant SaaS architecture?">
-  <meta property="og:description" content="Follow two shops with the same invoice number through a shared SaaS system. See how to isolate cached data, test peak load and plan a single-shop restore.">
+  <meta property="og:description" content="Two shops share an invoice number. Test tenant isolation in a shared cache, measure the impact of a bulk export and restore one tenant’s data.">
   <meta property="og:url" content="https://ranausman.dev/blog/multi-tenant-saas-architecture.html">
   <meta property="og:image" content="https://ranausman.dev/assets/social/multi-tenant-saas-architecture.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="How do you design a scalable multi-tenant SaaS architecture? Three buildings sharing a cloud.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How do you design a scalable multi-tenant SaaS architecture?">
-  <meta name="twitter:description" content="Follow two shops with the same invoice number through a shared SaaS system. See how to isolate cached data, test peak load and plan a single-shop restore.">
+  <meta name="twitter:description" content="Two shops share an invoice number. Test tenant isolation in a shared cache, measure the impact of a bulk export and restore one tenant’s data.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/multi-tenant-saas-architecture.png">
   <meta name="twitter:image:alt" content="How do you design a scalable multi-tenant SaaS architecture? Three buildings sharing a cloud.">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -84,9 +84,9 @@
   <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
 </svg><div class="mast-inner">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
-  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/blog/">Blog</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Case studies</a><a href="/blog/">Blog</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
   <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Case studies</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>AI workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
   </details>
   <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
     <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
@@ -133,39 +133,39 @@
         <h2>In this article</h2>
         <ol>
           <li><a href="#tenant"><span aria-hidden="true">01</span>Define the tenant</a></li>
-          <li><a href="#cache"><span aria-hidden="true">02</span>Follow an invoice</a></li>
+          <li><a href="#cache"><span aria-hidden="true">02</span>Isolate cache entries</a></li>
           <li><a href="#load"><span aria-hidden="true">03</span>Test peak load</a></li>
-          <li><a href="#restore"><span aria-hidden="true">04</span>Plan a restore</a></li>
+          <li><a href="#restore"><span aria-hidden="true">04</span>Restore one tenant</a></li>
         </ol>
       </nav>
       <div class="note-copy">
         <section id="tenant" tabindex="-1">
-          <h2>Can one person belong to both shops?</h2>
+          <h2>How do user permissions work across tenants?</h2>
           <p>Imagine a billing product used by two independent shops, Oak and Bay. Each shop pays for its own account, invites staff and owns its invoices. The shops are the tenants. An accountant who works for both is one user with two memberships.</p>
           <p>Suppose the accountant can issue refunds at Oak and only read invoices at Bay. When they switch shops, their permissions change too. A single “can refund” flag on the user would give the wrong answer in one of those shops.</p>
           <p>I’d start with the smallest useful decision. Can this person refund this invoice for this shop right now? The server verifies the person’s membership and permissions for the selected shop, then checks that the invoice belongs to it. If the shop is missing or access has been revoked, the request stops.</p>
           <p>That question also gives the product team a test they can run. Switch to Bay, confirm the refund action disappears and verify that the server refuses the operation.</p>
         </section>
         <section id="cache" tabindex="-1">
-          <h2>How can a faster lookup return the wrong total?</h2>
+          <h2>How do you isolate tenant data in a shared cache?</h2>
           <p>Each shop numbers invoices from one. Oak’s invoice 42 is for $60. Bay’s is for $90. The database can store both by making the combination of shop ID and invoice number unique.</p>
           <p>Now add a cache so the application can reuse a recent result. In the <a href="#example">two-shop example</a>, Oak opens invoice 42 first. If the cache stores the total under the invoice number alone, Bay’s next request finds a result immediately. The database never gets a chance to look up Bay’s invoice.</p>
           <p>Switch to <strong>Shop + invoice</strong>. Each result has its own key. I’d use a stable shop ID so a change to the shop’s display name leaves the key intact. I’d also check access before serving a cached result. As Microsoft explains in its <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/service/managed-redis">guidance on shared caches</a>, a tenant prefix helps keep keys distinct. The application still has to enforce permissions.</p>
           <p>Follow the same invoice into a PDF export. A background worker needs to know which shop owns the job, where that shop’s file belongs and which invoice to load. Check the downloader’s current access again when they collect the file. Someone may have left the shop since requesting it.</p>
         </section>
         <section id="load" tabindex="-1">
-          <h2>Can Bay still work while Oak closes its books?</h2>
-          <p>At month end, Oak requests a year of invoice PDFs. Bay’s cashier needs a single receipt for a customer at the counter. Both can be looking at the right data and still have a poor experience.</p>
+          <h2>Test for a noisy neighbor during peak demand</h2>
+          <p>At month end, Oak requests a year of invoice PDFs. Bay’s cashier needs a single receipt for a customer at the counter. If Oak’s export takes every available worker, Bay’s cashier has to wait for a turn. This is the noisy neighbor problem.</p>
           <p>I’d agree on a target with the shops before testing. For example, say 95 out of 100 single receipts should be ready within five seconds. That’s a sample target for this product. Measure Bay’s receipts separately so Oak’s volume cannot hide the result.</p>
           <ol>
             <li><strong>Establish a baseline.</strong> Time Bay’s receipts under its usual load. <a href="/blog/microservices-vs-modular-monolith.html#capacity">Measure the wait for a worker</a> separately from the time it takes to generate the PDF.</li>
             <li><strong>Start the bulk export.</strong> Repeat Bay’s requests while Oak’s job runs. Watch worker availability and database connection use.</li>
             <li><strong>Change one limit.</strong> If every worker is busy with Oak, cap concurrent bulk jobs and reserve capacity for individual receipts. If the database is saturated, look at the export query before adding workers.</li>
           </ol>
-          <p>Repeat the test and report both outcomes. Protecting Bay’s receipts might push Oak’s export past its deadline. That trade belongs in the product decision.</p>
+          <p>Suppose 99 of Bay’s 100 receipts meet the five-second target before the export and only 80 meet it during the export. Even if Oak generates thousands of PDFs on time, Bay has missed its target. Repeat the test after changing the limit and record when Oak’s export finishes, too.</p>
         </section>
         <section id="restore" tabindex="-1">
-          <h2>What would it take to restore just Oak?</h2>
+          <h2>Can you restore one tenant in a shared database?</h2>
           <p>Suppose Oak imports a file twice on Monday morning and calls support at noon. Bay has issued invoices all morning. Rolling the shared database back to breakfast would erase Bay’s work and any valid changes Oak made since then.</p>
           <p>For a shared database, rehearse restoring a backup into an isolated environment, identifying the affected records and reconciling them with current invoices and payments. Verify that Bay’s records stay unchanged. The <a href="/notes/migration-record-counts.html#pairs">relationship checks used in a migration rehearsal</a> are useful here too.</p>
           <p>If a shop needs faster independent recovery than that rehearsal can deliver, price a dedicated database for that shop. Budget for backups, schema changes and monitoring across each database you operate. Microsoft’s <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data">multitenant storage guide</a> compares those options.</p>
@@ -175,6 +175,7 @@
           <h2>Related reading</h2>
           <a href="/case-studies/roundhere.html#decisions">How RoundHere separated live updates from replay processing <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/cloud-migration-cost.html#workload">How to budget for database capacity, backups and recovery <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/blog/topics/software-architecture/">Software architecture examples for shared systems <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <a class="primary" href="/#contact">Discuss a SaaS project <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
       </div>
@@ -196,7 +197,7 @@
       "@id": "https://ranausman.dev/blog/multi-tenant-saas-architecture.html",
       "url": "https://ranausman.dev/blog/multi-tenant-saas-architecture.html",
       "name": "How do you design a scalable multi-tenant SaaS architecture?",
-      "description": "Follow two shops with the same invoice number through a shared SaaS system. See how to isolate cached data, test peak load and plan a single-shop restore.",
+      "description": "Two shops share an invoice number. Test tenant isolation in a shared cache, measure the impact of a bulk export and restore one tenant’s data.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
@@ -213,7 +214,7 @@
       "@id": "https://ranausman.dev/blog/multi-tenant-saas-architecture.html#article",
       "headline": "How do you design a scalable multi-tenant SaaS architecture?",
       "url": "https://ranausman.dev/blog/multi-tenant-saas-architecture.html",
-      "description": "Follow two shops with the same invoice number through a shared SaaS system. See how to isolate cached data, test peak load and plan a single-shop restore.",
+      "description": "Two shops share an invoice number. Test tenant isolation in a shared cache, measure the impact of a bulk export and restore one tenant’s data.",
       "image": "https://ranausman.dev/assets/social/multi-tenant-saas-architecture.png",
       "inLanguage": "en",
       "articleSection": "SaaS architecture",
@@ -229,7 +230,8 @@
         "name": "Rana Usman",
         "url": "https://ranausman.dev/",
         "jobTitle": "Technical Solution Architect"
-      }
+      },
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "BreadcrumbList",

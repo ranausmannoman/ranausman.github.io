@@ -7,15 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>When should you choose microservices over a modular monolith? · Rana Usman</title>
+  <title>Microservices vs. a modular monolith for queued jobs · Rana Usman</title>
   <meta name="author" content="Rana Usman">
-  <meta name="description" content="Use eight video replays to decide when a modular monolith needs more workers and when a separate microservice earns its operating cost.">
+  <meta name="description" content="Can a modular monolith process eight replays in 30 minutes? Compare adding workers with splitting off a microservice for independent releases and rollbacks.">
   <link rel="canonical" href="https://ranausman.dev/blog/microservices-vs-modular-monolith.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="When should you choose microservices over a modular monolith?">
-  <meta property="og:description" content="Use eight video replays to decide when a modular monolith needs more workers and when a separate microservice earns its operating cost.">
+  <meta property="og:description" content="Can a modular monolith process eight replays in 30 minutes? Compare adding workers with splitting off a microservice for independent releases and rollbacks.">
   <meta property="og:url" content="https://ranausman.dev/blog/microservices-vs-modular-monolith.html">
   <meta property="og:image" content="https://ranausman.dev/assets/social/microservices-vs-modular-monolith.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="When should you choose microservices over a modular monolith? One application connected to three separate services.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="When should you choose microservices over a modular monolith?">
-  <meta name="twitter:description" content="Use eight video replays to decide when a modular monolith needs more workers and when a separate microservice earns its operating cost.">
+  <meta name="twitter:description" content="Can a modular monolith process eight replays in 30 minutes? Compare adding workers with splitting off a microservice for independent releases and rollbacks.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/microservices-vs-modular-monolith.png">
   <meta name="twitter:image:alt" content="When should you choose microservices over a modular monolith? One application connected to three separate services.">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -84,9 +84,9 @@
   <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
 </svg><div class="mast-inner">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
-  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Selected work</a><a href="/blog/">Blog</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Case studies</a><a href="/blog/">Blog</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
   <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Selected work</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>SI &amp; workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Case studies</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>AI workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
   </details>
   <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
     <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
@@ -134,8 +134,8 @@
         <h2>In this article</h2>
         <ol>
           <li><a href="#boundary"><span aria-hidden="true">01</span>Find the boundary</a></li>
-          <li><a href="#capacity"><span aria-hidden="true">02</span>Measure the wait</a></li>
-          <li><a href="#releases"><span aria-hidden="true">03</span>Test independence</a></li>
+          <li><a href="#capacity"><span aria-hidden="true">02</span>Scale the workers</a></li>
+          <li><a href="#releases"><span aria-hidden="true">03</span>Independent releases</a></li>
           <li><a href="#recovery"><span aria-hidden="true">04</span>Rehearse recovery</a></li>
         </ol>
       </nav>
@@ -143,13 +143,14 @@
         <section id="boundary" tabindex="-1">
           <h2>Where can the user afford to wait?</h2>
           <p>A speaker asks for a show of hands. If a raised hand appears twelve minutes later, the audience has moved on. Twelve minutes for a replay of the same session might be perfectly reasonable.</p>
-          <p>At <a href="/case-studies/roundhere.html#decisions">RoundHere, I used queued work for recording and thumbnail generation</a>. That kept replay processing out of the path for live updates. It also illustrates a distinction I find useful when planning a system. Deciding when work runs and deciding which team can ship it are two separate questions.</p>
+          <p>At <a href="/case-studies/roundhere.html#decisions">RoundHere, I used queued work for recording and thumbnail generation</a>. That kept replay processing out of the path for live updates. Putting work on a queue still leaves a design choice. Should the worker ship with the studio or on its own schedule?</p>
           <p>In a modular monolith, the studio and replay modules can have clear responsibilities and still ship in one release. The web process handles live requests. A worker running the same release picks up recordings in the background. With a separate replay microservice, the team can change the replay software while the studio keeps running its current version.</p>
         </section>
         <section id="capacity" tabindex="-1">
-          <h2>What would three more workers buy?</h2>
-          <p>Suppose a conference has eight parallel sessions. They all end at noon, and the organizer wants every replay online by half past twelve. These are sample figures for the <a href="#example">worker comparison</a>. They describe a hypothetical conference.</p>
+          <h2>Can a modular monolith scale with more workers?</h2>
+          <p>Suppose a conference has eight parallel sessions. They all end at noon, and the organizer wants every replay online by half past twelve. Try the <a href="#example">worker comparison</a> for this hypothetical conference.</p>
           <p>Each recording takes twelve minutes to process. One worker starts the eighth recording at 1:24 p.m. and finishes at 1:36. Four workers can finish two batches by 12:24. Both configurations could use exactly the same modular monolith.</p>
+          <p>Four is the minimum here. Each worker can finish only two full recordings in 30 minutes. With three workers, the last two recordings start at 12:24 and finish at 12:36. The fourth worker lets both recordings start twelve minutes earlier.</p>
           <p>That calculation assumes every recording is ready at noon, each worker handles one job at a time and the workers have enough CPU and storage bandwidth to keep their pace. I’d replay a representative batch and record three timestamps per job.</p>
           <ul>
             <li><strong>Queued.</strong> When did the recording become available?</li>
@@ -159,14 +160,14 @@
           <p>If one recording takes 45 minutes on an idle worker, adding three workers leaves that viewer waiting 45 minutes. Investigate that recording’s processing steps before spending money on more capacity.</p>
         </section>
         <section id="releases" tabindex="-1">
-          <h2>Can the two versions run together?</h2>
+          <h2>When does a team need independent deployments?</h2>
           <p>Now suppose the media team needs to ship a fix for a new camera format during a conference. The studio team has frozen releases until the last speaker finishes. If this keeps happening, the value of a separate release becomes concrete.</p>
           <p>I’d ask the media team to describe how the new worker handles a recording that yesterday’s studio put in the queue. It might need only a stable recording ID, a reference to the source file and the requested output format. The replay service can own processing attempts and the location of the finished video. The studio can decide who may watch it.</p>
           <p>Try the reverse, too. Roll back the worker and feed it a job created after the update. If it needs a matching studio release or direct edits to studio tables, the teams still have to coordinate every change. I’d fix that dependency inside the existing application first.</p>
           <p>Microsoft’s <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices">guide to microservice architecture</a> covers the trade between independent deployment and the added work of keeping data consistent across services.</p>
         </section>
         <section id="recovery" tabindex="-1">
-          <h2>What if a finished job comes back?</h2>
+          <h2>What if the queue delivers a job twice?</h2>
           <p>A worker publishes a replay and stops before it confirms completion to the queue. The queue delivers the job again. The viewer should still see one replay.</p>
           <p>Give each requested output a stable identity, such as the recording ID, format and revision. Enforce one published entry for that combination. A retry can return the existing entry. A deliberate edit gets a new revision. This is an example of the <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling">duplicate delivery problem in queued systems</a>, and both designs need to handle it.</p>
           <p>Retries get trickier when a job spends money. If a carrier accepts an order for a shipping label but the worker never gets a reply, <a href="/blog/legacy-modernization.html#timeout">how can the team retry without buying a second label?</a></p>
@@ -178,6 +179,7 @@
           <a href="/blog/technical-solution-architect.html#brief">What to include in an architecture decision brief <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/multi-tenant-saas-architecture.html">How do you design a scalable multi-tenant SaaS architecture? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/2026-12-28/chatgpt-codex-sound-effects.html#cue">How to signal when a video replay is ready <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/blog/topics/software-architecture/">More software architecture guides and case studies <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <a class="primary" href="/#contact">Discuss your architecture <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
       </div>
@@ -199,7 +201,7 @@
       "@id": "https://ranausman.dev/blog/microservices-vs-modular-monolith.html",
       "url": "https://ranausman.dev/blog/microservices-vs-modular-monolith.html",
       "name": "When should you choose microservices over a modular monolith?",
-      "description": "Use eight video replays to decide when a modular monolith needs more workers and when a separate microservice earns its operating cost.",
+      "description": "Can a modular monolith process eight replays in 30 minutes? Compare adding workers with splitting off a microservice for independent releases and rollbacks.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
@@ -216,7 +218,7 @@
       "@id": "https://ranausman.dev/blog/microservices-vs-modular-monolith.html#article",
       "headline": "When should you choose microservices over a modular monolith?",
       "url": "https://ranausman.dev/blog/microservices-vs-modular-monolith.html",
-      "description": "Use eight video replays to decide when a modular monolith needs more workers and when a separate microservice earns its operating cost.",
+      "description": "Can a modular monolith process eight replays in 30 minutes? Compare adding workers with splitting off a microservice for independent releases and rollbacks.",
       "image": "https://ranausman.dev/assets/social/microservices-vs-modular-monolith.png",
       "inLanguage": "en",
       "articleSection": "System design",
