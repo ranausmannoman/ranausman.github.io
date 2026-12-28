@@ -41,14 +41,12 @@
   text-wrap: balance;
 }
 .hero-copy .intro {
+  max-width: 42ch;
+  font-size: clamp(1.1rem, 1.34vw, 1.28rem);
+  line-height: 1.55;
   color: var(--ink-2);
-  font-size: clamp(1.1rem,1.34vw,1.28rem);
-  line-height: 1.48;
-  max-width: 46ch;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
-.hero-copy .intro strong { display: block; color: var(--ink); font-weight: 550; margin-bottom: .35rem; }
-.hero-copy .intro a { color: var(--ink); text-underline-offset: .16em; }
 .actions, .byline { display: flex; align-items: center; flex-wrap: wrap; }
 .actions { gap: 1.4rem; margin-top: 1.6rem; }
 .actions a { font-size: 1rem; }
@@ -104,7 +102,6 @@
 @media (max-width: 75em), (max-aspect-ratio: 1/1) {
   .hero { grid-template-columns: minmax(0,1fr); gap: 1.6rem; padding-block: 2rem; }
   .hero-copy { max-width: 54rem; }
-  .hero-copy .intro { max-width: 60ch; }
   .work-row { grid-template-columns: minmax(0,1.35fr) minmax(0,2.7fr) auto; }
   .work-row .card-stamp { display: none; }
 }
