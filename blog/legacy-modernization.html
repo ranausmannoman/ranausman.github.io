@@ -170,7 +170,8 @@
           <p>Now try the printer jam again. Suppose the new system bought a label just before the rollback. Can the operator retrieve that label after the station switches back? If the only button available buys another one, the fallback still needs work.</p>
           <p>Before adding another station, compare the dispatch list, carrier records and pickup file. Match each parcel ID to its tracking number in all three. A <a href="/notes/migration-record-counts.html#pairs">check for mismatched pairs</a> catches two tracking numbers that have changed places without changing the total.</p>
           <p>Track late parcels and manual corrections alongside software errors. A release that works only because a supervisor fixes every fifth order needs another round of work.</p>
-          <p>Retire the old route once the team can also handle late cancellations, reprints and the carrier’s billing cycle. Give someone responsibility for disabling the old jobs and checking the next invoice. That last check is easy to forget when the truck leaves on time.</p>
+          <p>Test one late cancellation before retiring the old route. If the shop cancels an order while the warehouse is offline, <a href="/blog/missed-webhook-recovery.html">how will the packing desk catch the missed webhook</a> before the parcel leaves?</p>
+          <p>Retire the old route once the team can also handle reprints and the carrier’s billing cycle. Give someone responsibility for disabling the old jobs and checking the next invoice. That last check is easy to forget when the truck leaves on time.</p>
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>

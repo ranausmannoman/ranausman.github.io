@@ -114,6 +114,11 @@
     <div class="topic-stories">
       <article>
         <div class="kicker">Architecture guide</div>
+        <h3><a href="/blog/missed-webhook-recovery.html">How do you keep two systems in sync when a webhook goes missing? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Trace a missed cancellation from the order system to the warehouse. Where do retries help, and when do you need to compare records?</p>
+      </article>
+      <article>
+        <div class="kicker">Architecture guide</div>
         <h3><a href="/blog/microservices-vs-modular-monolith.html">When should you choose microservices over a modular monolith? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
         <p>Eight recordings need to be ready in 30 minutes. Compare adding workers with separating the service.</p>
       </article>
@@ -127,16 +132,16 @@
         <h3><a href="/blog/cloud-migration-cost.html">How do you estimate the cost of a cloud migration? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
         <p>Model two more months of running the old and new systems together before committing to a cutover date.</p>
       </article>
-      <article>
-        <div class="kicker">Architecture guide</div>
-        <h3><a href="/blog/legacy-modernization.html">How do you modernize legacy software without disrupting operations? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
-        <p>A warehouse dispatch request times out. How can the new system recover without shipping the order twice?</p>
-      </article>
     </div>
   </section>
   <section class="topic-group" aria-labelledby="migrating-a-live-system">
     <div class="ruled-title"><h2 id="migrating-a-live-system">Legacy modernization and data migration</h2></div>
     <div class="topic-stories">
+      <article>
+        <div class="kicker">Architecture guide</div>
+        <h3><a href="/blog/legacy-modernization.html">How do you modernize legacy software without disrupting operations? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>A warehouse dispatch request times out. How can the new system recover without shipping the order twice?</p>
+      </article>
       <article>
         <div class="kicker">Case study</div>
         <h3><a href="/case-studies/guestay.html">How we modernized Guestay’s dashboard without interrupting bookings <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
@@ -226,7 +231,7 @@
       "@type": "ItemList",
       "@id": "https://ranausman.dev/blog/topics/software-architecture/#reading",
       "name": "Software architecture",
-      "numberOfItems": 8,
+      "numberOfItems": 9,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -237,42 +242,48 @@
         {
           "@type": "ListItem",
           "position": 2,
+          "name": "How do you keep two systems in sync when a webhook goes missing?",
+          "url": "https://ranausman.dev/blog/missed-webhook-recovery.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "When should you choose microservices over a modular monolith?",
           "url": "https://ranausman.dev/blog/microservices-vs-modular-monolith.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "name": "How do you design a scalable multi-tenant SaaS architecture?",
           "url": "https://ranausman.dev/blog/multi-tenant-saas-architecture.html"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "name": "How do you estimate the cost of a cloud migration?",
           "url": "https://ranausman.dev/blog/cloud-migration-cost.html"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "name": "How do you modernize legacy software without disrupting operations?",
           "url": "https://ranausman.dev/blog/legacy-modernization.html"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "How we modernized Guestay’s dashboard without interrupting bookings",
           "url": "https://ranausman.dev/case-studies/guestay.html"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "name": "How to migrate a live admin dashboard one screen at a time",
           "url": "https://ranausman.dev/notes/dashboard-migration.html"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "name": "Why matching record counts can miss migration errors",
           "url": "https://ranausman.dev/notes/migration-record-counts.html"
         }
