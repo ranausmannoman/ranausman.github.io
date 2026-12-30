@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-c1219422f8a8">
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-98b9f11e6dc5">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
+  <link rel="stylesheet" href="/motherboard/cyber-news.css?v=ru-1486baf7dece">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
@@ -96,16 +97,25 @@
 <main class="page journal" id="main" tabindex="-1">
   <header class="journal-heading">
     <h1>Cyber <em>News</em></h1>
-    <nav aria-label="Cyber News sections"><a href="#headlines">Headlines</a><a href="#from-blog">From the blog</a></nav>
+    <nav aria-label="Cyber News sections">
+      <a href="#headlines">Headlines <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
+      <a href="#from-blog">Blog briefs <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
+    </nav>
   </header>
-  <aside aria-label="Privacy update from the blog">
-    <ul class="news-reading" role="list">
-      <li><a href="/blog/2026-12-30/claude-desktop-privacy-sift-glistening-summit.html"><span>From the blog</span>Claude Desktop privacy after Umber Finch — Sift and Glistening Summit <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></li>
-    </ul>
+
+  <aside class="news-feature" aria-labelledby="feature-label">
+    <img width="600" height="400" src="/assets/editorial/2026-12-30/device-print.svg?v=ru-a5e317f323b5" alt="">
+    <p class="news-feature-info"><span id="feature-label">From the blog</span> <time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h2 id="feature-title"><a class="news-feature-link" href="/blog/2026-12-30/claude-desktop-privacy-sift-glistening-summit.html" aria-labelledby="feature-title feature-verb">Claude Desktop privacy after Umber Finch</a></h2>
+    <p id="feature-summary">How Sift and Glistening Summit differ, and what to check after updating.</p>
+    <span id="feature-action" aria-hidden="true"><span id="feature-verb">Read the brief</span> <span class="ui-arrow arrow-right" aria-hidden="true">→</span></span>
   </aside>
-  <p class="journal-intro">Headlines open on the publisher’s site. If a feed is unavailable, older links may appear. Dates are in UTC.</p>
-  <section id="headlines" aria-labelledby="feed-heading">
-    <h2 class="sr-only" id="feed-heading">Cybersecurity and technology headlines from publishers</h2>
+
+  <section id="headlines" tabindex="-1" aria-labelledby="feed-heading">
+    <header class="publisher-heading">
+      <h2 id="feed-heading">Publisher headlines</h2>
+      <p>Links open at the source <span aria-hidden="true">↗</span> <span>Dates in UTC</span></p>
+    </header>
     <div class="feed-tools" hidden>
       <div role="group" aria-label="Filter headlines">
         <button type="button" aria-pressed="true" value="All">All</button>
@@ -119,7 +129,7 @@
       </div>
       <button type="button" id="refresh">Refresh <span aria-hidden="true">↻</span></button>
     </div>
-    <p class="feed-status" role="status">Selected stories from December 2026. Dates are in UTC.</p>
+    <p class="feed-status" role="status">Showing saved headlines from December 2026.</p>
     <ul class="headlines" role="list">
       <li data-topic="Space">
         <a href="https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/" rel="external noreferrer">
@@ -196,7 +206,7 @@
     </ul>
     <button type="button" id="more-news" hidden>Show more headlines</button>
   </section>
-  <section id="from-blog" aria-labelledby="from-blog-heading">
+  <section id="from-blog" tabindex="-1" aria-labelledby="from-blog-heading">
     <div class="ruled-title"><h2 id="from-blog-heading">Briefs from the blog</h2><time datetime="2026-12-30">30 December 2026</time></div>
     <ul role="list" class="news-reading" aria-label="30 December 2026">
       <li><a href="/blog/2026-12-30/playstation-ai-training-ps5-privacy.html"><span>PlayStation privacy</span>Can PS5 players opt out of AI training under Sony’s policy? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></li>
