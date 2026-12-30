@@ -22,6 +22,8 @@ node tests/navigation.cjs
 node tests/shortcuts.cjs
 node tests/consent.cjs
 node tests/loading.cjs
+node tests/architecture.cjs
+node tests/measurement.cjs
 node tests/tools.cjs
 WIDTH=1440 node tests/tools.cjs
 ```
@@ -32,3 +34,8 @@ Override `PREVIEW_URL` for a different local port. Requests are restricted to th
 local preview and controlled browser fixtures. Downloads use disposable browser
 contexts. The delay and layout-shift assertion in loading.cjs is Chromium-only.
 These checks do not measure production traffic or prove search indexing.
+
+The architecture suite checks example switches, contact destinations, worksheet
+bytes, guide budgets and export values. The measurement suite serves local pages
+under an intercepted production URL and stubs the Google tag. It inspects queued
+events and blocks outbound traffic. It never sends email or test leads to GA4.

@@ -6,7 +6,8 @@ const pages = [
   '/', '/blog/', '/blog/2026-12-28/byd-gods-eye-c-city-driving.html',
   '/blog/topics/robotics/', '/blog/technical-solution-architect.html',
   '/case-studies/openvitals.html', '/notes/dashboard-migration.html',
-  '/cyber-news/', '/toolkit/', '/toolkit/diagrams/', '/toolkit/interview/', '/404.html'
+  '/cyber-news/', '/toolkit/', '/toolkit/diagrams/', '/toolkit/interview/', '/404.html',
+  '/services/', '/services/aws-migration/', '/resources/', '/blog/ai-integration-evaluation.html'
 ];
 const destinations = ['/toolkit/', '/cyber-news/'];
 
@@ -32,6 +33,9 @@ async function check(p, url, width, height, scale, expanded) {
   const label = [url, width, height, scale].join(' ');
   assert.equal(state.expanded, expanded, label);
   assert(state.fits, label + ' header overflow');
+  for (const dest of ['/services/', '/resources/']) {
+    assert.equal(state.menu.filter(a => a === dest).length, 1, label + ' ' + dest);
+  }
   for (const group of [state.row, state.menu]) {
     for (const dest of destinations) assert.equal(group.filter(a => a === dest).length, 1, label);
     assert.equal(group.indexOf(destinations[0]) + 1, group.indexOf(destinations[1]), label);

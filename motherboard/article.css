@@ -69,6 +69,9 @@
 .note-example .alternate { display: none; }
 .note-example:has(input[value="alternate"]:checked) .initial { display: none; }
 .note-example:has(input[value="alternate"]:checked) .alternate { display: inline; }
+.guide-cost-action { margin-top: .7rem; }
+.guide-cost-action a { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; font-weight: 550; }
+.note-example:has(input[value="alternate"]:checked) .guide-cost-action .alternate { display: inline-flex; }
 .import-check tfoot td { color: var(--accent); }
 .import-check:has(input[value="alternate"]:checked) tfoot td { color: var(--ink); }
 .import-check:has(input[value="alternate"]:checked) tbody td:last-child { color: var(--accent); text-decoration: underline; text-underline-offset: .23rem; }

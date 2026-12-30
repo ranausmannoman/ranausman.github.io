@@ -74,7 +74,21 @@
     document.head.append(script);
   }
 
-  // Record actions, never the email address, phone number, subject or clipboard contents.
+  // Only known public destinations. Never include query strings, form values or email subjects.
+  // An email click is intent, never a sent message or a confirmed lead.
+  const services = new Set([
+    '/services/software-architecture-consulting/', '/services/fractional-solution-architect/',
+    '/services/legacy-modernization/', '/services/aws-migration/',
+    '/services/ai-integration/', '/services/healthcare-software-architecture/'
+  ]);
+  const downloads = new Map([
+    ['/resources/architecture-decision-record.md', 'adr_template_download'],
+    ['/resources/software-due-diligence.md', 'worksheet_download'],
+    ['/resources/engineering-handover.md', 'worksheet_download'],
+    ['/resources/ai-pilot-review.md', 'worksheet_download'],
+    ['/resources/migration-readiness.md', 'worksheet_download'],
+    ['/resources/credit-allocation-examples.json', 'example_download']
+  ]);
   document.addEventListener('click', event => {
     if (!enabled) return;
     const a = event.target.closest('a[href]');
@@ -82,15 +96,26 @@
     if (a.protocol === 'mailto:') tag('event', 'email_click');
     else if (a.protocol === 'tel:') tag('event', 'phone_click');
     else if (a.origin === origin) {
-      if (a.pathname === '/' && a.hash === '#contact') tag('event', 'contact_click');
-      else if (a.pathname === '/assets/Usman_Iqbal_Resume.pdf') {
+      if ((a.pathname === '/' && a.hash === '#contact') ||
+          (a.pathname === location.pathname && services.has(a.pathname) && a.hash === '#enquire')) {
+        tag('event', 'contact_click');
+      } else if (a.pathname === '/assets/Usman_Iqbal_Resume.pdf') {
         // Opening the CV and explicitly requesting a download are separate actions.
         tag('event', a.hasAttribute('download') ? 'resume_download' : 'resume_view');
-      } else if (a.pathname === '/resources/architecture-decision-record.md' && a.hasAttribute('download')) {
-        tag('event', 'adr_template_download');
+      } else if (a.hasAttribute('download') && downloads.has(a.pathname)) {
+        tag('event', downloads.get(a.pathname), {
+          file_name: a.pathname.split('/').pop(),
+          link_url: origin + a.pathname
+        });
+      } else if (a.pathname === '/resources/' && a.pathname !== location.pathname) {
+        tag('event', 'resources_click');
+      } else if (a.pathname === '/services/' && a.pathname !== location.pathname) {
+        tag('event', 'services_click');
+      } else if (services.has(a.pathname) && a.pathname !== location.pathname) {
+        tag('event', 'service_click', { link_url: origin + a.pathname });
       } else if (a.pathname.startsWith('/toolkit/') && a.pathname !== location.pathname) {
         tag('event', 'toolkit_click');
-      } else if (['/blog/', '/notes/', '/toolkit/'].some(prefix => location.pathname.startsWith(prefix))) {
+      } else if (['/blog/', '/notes/', '/toolkit/', '/resources/', '/services/'].some(prefix => location.pathname.startsWith(prefix))) {
         if (a.pathname.startsWith('/case-studies/')) tag('event', 'case_study_click');
         else if (a.pathname === '/' && a.hash === '#services') tag('event', 'services_click');
         else if (a.pathname === '/' && ['#si-workflows', '#approach', '#work', '#experience', '#cybersecurity'].includes(a.hash)) {

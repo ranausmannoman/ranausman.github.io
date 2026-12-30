@@ -152,8 +152,27 @@ class Page(HTMLParser):
         for node in self.schema:
             if node.get("@type") in ("Article", "BlogPosting", "NewsArticle"):
                 self.dates(node)
+            if node.get("@type") in ("BreadcrumbList", "ItemList"):
+                items = node.get("itemListElement", [])
+                self.check(items and [i.get("position") for i in items] == list(range(1, len(items) + 1)),
+                           "Missing or unordered structured items")
+                if node["@type"] == "BreadcrumbList":
+                    self.check(items and items[-1].get("item") == SITE + self.url, "Breadcrumb URL mismatch")
+                else:
+                    targets = [i.get("url") for i in items]
+                    visible = {urljoin(SITE + self.url, v) for tag, v, main in self.refs if main and tag == "a"}
+                    self.check(node.get("numberOfItems") == len(items) == len(set(targets)), "ItemList count mismatch")
+                    self.check(set(targets) <= visible, "Structured listing is missing a link in main")
         types = {node.get("@type") for node in self.schema}
         self.check(("BreadcrumbList" if self.url != "/" else "ProfilePage") in types, "Missing structured data")
+        if self.url.startswith("/services/") and self.url != "/services/":
+            services = [n for n in self.schema if n.get("@type") == "Service"]
+            self.check(len(services) == 1, "Expected one service")
+            for service in services:
+                self.check(service.get("url") == SITE + self.url and service.get("name") == self.one("h1"),
+                           "Service URL or name mismatch")
+                self.check(service.get("provider", {}).get("@id") == SITE + "/#person", "Service provider mismatch")
+                self.check(service.get("image") == self.one("og:image") == self.one("twitter:image"), "Service image mismatch")
         if re.match(r"/blog/\d{4}-", self.url):
             posts = [n for n in self.schema if n.get("@type") == "BlogPosting"]
             self.check(len(posts) == 1, "Expected one BlogPosting")
@@ -204,6 +223,11 @@ def check():
     for key in ("title", "description"):
         counts = Counter(page.one(key) for page in pages.values())
         errors.extend("Duplicate " + key + " — " + v for v, n in counts.items() if n > 1)
+    posts = [node.get("@id") for page in pages.values() for node in page.schema if node.get("@type") == "BlogPosting"]
+    listed = [item.get("@id") for node in pages["/blog/"].schema if node.get("@type") == "Blog"
+              for item in node.get("blogPost", [])]
+    if len(set(posts)) != len(posts) or Counter(posts) != Counter(listed):
+        errors.append("Blog index must reference every BlogPosting exactly once")
     for css in ROOT.glob("*/*.css"):
         for url in re.findall(r'''url\(['"]?([^'")]+)''', css.read_text()):
             if url.startswith("#"):

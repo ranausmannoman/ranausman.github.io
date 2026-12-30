@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ranausman.dev/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/quicktake-health.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/makers-row.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/guestay.html</loc><lastmod>2026-12-28</lastmod></url>
@@ -8,16 +8,24 @@
   <url><loc>https://ranausman.dev/case-studies/openvitals.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/notes/dashboard-migration.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/notes/migration-record-counts.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/adr/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/cloud-cost/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/decision/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/diagrams/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/database-migration/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/api-security/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/interview/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/services/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/services/software-architecture-consulting/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/services/fractional-solution-architect/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/services/legacy-modernization/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/services/aws-migration/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/services/ai-integration/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/services/healthcare-software-architecture/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/resources/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/adr/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/cloud-cost/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/decision/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/diagrams/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/database-migration/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/api-security/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/interview/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/software-architecture/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/software-architecture/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/ai/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/openai/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/anthropic/</loc><lastmod>2026-12-30</lastmod></url>
@@ -25,6 +33,11 @@
   <url><loc>https://ranausman.dev/blog/topics/robotics/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/space/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/quantum-computing/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/software-technical-due-diligence.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/when-to-hire-a-solution-architect.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/migration-recovery-plan.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/ai-integration-evaluation.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/production-release-checklist.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/verify-ai-generated-code.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/backup-restore-test.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/briefs/gpt-6-2-cyber-claude-5-6.html</loc><lastmod>2026-12-28</lastmod></url>
@@ -36,7 +49,7 @@
   <url><loc>https://ranausman.dev/blog/microservices-vs-modular-monolith.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/multi-tenant-saas-architecture.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/legacy-modernization.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/cloud-migration-cost.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/cloud-migration-cost.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-30/google-gemini-4-code-theft.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-30/apple-account-california-age-checks.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-30/kakaotalk-hearts-beta.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -83,7 +96,7 @@
   <url><loc>https://ranausman.dev/blog/2026-12-27/tiktok-screen-time-eu.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/age-check-privacy.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/android-saved-contact-warning.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/2026-12-27/egnium-training-data-challenge.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-27/egnium-training-data-challenge.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/texas-ai-campus-power-lease.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/arc-browser-shutdown.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/devin-iphone-ipad.html</loc><lastmod>2026-12-28</lastmod></url>

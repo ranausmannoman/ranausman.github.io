@@ -138,7 +138,9 @@ run(async page => {
   await search(page);
   for (const mode of ['fresh','focus','scroll','hover','filter','offline','bad','partial']) await feed(page, mode);
   if ((process.env.ENGINE || 'chromium') === 'chromium') {
-    for (const path of ['/','/blog/','/cyber-news/','/toolkit/diagrams/','/toolkit/database-migration/','/toolkit/api-security/']) {
+    for (const path of ['/','/blog/','/cyber-news/','/toolkit/diagrams/','/toolkit/database-migration/','/toolkit/api-security/',
+        '/services/', '/services/aws-migration/', '/resources/', '/blog/ai-integration-evaluation.html',
+        '/blog/cloud-migration-cost.html', '/toolkit/cloud-cost/', '/toolkit/cloud-cost/#guide-three']) {
       await stability(page, path);
     }
   }

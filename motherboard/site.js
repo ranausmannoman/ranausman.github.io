@@ -99,6 +99,9 @@
   const sections = [...document.querySelectorAll('main section[data-unit], main #notes, main #cyber-news')];
   const readingLinks = new Map([
     ['notes', menu.querySelector('a[href="/blog/"]')],
+    ['services', menu.querySelector('a[href="/services/"]')],
+    ['resources', menu.querySelector('a[href="/resources/"]')],
+    ['toolkit', menu.querySelector('a[href="/toolkit/"]')],
     ['cyber-news', menu.querySelector('a[href="/cyber-news/"]')]
   ]);
   const contents = [...document.querySelectorAll('.case-toc a[href^="#"]')];
@@ -109,7 +112,9 @@
   const parts = board?.querySelectorAll('[data-part]');
   const devices = board?.querySelectorAll('.hardware > use');
   let paused = document.documentElement.classList.contains('motion-off');
-  let current = document.body.classList.contains('news-page') ? 'cyber-news'
+  const directory = location.pathname.split('/')[1];
+  let current = readingLinks.has(directory) ? directory
+    : document.body.classList.contains('news-page') ? 'cyber-news'
     : document.body.classList.contains('note-page') ? 'notes' : 'pcie';
   let hover = '';
   let focus = '';

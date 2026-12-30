@@ -2,6 +2,20 @@
 
 This repository serves [ranausman.dev](https://ranausman.dev/). The [software architecture guides](https://ranausman.dev/blog/topics/software-architecture/) pair design decisions with the tests a team can run before release.
 
+## Architecture services and field guides
+
+[Compare six ways to work with Rana](https://ranausman.dev/services/) on a design decision, migration, AI integration or device rollout. Each service includes a worked example and links to relevant project work.
+
+The [architecture worksheets](https://ranausman.dev/resources/) are editable Markdown files. Use a private copy with synthetic examples and keep customer data, credentials and internal system details out of shared notes.
+
+| Decision | Worked example | Blank worksheet |
+| --- | --- | --- |
+| Could an incoming team run the product? | [Test a scheduled export before acquisition](https://ranausman.dev/blog/software-technical-due-diligence.html) | [Technical due diligence](resources/software-due-diligence.md) |
+| Who owns cross-team changes? | [Choose between a review and an ongoing role](https://ranausman.dev/blog/when-to-hire-a-solution-architect.html) | [Engineering handover](resources/engineering-handover.md) |
+| Can we return to the previous system? | [Recover a booking after a failed rehearsal](https://ranausman.dev/blog/migration-recovery-plan.html) | [Migration readiness](resources/migration-readiness.md) |
+| Does a model save time after corrections? | [Compare two AI pilots](https://ranausman.dev/blog/ai-integration-evaluation.html) | [AI pilot review](resources/ai-pilot-review.md) |
+| Should a rollout expand? | [Check failures by release group](https://ranausman.dev/blog/production-release-checklist.html) | [Engineering handover](resources/engineering-handover.md) |
+
 ## Architecture Toolkit
 
 The [seven free tools](https://ranausman.dev/toolkit/) run in the browser. To review a system before taking over delivery, start with a [diagram](https://ranausman.dev/toolkit/diagrams/), capture the [decision](https://ranausman.dev/toolkit/adr/) and export the [migration checks](https://ranausman.dev/toolkit/database-migration/) for the release team. Keep confidential data out of sample inputs.

@@ -1,0 +1,86 @@
+/* Architecture pages use the same etched board, type and theme as the case studies. */
+.arch-page .note-heading em { display: inline; }
+.arch-page .note-heading h1 { max-width: 21ch; }
+.arch-page .primary { font-size: 1rem; line-height: 1.35; text-align: start; padding: .8rem 1.05rem; }
+.arch-page .primary .ui-arrow, .arch-page .ui-arrow { flex: none; }
+.arch-actions, .arch-contact { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.4rem; }
+.arch-actions { margin-top: 1.4rem; }
+.arch-actions a, .arch-contact a, .arch-contact button { display: inline-flex; align-items: center; min-height: 44px; gap: .65rem; }
+.arch-contact { margin-top: .75rem; gap: 0 1.1rem; overflow-wrap: anywhere; }
+.arch-contact button { color: var(--ink-2); border: 0; background: none; cursor: pointer; text-decoration: underline; font: .875rem var(--mono); }
+.arch-contact button[hidden] { display: none; }
+.arch-contact button:hover { color: var(--accent); }
+.arch-contact a { display: block; padding-block: .5rem; }
+.arch-module { margin: 0; padding: clamp(1.05rem,2.1vw,1.9rem); }
+.arch-module figcaption { font-size: 1.23rem; font-weight: 550; letter-spacing: -.018em; line-height: 1.27; }
+.arch-module figcaption small, .arch-index { display: block; color: var(--accent); font: .8rem/1.5 var(--mono); margin-bottom: .4rem; }
+.arch-diagram { display: block; width: 100%; height: auto; color: var(--accent); margin: .7rem auto 1rem; max-width: 29rem; }
+.arch-module dl, .arch-list { margin: 0; }
+.arch-module dl > div { display:flex; flex-wrap:wrap; align-items: baseline; justify-content:space-between; border-top:1px solid var(--metal-2); padding: .6rem 0; gap:.25rem .9rem; }
+.arch-module dl > div:last-child { padding-bottom: 0; }
+.arch-module dt { color: var(--ink-2); font: .83rem/1.45 var(--mono); }
+.arch-module dd { margin:0; font-size:1rem; font-weight:550; line-height:1.32; }
+.arch-list > div { margin-block: 1.4rem; border-inline-start: 2px solid var(--trace); padding-inline-start: 1.25rem; }
+.arch-list dt { font-weight: 600; }
+.arch-list dd { margin: .18rem 0 0; color: var(--ink-2); }
+.arch-page .note-copy > section:last-child { padding-bottom: 0; }
+.arch-page .note-copy { min-width: 0; }
+.arch-page .note-copy .further { padding-block: 1.8rem; border-bottom:1px solid var(--line); }
+.arch-page .note-copy .further h2 { margin-bottom: .3rem; }
+.arch-page .standfirst, .arch-page .note-copy section p { text-align: justify; text-align-last: start; text-wrap: wrap; hyphens: auto; }
+.arch-page .arch-actions { text-align: start; }
+.arch-call { margin-block: 2.2rem .5rem; }
+.arch-call p { max-width: 62ch; color: var(--ink-2); }
+.arch-title { padding-block: clamp(1.2rem,3.2vw,2.7rem); border-top: 1px solid var(--line); display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap: 1.2rem 4rem; align-items:center; }
+.arch-title h1 { margin: .75rem 0 1.15rem; font-size:clamp(2.25rem,5.3vw,4.9rem); line-height:1.04; }
+.arch-title .arch-diagram { margin: 0; }
+.arch-directory { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-block:1px solid var(--metal-3); list-style:none; background:var(--surface); }
+.arch-directory li { min-width:0; display:flex; }
+.arch-directory li:nth-child(odd) { border-right:1px solid var(--line); }
+.arch-directory li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.arch-directory a { text-decoration:none; display:grid; width:100%; gap:.7rem 1.1rem; grid-template-columns:minmax(0,1fr) 1.3rem; align-content:start; padding:clamp(1.2rem,2.7vw,2.25rem); }
+.arch-directory .arch-index { display:flex; align-items:center; gap:.7rem; margin:0; }
+.arch-icon { width:2.1rem; height:2.1rem; flex:none; }
+.arch-directory h2 { color:var(--ink); margin:0; font-size:clamp(1.5rem,2.3vw,2rem); letter-spacing:-.034em; line-height:1.15; }
+.arch-directory .ui-arrow { grid-area:1 / 2; align-self:center; }
+.arch-directory p { color:var(--ink-2); font-size:1.05rem; line-height:1.5; max-width:54ch; }
+.arch-directory :is(p,h2) { grid-column:1 / -1; }
+.arch-directory a:is(:hover,:focus-visible) { background:var(--accent-soft); }
+.arch-directory a:is(:hover,:focus-visible) h2 { text-decoration:underline; text-underline-offset:.14em; }
+.arch-sample { padding:.85rem 1rem; background:var(--surface-2); border-inline-start:2px solid var(--trace); }
+.arch-sample strong { display:block; font: .8rem/1.5 var(--mono); color:var(--accent); margin-bottom:.3rem; }
+.arch-page .choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.arch-page .choices span { padding:.6rem .35rem; }
+.arch-page .reading { display:grid; }
+.arch-page .reading > span { grid-area:1/1; }
+.arch-page .note-example .reading .alternate, .arch-page .note-example .reading .initial { display:block; }
+.arch-page .note-example .reading .alternate,
+.arch-page .note-example:has(input[value="alternate"]:checked) .reading .initial { visibility:hidden; }
+.arch-page .note-example:has(input[value="alternate"]:checked) .reading .alternate { visibility:visible; }
+.arch-page .note-example td { padding-inline:.2rem; font-family:var(--sans); font-weight:550; }
+@media (max-width:56em) {
+  .arch-title, .arch-directory { grid-template-columns:minmax(0,1fr); }
+  .arch-directory li:nth-child(odd) { border-right:0; }
+  .arch-directory li + li { border-top:1px solid var(--line); }
+  .arch-title .arch-diagram { max-width:22rem; justify-self:center; }
+}
+@media (max-width:32em) {
+  .arch-page .note-example th { font: 500 .86rem/1.4 var(--sans); }
+  .arch-module dt, .arch-module dd { flex-basis:100%; }
+  .arch-module dl > div { gap:.12rem; }
+  .arch-directory a { padding-inline:.4rem; }
+  .arch-page .note-heading h1 { hyphens: manual; }
+}
+@media (max-width:20em) {
+  .arch-page .note-heading h1 { font-size: clamp(1.65rem,9vw,2rem); }
+}
+@media print {
+  .arch-title, .arch-directory { display:block; }
+  .arch-page .arch-actions,.arch-page .arch-contact,.arch-page .arch-call {display:none;}
+  .arch-page .note-example .reading, .arch-page .note-example .reading > span {display:block !important; visibility:visible !important;}
+  .arch-page .note-example table .initial, .arch-page .note-example table .alternate {display:inline !important;}
+  .arch-page .note-example table .initial::after {content:" / ";}
+  .arch-page .note-example .reading > span::before {content:attr(data-option) " — ";font-weight:bold;}
+  .arch-directory li, .arch-list > div, .arch-sample {break-inside:avoid;}
+  .arch-page h2 {break-after:avoid;}
+}

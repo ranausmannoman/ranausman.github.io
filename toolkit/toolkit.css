@@ -53,6 +53,13 @@
 .kit-sub {margin:0 0 1.25rem;display:flex;gap:.45rem 1rem;flex-wrap:wrap;color:var(--ink-2);font:.8rem/1.48 var(--mono);}
 .kit-next {margin-top:2.25rem;border-block:1px solid var(--line);padding:1.8rem 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;align-items:center;}
 .kit-next p {color:var(--ink-2);margin-top:.7rem;max-width:56ch;}
+.kit-enquiry { display:inline-flex; gap:.6rem; align-items:center; min-height:44px; font-weight:600; }
+.cost-presets { padding:1rem; border-left:2px solid var(--trace); background:var(--surface-2); }
+.cost-presets .kit-btn { scroll-margin-top:min(13rem,38vh); }
+.cost-presets #scenario-status { margin-top:.65rem; min-height:3em; }
+.cost-skip { display:inline-flex; min-height:44px; align-items:center; }
+#cost-results:focus-visible { outline:2px solid var(--accent); outline-offset:.3rem; }
+@media print { .cost-presets {display:none;} }
 .kit-next nav a {display:flex;align-items:center;justify-content:space-between;gap:.45rem;text-decoration:none;min-height:48px;padding:.55rem 0;border-bottom:1px solid var(--line);}
 .kit-next nav a:hover {text-decoration:underline;}
 .kit-next nav a:last-child {border-bottom:none;}

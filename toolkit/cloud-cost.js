@@ -53,15 +53,32 @@
       '', '## Comparison', '', ...rows.map(row => '- ' + row.join(' — ')), '', delay, '',
       'Flat monthly costs from first cloud billing. Retained costs are counted once. Excludes financing and taxes.'].join('\n');
   }
-  get('cost-model').addEventListener('input', update);
+  // Fixed, public guide examples. Never read or write a visitor's budget in the URL.
+  const examples = new Map([['guide-one', 1], ['guide-three', 3]]);
+  const scenario = get('scenario-status');
+  function loadGuide(months) {
+    const budget = { old: 4000, cloud: 2800, ops: 0, kept: 0, move: 9600, both: months };
+    inputs.forEach(field => { field.value = budget[field.id]; });
+    currency.value = 'USD';
+    scenario.textContent = 'Guide example loaded with ' + months + (months === 1 ? ' month' : ' months') + ' of overlap.';
+    update();
+  }
+  examples.forEach((months, id) => get(id).addEventListener('click', () => loadGuide(months)));
+  get('cost-model').addEventListener('input', () => {
+    scenario.textContent = 'Custom estimate. Your changes stay in this tab.';
+    update();
+  });
   currency.addEventListener('change', update);
   get('restore-cost').addEventListener('click', () => {
     inputs.forEach(input => { input.value = input.defaultValue; });
     currency.selectedIndex = 0;
+    scenario.textContent = 'Standard example restored at $12,000 a month.';
     update();
   });
   get('cost-save').addEventListener('click', () => summary && RUKit.download('cloud-migration-estimate.md', summary, 'text/markdown'));
   get('cost-copy').addEventListener('click', () => summary && RUKit.copy(summary, get('cost-status')));
-  update();
+  const months = examples.get(location.hash.slice(1));
+  if (months) loadGuide(months);
+  else update();
   for (const control of document.querySelectorAll('#cost-model [disabled]')) control.disabled = false;
 })();
