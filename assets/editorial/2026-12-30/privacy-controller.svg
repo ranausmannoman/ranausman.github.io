@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" stroke-linejoin="round" stroke-linecap="round">
+<title>A game controller in front of three privacy controls with separate switches.</title>
+<defs>
+  <radialGradient id="board" cx=".45" cy=".48" r=".78"><stop stop-color="#304252"/><stop offset="1" stop-color="#0c111b"/></radialGradient>
+  <linearGradient id="shell" x2=".63" y2="1"><stop stop-color="#eff6f9"/><stop offset=".55" stop-color="#a5bacf"/><stop offset="1" stop-color="#596e88"/></linearGradient>
+  <linearGradient id="ink" x2=".35" y2="1"><stop stop-color="#354456"/><stop offset="1" stop-color="#141c28"/></linearGradient>
+  <linearGradient id="mint" x2=".65" y2="1"><stop stop-color="#beffe9"/><stop offset="1" stop-color="#54bea8"/></linearGradient>
+  <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffeabd"/><stop offset="1" stop-color="#f3a353"/></linearGradient>
+  <pattern id="holes" width="24" height="24" patternUnits="userSpaceOnUse"><circle r="1.3" cx="12" cy="12" fill="#a8c8e0" opacity=".23"/></pattern>
+  <g id="wire" fill="none" stroke="#688dab" stroke-width="2">
+    <path d="M0 102h57l34 34h76m-167-17h50l32 32h40M0 279h44l34-34h72M0 295h50l35-35h59M46 49h59l24 24h57M0 352h103l35-35h70"/>
+    <g fill="#192637"><circle cx="46" cy="49" r="5"/><circle cx="122" cy="151" r="5"/><circle cx="144" cy="260" r="5"/><circle cx="208" cy="317" r="5"/></g>
+  </g>
+</defs>
+<path fill="url(#board)" d="M0 0h600v400H0Z"/><path fill="url(#holes)" d="M0 0h600v400H0Z"/>
+<g opacity=".6"><use href="#wire"/><use href="#wire" transform="translate(600 400) rotate(180)"/></g>
+<rect x="137" y="44" width="326" height="220" rx="24" fill="#0f1620" opacity=".8"/>
+<rect x="137" y="34" width="326" height="216" rx="22" fill="url(#ink)" stroke="#8198b0" stroke-width="3"/>
+<path d="M162 97h275M162 146h275" stroke="#91a7bb" opacity=".36"/>
+<path d="M179 74h79M179 122h126M179 170h97" stroke="#b3c8d8" stroke-width="9"/>
+<g fill="url(#mint)">
+ <rect x="365" y="58" width="62" height="31" rx="15.5"/>
+ <rect x="365" y="154" width="62" height="31" rx="15.5"/>
+</g>
+<rect x="365" y="106" width="62" height="31" rx="15.5" fill="#53647b" stroke="#9caec4" stroke-width="2"/>
+<g fill="#192431"><circle cx="411" cy="73.5" r="11"/><circle cx="411" cy="169.5" r="11"/></g>
+<circle cx="381" cy="121.5" r="11" fill="#d4dfe8"/>
+<g transform="rotate(-6 294 280)">
+ <ellipse cx="290" cy="334" rx="197" ry="25" fill="#040914" opacity=".58"/>
+ <path id="controller" d="M182 202C145 204 113 275 107 323C102 366 138 383 168 356L222 308H374L428 356C459 384 495 362 489 322C482 271 454 202 415 202C389 198 373 211 340 211H256C222 211 210 199 182 202Z" fill="url(#shell)" stroke="#dde7f1" stroke-width="2.5"/>
+ <path d="M211 219Q226 222 257 222H338Q362 222 385 218L371 288Q367 315 342 320H252Q229 317 222 288Z" fill="url(#ink)"/>
+ <path d="M247 235H348L340 266H256Z" fill="#3e5164" stroke="#657f97" stroke-width="2"/>
+ <path d="M269 270h58" stroke="#73dccc" stroke-width="4"/>
+ <path d="M188 238v43M166 259h44" stroke="#1b293a" stroke-linecap="butt" stroke-width="15"/>
+ <g fill="#162332" stroke="#637f97" stroke-width="2"><circle cx="253" cy="296" r="21"/><circle cx="341" cy="296" r="21"/></g>
+ <g fill="#334558" stroke="#7f94ac" stroke-width="2"><circle cx="253" cy="292" r="14"/><circle cx="341" cy="292" r="14"/></g>
+ <g stroke="#18293a" stroke-width="5"><circle fill="#92dcc9" cx="406" cy="237" r="10"/><circle fill="#ffc276" cx="406" cy="282" r="10"/><circle fill="#a3bff4" cx="383" cy="259" r="10"/><circle fill="#f79a95" cx="429" cy="259" r="10"/></g>
+</g>
+</svg>
