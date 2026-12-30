@@ -127,16 +127,16 @@
         <section class="case-hero" aria-labelledby="case-title">
           <div class="case-metal-bracket"><nav class="case-header-links" aria-label="Case-study navigation">
         <a href="/#work"><span class="ui-arrow arrow-left" aria-hidden="true">←</span> Back to work</a>
-        <a class="case-public-link" href="/#contact">Discuss the product <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+        <a class="case-public-link" href="/openvitals/">Funding and pilots <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
       </nav></div>
           <div class="case-card-body">
             <div class="case-hero-grid">
               <div class="case-hero-copy"><div class="case-chip"><svg class="case-stamp" width="202" height="30" viewBox="0 0 202 30" aria-hidden="true"><use href="#p-expansion-0" x="2" y="2"/></svg>
                   <h1 class="case-title" id="case-title"><span class="case-eyebrow">Cross-platform SDK architecture</span> OpenVitals</h1>
-                  <p class="case-status"><strong>Product direction and SDK architecture</strong>In development · Wellness &amp; research</p>
+                  <p class="case-status"><strong>Product direction and SDK architecture</strong>In development · Open for funding</p>
                 </div>
                 <div class="case-hero-detail">
-                  <p class="case-lead">I’m building a camera-based sensing SDK for five platform targets. A shared C++ engine processes frames locally and reports signal quality alongside each pulse estimate.</p>
+                  <p class="case-lead">We’re building OpenVitals, a cross-platform digital health SDK for wellness and research. A shared C++ engine processes frames locally and reports signal quality alongside each pulse estimate.</p>
                   <a class="text-link case-hero-action" href="#architecture">Explore the SDK architecture <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
                 </div>
               </div>
@@ -153,7 +153,7 @@
         <dl class="ov-facts" aria-label="SDK architecture at a glance">
           <div><dt>Platform targets</dt><dd>5</dd></div>
           <div><dt>Assessment categories</dt><dd>12</dd></div>
-          <div><dt>Integrated third-party TFLite models</dt><dd>35</dd></div>
+          <div><dt>Pretrained TFLite model files</dt><dd>35</dd></div>
           <div><dt>Shared native core</dt><dd>1</dd></div>
         </dl>
           </div>
@@ -191,7 +191,7 @@
               <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">01</span><h3>Contactless pulse sensing</h3><p>Extract a camera-pulse waveform from subtle facial colour changes using POS, CHROM, and GREEN processing paths.</p></li>
               <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">02</span><h3>A broader assessment framework</h3><p>Connect pulse analysis with experimental variability, breathing, stress-index, and dedicated model-based research assessments.</p></li>
               <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">03</span><h3>Native across platforms</h3><p>Use a shared C++ engine through Swift, Kotlin/JNI, Python, and direct C/C++ interfaces.</p></li>
-              <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">04</span><h3>Local model inference</h3><p>Integrate 35 bundled third-party TFLite models through local runtimes, with manifest-based asset integrity checks.</p></li>
+              <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">04</span><h3>Local model inference</h3><p>Run pretrained TensorFlow Lite models locally and verify the model files against the bundle manifest.</p></li>
               <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">05</span><h3>Quality-aware results</h3><p>Carry readiness, units, timestamps, source bounds, and provenance with the output so applications can handle results responsibly.</p></li>
               <li class="ov-feature"><span class="ov-feature-index" aria-hidden="true">06</span><h3>Built for evaluation</h3><p>Record structured scalar sessions, import independent reference readings, and review time-aligned comparisons in an offline dashboard.</p></li>
             </ol>
@@ -217,7 +217,7 @@
                   <ol class="ov-path-steps">
                     <li class="ov-node"><strong>Assessment-specific inputs</strong><p>Required spatial regions, temporal signals, profile data, or external inputs</p></li>
                     <li class="ov-node"><strong>Dedicated preprocessing</strong><p>Each assessment’s explicit input contract</p></li>
-                    <li class="ov-node"><strong>Local research model inference</strong><p>Integrated third-party model assets and integrity checks</p></li>
+                    <li class="ov-node"><strong>Local research model inference</strong><p>Pretrained models and file integrity checks</p></li>
                     <li class="ov-node"><strong>Research assessments &amp; derived indicators</strong><p>Source completeness and provenance</p></li>
                   </ol>
                 </div>
@@ -238,7 +238,7 @@
             <p>Each output uses its own analysis window. This keeps a longer breathing or variability calculation from changing how the heart-rate signal is conditioned. Source timing and freshness remain attached to derived results as they move through the assessment pipeline.</p>
             <h3>Finding a tiny signal inside a moving image</h3>
             <p>Pulse-related colour variation shares the image with much stronger effects from motion, exposure, lighting, and facial-region selection. The pipeline combines region sampling, colour projections, filtering, spectral analysis, and harmonic checks to identify candidate pulse rhythms.</p>
-            <p>In Mac webcam tests, preserving camera timestamps, managing browser backpressure and comparing wider skin regions helped the SDK return recurring pulse estimates. I could replay a session and check the changes against synthetic controls. Assessing the accuracy of those estimates requires an independent reference.</p>
+            <p>In Mac webcam tests, preserving camera timestamps, managing browser backpressure and comparing wider skin regions helped the SDK return recurring pulse estimates. I could replay a session and check the changes against synthetic controls. Live pulse estimates were intermittent. Replaying saved signals produced experimental breathing estimates from one recording. The tests did not establish pulse variability or a stress index. Assessing accuracy requires an independent reference.</p>
             <h3>Checking estimates against reference data</h3>
             <p>OpenVitals includes tools for exploring where an estimate came from. Shared scalar records carry units, readiness, source times, and provenance across language boundaries. An offline review flow supports importing reference data and comparing aligned observations.</p>
             <p>The repository also includes automated checks for numerical behaviour, C ABI contracts, lifecycle handling, concurrency, model execution, and memory safety.</p>
@@ -271,7 +271,8 @@
           <section class="case-section" id="contribution" tabindex="-1">
             <h2><span class="case-chapter" aria-hidden="true">06 /</span>My contribution</h2>
             <p>I lead the product, design the SDK architecture and direct AI-assisted engineering. My work connects the native signal engine to platform integrations and the tools developers use to evaluate signal quality.</p>
-            <p>The SDK integrates third-party pretrained models. The OpenVitals source and bundled weights have separate ownership and terms.</p>
+            <p>We’re seeking funding for the OpenVitals SDK. We invite digital health investors and founders to <a href="/openvitals/#funding">review the proposed evaluation and pilot</a>. Camera estimates remain experimental.</p>
+            <p>We integrate 35 pretrained TensorFlow Lite model files into the research SDK. Fifteen support blood pressure estimation, twelve are experimental feedback components and eight cover face analysis, including detection and tracking.</p>
             <p><a href="/services/ai-integration/">AI integration and architecture <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></p>
             <a class="case-enquiry" href="mailto:usman@ranausman.dev?subject=Discuss%20the%20OpenVitals%20SDK">Discuss the OpenVitals SDK <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
           </section>
@@ -330,7 +331,7 @@
     {
       "@type": "Article",
       "@id": "https://ranausman.dev/case-studies/openvitals.html#case-study",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-30",
       "headline": "Cross-Platform SDK Architecture for OpenVitals",
       "description": "OpenVitals is a cross-platform rPPG SDK in development. Its C++ engine processes camera frames locally and reports pulse estimates and signal quality.",
       "author": {

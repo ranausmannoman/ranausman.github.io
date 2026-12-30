@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-elem 'self' https://www.googletagmanager.com/gtag/; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>OpenVitals SDK · Camera-based pulse sensing for wellness apps · Rana Usman</title>
+  <meta name="description" content="OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.">
+  <link rel="canonical" href="https://ranausman.dev/openvitals/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rana Usman">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="OpenVitals SDK · Camera-based pulse sensing for wellness apps">
+  <meta property="og:description" content="OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.">
+  <meta property="og:url" content="https://ranausman.dev/openvitals/">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/openvitals-funding.png?v=ru-e8988992db33">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenVitals SDK is open for funding and wellness app pilots. A diagram connects a synthetic face to an illustrative pulse signal.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenVitals SDK · Camera-based pulse sensing for wellness apps">
+  <meta name="twitter:description" content="OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/openvitals-funding.png?v=ru-e8988992db33">
+  <meta name="twitter:image:alt" content="OpenVitals SDK is open for funding and wellness app pilots. A diagram connects a synthetic face to an illustrative pulse signal.">
+  <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
+  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-a535bdec09ee">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-e2291e842cf5">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-08949f728dc5">
+  <script src="/motherboard/finish.js?v=ru-2e44f6c380d8" blocking="render"></script>
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-85df0a1b5e5e">
+  <link rel="stylesheet" href="/motherboard/article.css?v=ru-c1219422f8a8">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
+  <link rel="stylesheet" href="/motherboard/openvitals-brief.css?v=ru-81ec231ce7bd">
+  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
+  <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
+  <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-31dc9dfcd9ea" defer></script>
+</head>
+<body class="note-page ov-page">
+  <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="field-via"><circle r="2.25"/><circle r=".65"/></g><g id="field-soic"><rect x="0" y="-13" width="34" height="26" rx="2"/><circle cx="6" cy="-7" r="1.7"/><path d="M5-13v-5h3v5m4 0v-5h3v5m4 0v-5h3v5m4 0v-5h3v5 M5 13v5h3v-5m4 0v5h3v-5m4 0v5h3v-5m4 0v5h3v-5 M-4-8v-9h7"/></g><g id="field-qfn"><rect x="0" y="-16" width="32" height="32" rx="2"/><path d="M4-16v-4m5 4v-4m5 4v-4m5 4v-4m5 4v-4 M4 16v4m5-4v4m5-4v4m5-4v4m5-4v4 M32-9h4m-4 6h4m-4 6h4m-4 6h4 M4-11h4v4"/></g><g id="field-crystal"><rect x="0" y="-7" width="30" height="14" rx="6"/><path d="M2-5h-3v10h3m26-10h4v10h-4"/><rect x="9" y="14" width="9" height="4" rx=".7"/></g><g id="field-header"><rect x="0" y="-9" width="48" height="18" rx="2"/><path d="M4-5h4v4H4zm0 7h4v4H4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4z"/></g><g id="field-test"><circle r="4"/><circle r="1.5"/><path d="M7-8h12m-6-5v11"/></g><g id="field-choke"><rect x="0" y="-13" width="27" height="26" rx="4"/><path d="M4-9h19v18H4z M6-13v-4h15v4M6 13v4h15v-4"/><rect x="34" y="-3" width="9" height="5"/></g><g id="field-array"><path d="M0-9h13v5H0zM0 2h13v5H0zM19-4h13v5H19z M3-9v5m7-5v5M3 2v5m7-5v5m12-11v5m7-5v5"/></g></defs>
+<svg x="1.2%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(1 1)">
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M0 0l12 12"/><line x1="12" y1="12" x2="12" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M12 0l-16 16"/><line x1="-4" y1="16" x2="-4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M-4 0l4 4"/><line x1="0" y1="4" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M4 0l12 12"/><line x1="16" y1="12" x2="16" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M0 0l4 4"/><line x1="4" y1="4" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M8 0l12 12"/><line x1="20" y1="12" x2="20" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M4 0l4 4"/><line x1="8" y1="4" x2="8" y2="100%"/></svg>
+<svg x="8" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="8" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="25%" width="1" height="1" overflow="visible"><path d="M20 0h27l33 -33H100"/><path d="M16 5h32l33 -33H100"/><use class="etched-parts" href="#field-header" transform="translate(100 -33)"/></svg>
+<svg x="0" y="76%" width="1" height="1" overflow="visible"><path d="M4 0h38l19 -19H166"/><use class="etched-parts" href="#field-test" transform="translate(166 -19)"/></svg></g></svg>
+<svg x="98.4%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(-1 1)">
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M0 0l16 16"/><line x1="16" y1="16" x2="16" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="0" y1="0" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M4 0l16 16"/><line x1="20" y1="16" x2="20" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="4" y1="0" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="14%" width="1" height="1" overflow="visible"><path d="M20 0h27l32 32H134"/><path d="M16 5h32l32 32H134"/><use class="etched-parts" href="#field-soic" transform="translate(134 32)"/></svg>
+<svg x="0" y="68%" width="1" height="1" overflow="visible"><path d="M4 0h38l23 -23H79"/><use class="etched-parts" href="#field-crystal" transform="translate(79 -23)"/></svg></g></svg>
+<svg x="56%" y="93" width="1" height="1" overflow="visible"><g class="etched-traces"><path d="M2 -85v46l59 59h121"/><path d="M7 -89v50l59 59h116"/><path d="M12 -93v54l59 59h111"/><use class="etched-parts" href="#field-array" transform="translate(182 23)"/></g></svg>
+<svg class="pcb-field" data-seed="989" width="100%" height="100%" viewBox="0 0 1366 900" preserveAspectRatio="none"><path class="etched-traces" d="M110 31H167l0 0V31H339M110 34H167l0 0V34H339M110 31V98l-66 66H44V282M113 31V98l-66 66H47V282M339 31H426l82 82V113H552M552 113H623l49 -49V64H742M552 116H623l49 -49V67H742M552 113V119l-87 87H453V216M555 113V119l-87 87H456V216M742 64H763l54 54V118H902M742 67H763l54 54V121H902M902 118H954l55 -55V63H1092M902 121H954l55 -55V66H1092M902 118V158l-7 7H895V323M905 118V158l-7 7H898V323M902 118h23l23 23h13M1092 63H1137l35 35V98H1204M1092 63V176l5 5H1097V326M1092 63h37l27 27h13M1204 98V134l122 122H1326V294M1207 98V134l122 122H1329V294M44 282H122l26 26V308H275M44 285H122l26 26V311H275M44 282V325l84 84H128V485M44 282h24l9 9h13M275 308H322l92 -92V216H453M275 311H322l92 -92V219H453M275 308V343l-8 8H267V452M275 308h38l18 18h13M453 216V379l8 8H461V473M456 216V379l8 8H464V473M684 252H714l71 71V323H895M684 255H714l71 71V326H895M684 252V293l-15 15H669V390M687 252V293l-15 15H672V390M895 323V352l-72 72H823V446M898 323V352l-72 72H826V446M895 323h24l21 21h13M1097 326H1177l32 -32V294H1326M1097 329H1177l32 -32V297H1326M1326 294h25l15 15h13M128 485H207l33 -33V452H267M267 452H397l21 21V473H461M267 455H397l21 21V476H461M267 452h51l18 18h13M461 473V529l48 48H509V618M464 473V529l48 48H512V618M1009 499V544l108 108H1117V670M1012 499V544l108 108H1120V670M1243 491h22l12 12h13M136 634H172l52 -52V582H319M319 582V696l5 5H324V822M322 582V696l5 5H327V822M509 618V682l-63 63H446V868M512 618V682l-63 63H449V868M741 585H803l67 67V652H891M741 585V625l-95 95H646V790M744 585V625l-95 95H649V790M891 652H977l18 18V670H1117M891 655H977l18 18V673H1117M891 652V681l-18 18H873V819M1117 670H1146l1 -1V669H1243M1117 673H1146l1 -1V672H1243M1117 670V698l-86 86H1031V798M1117 670h29l15 15h13M1243 669V779l51 51H1294V871M1246 669V779l51 51H1297V871M102 819H150l3 3V822H324M324 822H368l46 46V868H446M324 825H368l46 46V871H446M324 822h37l20 20h13M646 790H705l29 29V819H873M646 793H705l29 29V822H873M646 790h23l25 25h13M873 819H919l21 -21V798H1031M873 822H919l21 -21V801H1031M1031 798H1157l73 73V871H1294M1031 801H1157l73 73V874H1294M1294 871h38l16 16h13"/><g class="etched-parts"><use href="#field-header" transform="translate(110 31) scale(0.8)"/><use href="#field-header" transform="translate(339 31) rotate(90) scale(0.65)"/><use href="#field-header" transform="translate(552 113) scale(0.65)"/><use href="#field-soic" transform="translate(742 64) rotate(180) scale(1.85)"/><use href="#field-via" transform="translate(902 118) scale(0.8)"/><use href="#field-array" transform="translate(961 141) scale(.6)"/><use href="#field-via" transform="translate(1092 63) rotate(90) scale(0.8)"/><use href="#field-array" transform="translate(1169 90) scale(.6)"/><use href="#field-via" transform="translate(1204 98) rotate(90) scale(1.35)"/><use href="#field-via" transform="translate(44 282) rotate(180)"/><use href="#field-array" transform="translate(90 291) scale(.6)"/><use href="#field-qfn" transform="translate(275 308) rotate(270) scale(1.85)"/><use href="#field-array" transform="translate(344 326) scale(.6)"/><use href="#field-via" transform="translate(453 216) scale(0.65)"/><use href="#field-choke" transform="translate(684 252) rotate(270) scale(0.8)"/><use href="#field-soic" transform="translate(895 323)"/><use href="#field-array" transform="translate(953 344) scale(.6)"/><use href="#field-header" transform="translate(1097 326) rotate(270) scale(0.8)"/><use href="#field-choke" transform="translate(1326 294) scale(1.85)"/><use href="#field-array" transform="translate(1379 309) scale(.6)"/><use href="#field-array" transform="translate(128 485) rotate(270) scale(1.85)"/><use href="#field-via" transform="translate(267 452) rotate(180) scale(1.35)"/><use href="#field-array" transform="translate(349 470) scale(.6)"/><use href="#field-via" transform="translate(461 473) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(669 390) rotate(270) scale(1.35)"/><use href="#field-choke" transform="translate(823 446) rotate(90) scale(0.65)"/><use href="#field-via" transform="translate(1009 499) rotate(180) scale(0.65)"/><use href="#field-array" transform="translate(1243 491) rotate(270) scale(0.65)"/><use href="#field-array" transform="translate(1290 503) scale(.6)"/><use href="#field-qfn" transform="translate(136 634) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(319 582) rotate(270)"/><use href="#field-array" transform="translate(509 618) scale(0.65)"/><use href="#field-via" transform="translate(741 585) rotate(270) scale(0.8)"/><use href="#field-via" transform="translate(891 652) rotate(180) scale(0.8)"/><use href="#field-soic" transform="translate(1117 670) scale(0.65)"/><use href="#field-array" transform="translate(1174 685) scale(.6)"/><use href="#field-qfn" transform="translate(1243 669) rotate(90) scale(0.65)"/><use href="#field-soic" transform="translate(102 819) rotate(270)"/><use href="#field-via" transform="translate(324 822) rotate(180)"/><use href="#field-array" transform="translate(394 842) scale(.6)"/><use href="#field-array" transform="translate(446 868) rotate(180) scale(0.8)"/><use href="#field-choke" transform="translate(646 790) scale(0.65)"/><use href="#field-array" transform="translate(707 815) scale(.6)"/><use href="#field-choke" transform="translate(873 819) rotate(180)"/><use href="#field-via" transform="translate(1031 798) rotate(180) scale(1.85)"/><use href="#field-array" transform="translate(1294 871) rotate(90) scale(1.85)"/><use href="#field-array" transform="translate(1361 887) scale(.6)"/></g></svg>
+</svg>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><svg class="mast-etch" width="0" height="0" aria-hidden="true" focusable="false" viewBox="0 0 1366 68" preserveAspectRatio="xMidYMid slice">
+  <g class="etched-traces" transform="translate(133 0)"><path d="M-200 43H116l24-24h175l23 23h46l18-18h94l15 15h100m-811 9H118l24-24h170l23 23h52l18-18h90l15 15h101 M635 3v17l17 17h88l20 20h125l28-28h206l21 21h340m-843-50v16l17 17h88l20 20h120l28-28h211l21 21h337"/></g>
+  <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
+</svg><div class="mast-inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Case studies</a><a href="/blog/">Blog</a><a href="/toolkit/">Toolkit</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
+  <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Case studies</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>AI workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/services/"><span>+</span>Services</a></li><li><a href="/resources/"><span>+</span>Worksheets</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/toolkit/"><span>+</span>Architecture tools</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
+  </details>
+  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
+    <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
+  </button></div>
+</div></header>
+<main id="main" tabindex="-1" class="page ov-brief">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">OpenVitals SDK</span></nav>
+  <div id="project" class="ov-intro">
+    <header class="ov-pitch">
+      <p class="ov-topline"><span class="ov-available"><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M1 9h6l3-7 5 12 4-9 2 4h6" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>Open for funding</span><span>Digital health</span></p>
+      <h1>Open<span>Vitals</span> <span class="ov-sdk">SDK</span></h1>
+      <p class="ov-tagline">Camera-based pulse sensing for your app.</p>
+      <p class="ov-summary">We’re building a cross-platform SDK for digital health teams. It estimates pulse from subtle changes in facial colour, processing each frame on the device. No wearable required.</p>
+      <div class="ov-actions">
+        <a class="ov-button" href="#funding">Discuss funding <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
+        <a class="ov-button ov-secondary" href="#pilot">Explore a pilot <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a>
+      </div>
+      <p class="ov-limit">Research prototype for wellness apps. Accuracy is unverified. Do not use for medical decisions. <a href="#capture">See what the camera can estimate</a>.</p>
+    </header>
+    <figure class="ov-instrument">
+      <figcaption><strong>Signal preview</strong><span>Illustration · No camera access</span></figcaption>
+      <fieldset class="ov-controls">
+        <legend class="sr-only">Choose a simulated camera condition</legend>
+        <div class="ov-picker">
+          <input id="ov-steady" class="sr-only" name="signal" type="radio" aria-describedby="ov-clear-result" checked>
+          <label for="ov-steady">Steady</label>
+          <input id="ov-motion" class="sr-only" name="signal" type="radio" aria-describedby="ov-motion-result">
+          <label for="ov-motion">Movement</label>
+          <input id="ov-light" class="sr-only" name="signal" type="radio" aria-describedby="ov-light-result">
+          <label for="ov-light">Low light</label>
+          <svg class="ov-scope" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 316" width="620" height="316" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="ov-wire" x2="0.95" y2="0.25"><stop stop-color="#8cd4c9"/><stop offset=".25" stop-color="#c8f1ea"/><stop offset=".60" stop-color="#6fccbf"/><stop offset=".92" stop-color="#497c88"/></linearGradient>
+    <radialGradient id="ov-lit" cx=".28" cy=".40" r=".78"><stop stop-color="#203f47"/><stop offset=".55" stop-color="#112531"/><stop offset="1" stop-color="#071116"/></radialGradient>
+    <linearGradient id="ov-line"><stop stop-color="#66c8bd"/><stop offset=".67" stop-color="#baf4d9"/><stop offset="1" stop-color="#6ad7bd"/></linearGradient>
+    <radialGradient id="ov-cast" cx=".29" cy=".49" r=".55"><stop stop-color="#12343e"/><stop offset="1" stop-color="#091016"/></radialGradient>
+    <pattern id="ov-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0h22v22H0Z" stroke="#657888" stroke-width=".45"/><path d="M10 11h2m-1-1v2" stroke="#638297" stroke-width=".68"/></pattern>
+    <g id="ov-face" stroke="url(#ov-wire)">
+      <path fill="url(#ov-lit)" d="M155.7 18.8 124.8 22.7 112.8 27.4 100.4 33 92.2 39.4 83.7 47.5 78.2 56.9 72.8 66.2 70 77 67.3 87.7 67.5 98.4 68 109.1 68.5 118.5 68.9 126.5 69.3 134 69.7 140.6 70.1 146 70.4 151.7 70.8 158 71.5 165.4 72.2 173.4 73.7 181.4 75.5 188 77.3 194.3 79.1 201.2 80.9 208.1 82.5 214.2 84 220.2 85.5 225.8 87.9 231.5 91.7 239.7 95.5 247.9 103.7 256 110.8 262.8 117.7 269.4 126 274.6 134.8 279.2 149.4 283.7 156.8 285.6 160 291.6 167.3 289.7 183 285.2 192.9 280.6 202.4 275.4 210 268.8 217.8 262 226.6 253.9 230.8 245.7 235 237.5 237.8 231.8 239.5 226.2 241.4 220.2 243.4 214.1 245.5 207.2 247.7 200.3 249.7 194 251.8 187.4 253.4 179.4 254.3 171.4 255 164 255.5 157.7 255.9 152 256.2 146.6 256.7 140 257.1 132.5 257.5 124.5 258 115.1 258.5 104.4 258.7 93.7 256 83 253.2 72.2 247.8 62.9 242.3 53.5 233.8 45.4 225.6 39 213.2 33.4 201.2 28.7 170.3 24.8Z" stroke-width="1.4"/>
+      <path d="M155.7 18.8 155.6 19.4 155.5 20.1 155.5 20.7 155.5 21.4 155.6 22 155.8 22.7 156 23.3 156.2 23.9 156.6 24.5 156.9 25.1 157.3 25.6 157.8 26.1 158.3 26.6 158.8 27.1 159.3 27.5 159.9 27.8 160.5 28.2 161.2 28.5 161.8 28.7 162.5 28.9 163.1 29 163.8 29.1 164.4 29.1 165.1 29.1 165.7 29.1 166.3 28.9 166.9 28.7 167.4 28.5 167.9 28.2 168.4 27.9 168.8 27.5 169.2 27 169.6 26.5 169.9 26 170.1 25.4 170.3 24.8 M124.8 22.7 124.1 23.3 123.7 23.9 123.6 24.5 123.8 25 124.3 25.5 125.1 26 126.2 26.4 127.6 26.8 129.2 27.2 131.1 27.6 133.3 27.9 135.6 28.3 138.2 28.6 141 28.9 143.9 29.2 147 29.5 150.2 29.8 153.5 30 156.8 30.3 160.2 30.5 163.7 30.7 167.1 31 170.5 31.1 173.8 31.3 177.1 31.4 180.2 31.5 183.3 31.5 186.1 31.4 188.8 31.3 191.3 31.2 193.6 30.9 195.6 30.6 197.4 30.3 199 29.8 200.2 29.3 201.2 28.7 M112.8 27.4 111.9 28 111.4 28.6 111.3 29.1 111.5 29.6 112.2 30 113.3 30.4 114.7 30.8 116.5 31.2 118.6 31.5 121.1 31.8 123.9 32 127 32.3 130.4 32.5 134 32.8 137.9 33 141.9 33.3 146.1 33.6 150.5 33.8 154.9 34.1 159.4 34.3 163.9 34.6 168.4 34.8 172.8 35.1 177.2 35.3 181.5 35.5 185.7 35.6 189.6 35.7 193.4 35.8 196.9 35.7 200.2 35.6 203.2 35.5 205.9 35.2 208.2 34.9 210.3 34.5 211.9 34 213.2 33.4 M100.4 33 99.3 33.6 98.7 34.2 98.5 34.7 98.9 35.1 99.7 35.5 101 35.8 102.8 36.1 105 36.4 107.7 36.6 110.8 36.8 114.3 37 118.2 37.2 122.4 37.4 126.9 37.6 131.7 37.8 136.7 38 142 38.3 147.4 38.5 152.9 38.8 158.5 39.1 164.1 39.4 169.7 39.7 175.3 39.9 180.7 40.2 186.1 40.5 191.2 40.7 196.2 40.9 200.9 41 205.3 41.1 209.4 41 213.1 40.9 216.4 40.7 219.4 40.5 221.9 40.1 224 39.6 225.6 39 M92.2 39.4 90.9 40 90.2 40.6 90 41 90.4 41.5 91.3 41.8 92.8 42.1 94.8 42.4 97.3 42.6 100.4 42.8 103.9 42.9 107.9 43.1 112.2 43.2 117 43.3 122.1 43.5 127.6 43.7 133.3 43.9 139.2 44.1 145.3 44.3 151.5 44.6 157.9 44.9 164.2 45.2 170.6 45.5 176.9 45.9 183.1 46.2 189.1 46.5 195 46.8 200.6 47 205.9 47.2 210.9 47.3 215.5 47.3 219.7 47.3 223.5 47.1 226.8 46.8 229.7 46.5 232 46 233.8 45.4 M83.7 47.5 82.3 48.1 81.4 48.6 81.3 49 81.7 49.4 82.7 49.7 84.4 50 86.7 50.2 89.5 50.4 92.9 50.5 96.8 50.6 101.3 50.7 106.2 50.8 111.5 50.9 117.2 51 123.3 51.1 129.7 51.3 136.3 51.5 143.2 51.7 150.2 52 157.2 52.3 164.4 52.7 171.5 53 178.5 53.4 185.5 53.8 192.3 54.1 198.8 54.4 205.1 54.7 211 54.9 216.6 55.1 221.8 55.2 226.5 55.2 230.8 55.1 234.5 54.8 237.7 54.5 240.3 54.1 242.3 53.5 M78.2 56.9 76.7 57.5 75.8 58 75.6 58.4 76.1 58.8 77.2 59 79 59.3 81.4 59.4 84.4 59.6 88.1 59.7 92.3 59.7 97 59.8 102.3 59.8 108 59.9 114.1 60 120.6 60.1 127.4 60.3 134.5 60.5 141.8 60.7 149.3 61 156.8 61.3 164.5 61.7 172.1 62 179.6 62.4 187 62.8 194.3 63.2 201.3 63.6 208 63.9 214.3 64.2 220.3 64.4 225.8 64.5 230.9 64.5 235.4 64.4 239.4 64.2 242.8 63.9 245.6 63.4 247.8 62.9 M72.8 66.2 71.1 66.8 70.2 67.3 70 67.8 70.5 68.1 71.7 68.4 73.6 68.5 76.1 68.7 79.4 68.8 83.2 68.8 87.7 68.9 92.8 68.9 98.3 68.9 104.4 68.9 110.9 69 117.8 69.1 125.1 69.2 132.6 69.4 140.4 69.7 148.4 69.9 156.4 70.3 164.6 70.7 172.7 71.1 180.7 71.5 188.6 71.9 196.3 72.3 203.7 72.7 210.9 73.1 217.6 73.4 224 73.6 229.9 73.7 235.3 73.8 240.1 73.7 244.3 73.5 248 73.2 250.9 72.8 253.2 72.2 M70 77 68.4 77.5 67.4 78 67.2 78.5 67.7 78.8 68.9 79 70.9 79.2 73.5 79.3 76.9 79.4 80.8 79.4 85.5 79.5 90.7 79.5 96.4 79.5 102.7 79.5 109.4 79.5 116.5 79.6 123.9 79.8 131.7 79.9 139.6 80.2 147.9 80.4 156.2 80.8 164.6 81.2 173 81.6 181.2 82 189.4 82.5 197.3 82.9 204.9 83.3 212.3 83.7 219.3 84 225.8 84.3 231.9 84.4 237.4 84.5 242.4 84.4 246.8 84.3 250.5 84 253.6 83.5 256 83 M67.3 87.7 65.6 88.3 64.6 88.8 64.4 89.2 64.9 89.5 66.2 89.7 68.2 89.9 70.9 90 74.3 90 78.4 90.1 83.2 90.1 88.5 90 94.5 90 100.9 90 107.8 90.1 115.1 90.2 122.7 90.3 130.6 90.4 138.8 90.6 147.3 90.9 156 91.3 164.6 91.7 173.2 92.1 181.8 92.6 190.1 93 198.3 93.5 206.2 93.9 213.7 94.3 220.9 94.6 227.6 94.9 233.9 95.1 239.6 95.2 244.7 95.1 249.2 95 253.1 94.7 256.2 94.2 258.7 93.7 M67.5 98.4 65.7 99 64.8 99.5 64.5 99.9 65.1 100.2 66.3 100.4 68.3 100.6 71 100.7 74.5 100.8 78.6 100.8 83.3 100.8 88.6 100.8 94.5 100.8 101 100.8 107.9 100.8 115.1 100.9 122.7 101 130.4 101.1 138.5 101.2 147 101.6 155.9 102 164.6 102.4 173.2 102.9 181.7 103.3 190.1 103.8 198.2 104.2 206.1 104.6 213.7 105 220.8 105.4 227.6 105.6 233.8 105.8 239.5 105.9 244.6 105.8 249.1 105.7 252.9 105.4 256.1 105 258.5 104.4 M68 109.1 66.3 109.7 65.3 110.2 65.1 110.6 65.6 110.9 66.9 111.2 68.8 111.3 71.5 111.4 74.9 111.5 79 111.5 83.7 111.5 89 111.5 94.8 111.5 101.2 111.5 108 111.5 115.3 111.6 122.7 111.7 130.1 111.7 138 111.8 146.6 112.2 155.6 112.7 164.4 113.2 173 113.6 181.5 114 189.8 114.5 198 114.9 205.8 115.3 213.4 115.7 220.5 116.1 227.2 116.4 233.4 116.5 239.1 116.6 244.2 116.6 248.6 116.4 252.4 116.1 255.6 115.7 258 115.1 M68.5 118.5 66.8 119.1 65.8 119.6 65.6 120 66.1 120.3 67.3 120.6 69.3 120.7 72 120.8 75.3 120.8 79.4 120.8 84 120.8 89.1 120.7 94.8 120.7 101.1 120.8 107.9 120.8 115.1 121 122.4 121 129.6 120.9 137.3 121 146.1 121.5 155.2 122 164 122.5 172.5 122.9 181 123.3 189.4 123.7 197.6 124.2 205.5 124.6 213.1 125.1 220.2 125.4 226.9 125.7 233.1 125.9 238.7 126 243.8 125.9 248.2 125.8 252 125.5 255.1 125.1 257.5 124.5 M68.9 126.5 67.2 127.1 66.2 127.6 66 128 66.5 128.4 67.7 128.6 69.7 128.7 72.3 128.8 75.7 128.8 79.6 128.7 84.2 128.6 89.2 128.5 94.7 128.6 100.8 128.7 107.6 128.9 114.8 129.2 122.1 129.2 129.1 129 136.6 129 145.5 129.6 154.8 130.3 163.6 130.7 172 131 180.4 131.3 188.9 131.6 197.2 132 205.2 132.4 212.8 132.9 219.9 133.4 226.6 133.7 232.7 133.9 238.4 134 243.4 134 247.8 133.8 251.6 133.5 254.7 133.1 257.1 132.5 M69.3 134 67.6 134.6 66.7 135.1 66.4 135.5 67 135.9 68.2 136.1 70.1 136.2 72.8 136.2 76.1 136.2 80.1 136 84.7 135.8 89.7 135.8 95.3 136 101.5 136.5 108.2 137 115.2 137.6 122.2 137.6 128.7 137 136.1 136.5 145 137.5 154.7 138.6 163.7 139.1 172.2 139.1 180.7 139 189 139 197.2 139.2 205.1 139.6 212.6 140.2 219.7 140.7 226.3 141.2 232.4 141.4 238 141.5 243 141.5 247.4 141.3 251.2 141 254.3 140.6 256.7 140 M69.7 140.6 68.1 141.2 67.1 141.7 66.9 142.1 67.4 142.4 68.6 142.6 70.6 142.7 73.3 142.7 76.7 142.5 80.8 142.2 85.5 141.9 91 142.1 97 142.7 103.3 143.7 109.9 144.9 116.5 145.8 122.8 145.7 128.7 144.5 135.7 143.4 144.9 145 155.1 146.7 164.8 147.3 173.7 146.9 182.1 146.3 190.2 145.7 198 145.5 205.4 145.8 212.6 146.4 219.5 147.1 226 147.6 232.1 147.9 237.7 148.1 242.6 148 247 147.9 250.8 147.6 253.9 147.2 256.2 146.6 M70.1 146 68.4 146.5 67.5 147 67.2 147.4 67.8 147.8 69 148 71 148 73.7 147.9 77.1 147.6 81.3 147.1 86.3 146.8 92.1 147.1 98.4 148.2 105 149.7 111.4 151.5 117.6 152.8 123.3 152.6 128.7 150.8 135.5 149.1 144.9 151.3 155.6 153.6 165.7 154.3 175 153.5 183.5 152.3 191.3 151.2 198.7 150.6 205.8 150.6 212.7 151.3 219.4 152.2 225.9 152.8 231.9 153.2 237.4 153.4 242.4 153.4 246.7 153.2 250.4 152.9 253.5 152.5 255.9 152 M70.4 151.7 68.8 152.3 67.8 152.8 67.6 153.2 68.1 153.5 69.4 153.7 71.3 153.7 74 153.4 77.4 152.9 81.6 152.2 86.6 151.7 92.4 152.2 98.8 153.7 105.4 155.8 111.8 158.1 117.9 159.9 123.5 159.7 128.7 157.4 135.2 155.2 144.8 157.9 155.6 160.7 165.8 161.4 175.1 160.1 183.6 158.3 191.3 156.7 198.6 155.6 205.6 155.6 212.5 156.4 219.2 157.5 225.6 158.4 231.6 158.9 237.1 159.1 242 159.1 246.4 159 250.1 158.7 253.1 158.3 255.5 157.7 M70.8 158 69.2 158.6 68.2 159.1 68 159.5 68.5 159.7 69.7 159.9 71.6 159.8 74.3 159.4 77.5 158.6 81.5 157.5 86.2 156.8 91.5 157.3 97.5 159.1 103.9 161.6 110.6 164.3 117.1 166.4 123 166.3 128.4 163.9 135 161.6 144.4 164.5 155 167.3 164.7 167.9 173.6 166.3 181.8 164.1 189.6 162.1 197.2 160.7 204.6 160.7 211.8 161.8 218.6 163.2 225.1 164.3 231.2 165 236.7 165.3 241.6 165.4 245.9 165.3 249.6 165 252.7 164.6 255 164 M71.5 165.4 69.9 165.9 68.9 166.4 68.7 166.8 69.2 167.1 70.3 167.1 72.2 167 74.7 166.4 77.8 165.2 81.5 163.8 85.7 162.8 90.6 163.3 96.1 165.4 102.3 168 109.1 170.6 116.1 172.5 122.4 172.5 128 170.5 134.7 168.6 143.9 171 154.1 173.5 163.4 174 171.6 172.6 179.6 170.5 187.5 168.4 195.4 166.8 203.2 166.7 210.7 168 217.8 169.8 224.4 171.3 230.5 172.2 236 172.6 240.9 172.7 245.2 172.6 248.9 172.3 251.9 171.9 254.3 171.4 M72.2 173.4 70.6 174 69.6 174.4 69.4 174.8 69.9 175 71 175.1 72.8 174.8 75.3 174 78.3 172.6 81.8 170.9 85.8 169.9 90.4 170.5 95.7 172.7 101.9 175.1 108.7 177.1 115.7 178.4 121.9 178.3 127.5 177 134.2 175.8 143.3 177.5 153.4 179.3 162.6 179.9 170.7 179.2 178.5 177.7 186.3 175.7 194.3 174 202.3 173.7 209.9 175.1 217.1 177.2 223.7 178.9 229.8 180 235.3 180.5 240.2 180.7 244.5 180.6 248.1 180.3 251.1 179.9 253.4 179.4 M73.7 181.4 72.1 182 71.1 182.4 70.9 182.8 71.4 183 72.5 182.9 74.3 182.6 76.6 181.6 79.6 180.2 83 178.6 87 177.8 91.5 178.7 96.8 180.8 102.8 182.9 109.5 184.2 116.1 184.8 122 184.6 127.3 183.8 133.8 183.2 142.8 184.3 152.9 185.6 162.2 186.4 170.4 186.3 178.1 185.4 185.8 183.8 193.7 182.1 201.4 181.7 208.9 182.8 216 184.8 222.5 186.6 228.5 187.8 233.9 188.4 238.7 188.6 242.9 188.6 246.5 188.3 249.5 187.9 251.8 187.4 M75.5 188 74 188.6 73.1 189.1 72.8 189.4 73.3 189.6 74.4 189.5 76.1 189 78.4 188.1 81.3 186.8 84.8 185.5 88.7 185.2 93.2 186.2 98.4 188.1 104.3 189.8 110.7 190.7 117 190.9 122.6 190.7 127.8 190.1 134.2 189.9 143 190.6 152.9 191.7 162.1 192.5 170.3 192.7 177.9 192.3 185.5 191.1 193.1 189.7 200.6 189 207.9 189.7 214.7 191.4 221.1 193 226.9 194.2 232.2 194.9 236.9 195.2 241.1 195.2 244.6 195 247.5 194.6 249.7 194 M77.3 194.3 75.7 194.9 74.8 195.3 74.6 195.6 75.1 195.8 76.1 195.7 77.9 195.3 80.2 194.4 83 193.4 86.5 192.5 90.4 192.5 95 193.6 100.1 195.2 105.9 196.4 112 197 118.1 197.1 123.6 196.9 128.9 196.5 135.4 196.4 143.8 197 153.2 197.9 162.2 198.7 170.3 199 177.9 198.9 185.3 198.2 192.7 197 200 196.4 207 196.7 213.6 198 219.8 199.4 225.5 200.5 230.6 201.1 235.2 201.4 239.3 201.4 242.7 201.2 245.5 200.8 247.7 200.3 M79.1 201.2 77.6 201.8 76.8 202.2 76.6 202.5 77 202.7 78.1 202.6 79.8 202.3 82.1 201.7 84.9 201 88.3 200.6 92.3 200.8 96.8 201.8 101.8 202.9 107.4 203.7 113.2 204.1 119.2 204.2 124.9 204 130.5 203.8 137.1 203.9 145 204.4 153.7 205.1 162.2 205.7 170.1 206.2 177.7 206.3 185 205.9 192.2 205.2 199.2 204.7 206 204.8 212.4 205.6 218.3 206.6 223.8 207.5 228.8 208.1 233.3 208.3 237.3 208.3 240.6 208.1 243.4 207.8 245.5 207.2 M80.9 208.1 79.5 208.6 78.6 209.1 78.4 209.4 78.8 209.6 79.9 209.6 81.6 209.4 83.8 209.1 86.6 208.7 90 208.5 93.9 208.9 98.3 209.6 103.2 210.3 108.5 210.8 114.1 211 119.8 211 125.6 211 131.5 210.9 138.1 211 145.7 211.4 153.8 212 161.9 212.6 169.6 213.1 177.1 213.3 184.4 213.3 191.5 213 198.3 212.7 204.9 212.8 211.1 213.3 216.9 214 222.2 214.6 227.1 215 231.5 215.2 235.3 215.2 238.6 215 241.3 214.6 243.4 214.1 M82.5 214.2 81.1 214.8 80.3 215.2 80.1 215.6 80.5 215.8 81.5 215.9 83.1 215.9 85.3 215.7 88.1 215.6 91.4 215.6 95.2 215.9 99.5 216.4 104.1 216.8 109.1 217.1 114.4 217.1 120 217.1 125.6 217 131.5 217 138.1 217.2 145.4 217.5 153.2 218.1 161.1 218.7 168.8 219.2 176.3 219.6 183.6 219.8 190.6 219.8 197.3 219.7 203.8 219.8 209.8 220.2 215.5 220.6 220.7 221.1 225.5 221.3 229.8 221.5 233.5 221.4 236.7 221.2 239.4 220.8 241.4 220.2 M84 220.2 82.6 220.7 81.8 221.2 81.6 221.6 82 221.8 83 222 84.6 222 86.8 222 89.5 222 92.7 222.1 96.3 222.3 100.4 222.6 104.9 222.9 109.6 223 114.7 222.9 119.9 222.9 125.4 222.8 131.2 222.8 137.6 222.9 144.8 223.3 152.4 223.8 160.2 224.4 167.9 225 175.4 225.5 182.6 225.9 189.6 226.1 196.3 226.2 202.6 226.3 208.6 226.6 214.2 226.9 219.3 227.2 224 227.4 228.2 227.5 231.8 227.3 235 227.1 237.5 226.7 239.5 226.2 M85.5 225.8 84.1 226.4 83.3 226.9 83.1 227.2 83.5 227.5 84.5 227.8 86 227.9 88.1 228 90.7 228 93.8 228.1 97.4 228.3 101.3 228.5 105.6 228.6 110.2 228.6 115.1 228.5 120.2 228.5 125.6 228.4 131.4 228.4 137.7 228.6 144.6 228.9 152 229.4 159.6 230 167.2 230.6 174.6 231.1 181.8 231.6 188.7 231.9 195.3 232.2 201.5 232.4 207.4 232.6 212.9 232.9 217.9 233.1 222.5 233.2 226.6 233.2 230.2 233 233.3 232.8 235.8 232.4 237.8 231.8 M87.9 231.5 86.5 232 85.8 232.5 85.6 232.9 85.9 233.2 86.9 233.5 88.3 233.7 90.4 233.8 92.9 234 95.8 234.1 99.2 234.2 103 234.3 107.1 234.3 111.6 234.3 116.3 234.3 121.3 234.2 126.6 234.2 132.3 234.2 138.5 234.4 145.1 234.8 152.2 235.2 159.4 235.8 166.6 236.3 173.8 236.8 180.7 237.3 187.4 237.7 193.8 238.1 199.9 238.3 205.6 238.6 210.9 238.7 215.8 238.9 220.3 238.9 224.3 238.9 227.7 238.7 230.7 238.4 233.2 238 235 237.5 M91.7 239.7 90.4 240.3 89.7 240.7 89.5 241.2 89.8 241.5 90.7 241.8 92.1 242.1 93.9 242.2 96.2 242.4 99 242.5 102.1 242.6 105.7 242.6 109.5 242.6 113.7 242.6 118.2 242.6 123 242.6 128.1 242.6 133.5 242.7 139.4 242.9 145.7 243.2 152.2 243.6 159 244.1 165.8 244.6 172.5 245.1 179.1 245.6 185.5 246.1 191.6 246.4 197.4 246.8 202.8 247 207.9 247.2 212.6 247.2 216.8 247.3 220.6 247.2 223.9 247 226.7 246.7 229 246.2 230.8 245.7 M95.5 247.9 94.4 248.5 93.7 249 93.5 249.4 93.8 249.8 94.5 250.1 95.8 250.3 97.5 250.5 99.6 250.7 102.2 250.8 105.1 250.9 108.3 250.9 111.9 250.9 115.7 250.9 119.9 250.9 124.4 250.9 129.2 250.9 134.4 251 139.9 251.2 145.8 251.5 152 251.9 158.3 252.4 164.7 252.9 171.1 253.4 177.4 253.9 183.5 254.4 189.3 254.7 194.9 255.1 200.1 255.3 204.9 255.5 209.3 255.5 213.3 255.5 216.9 255.4 220.1 255.2 222.8 254.9 224.9 254.4 226.6 253.9 M103.7 256 102.7 256.5 102.1 257 101.9 257.5 102.1 257.9 102.7 258.2 103.8 258.5 105.2 258.7 106.9 258.9 109.1 259.1 111.5 259.2 114.3 259.2 117.3 259.3 120.7 259.3 124.3 259.3 128.2 259.4 132.4 259.4 136.9 259.6 141.8 259.8 146.9 260.1 152.2 260.5 157.7 260.9 163.3 261.4 168.9 261.8 174.4 262.3 179.7 262.7 184.9 263 189.8 263.3 194.4 263.5 198.6 263.7 202.6 263.7 206.1 263.6 209.3 263.5 212.1 263.3 214.4 262.9 216.4 262.5 217.8 262 M110.8 262.8 109.9 263.4 109.4 263.9 109.2 264.3 109.4 264.7 109.9 265.1 110.7 265.4 111.9 265.7 113.4 265.9 115.2 266.1 117.3 266.2 119.7 266.3 122.3 266.4 125.2 266.5 128.4 266.6 131.9 266.7 135.6 266.8 139.5 267 143.7 267.2 148.2 267.5 152.8 267.9 157.5 268.2 162.3 268.6 167.1 269 171.9 269.4 176.6 269.8 181.1 270.1 185.3 270.3 189.4 270.5 193.1 270.6 196.6 270.6 199.7 270.5 202.5 270.4 205 270.1 207 269.8 208.7 269.3 210 268.8 M117.7 269.4 116.9 269.9 116.4 270.4 116.2 270.9 116.4 271.3 116.8 271.7 117.5 272.1 118.5 272.4 119.8 272.6 121.3 272.9 123.1 273.1 125.1 273.2 127.4 273.4 129.9 273.5 132.7 273.7 135.7 273.8 138.9 274 142.3 274.2 145.9 274.5 149.7 274.7 153.6 275 157.6 275.4 161.7 275.7 165.8 276.1 169.8 276.4 173.7 276.7 177.6 276.9 181.2 277.1 184.7 277.2 187.9 277.3 190.9 277.3 193.6 277.2 196 277 198.1 276.7 199.9 276.3 201.3 275.9 202.4 275.4 M126 274.6 125.4 275.1 125 275.6 124.9 276.1 124.9 276.6 125.3 277 125.8 277.4 126.6 277.7 127.6 278.1 128.9 278.4 130.3 278.6 132 278.9 133.8 279.1 135.9 279.3 138.1 279.6 140.5 279.8 143.1 280 145.8 280.2 148.6 280.5 151.6 280.8 154.7 281 157.8 281.3 161 281.6 164.1 281.9 167.3 282.1 170.3 282.3 173.3 282.5 176.2 282.6 178.9 282.7 181.4 282.7 183.8 282.6 185.9 282.4 187.8 282.2 189.5 281.9 190.9 281.6 192.1 281.1 192.9 280.6 M134.8 279.2 134.3 279.7 134.1 280.2 134 280.7 134 281.2 134.3 281.6 134.7 282.1 135.3 282.5 136 282.9 137 283.2 138 283.6 139.3 283.9 140.6 284.2 142.2 284.5 143.8 284.8 145.6 285.1 147.5 285.4 149.4 285.7 151.5 285.9 153.6 286.2 155.8 286.4 158.1 286.7 160.3 286.9 162.6 287.1 164.8 287.2 166.9 287.4 169.1 287.4 171.1 287.5 173 287.5 174.8 287.4 176.5 287.3 178 287.1 179.4 286.8 180.6 286.5 181.6 286.1 182.4 285.7 183 285.2 M149.4 283.7 149.2 284.2 149.1 284.8 149.1 285.3 149.1 285.8 149.2 286.3 149.4 286.8 149.6 287.4 149.9 287.9 150.3 288.3 150.7 288.8 151.2 289.3 151.8 289.7 152.4 290.1 153 290.5 153.7 290.9 154.4 291.2 155.1 291.5 155.9 291.8 156.7 292 157.5 292.2 158.3 292.4 159.1 292.6 159.9 292.7 160.7 292.7 161.5 292.7 162.3 292.7 163 292.6 163.7 292.5 164.3 292.3 164.9 292 165.5 291.8 166 291.4 166.4 291.1 166.8 290.7 167.1 290.2 167.3 289.7 M156.8 285.6 156.8 286.1 156.8 286.7 156.8 287.2 156.8 287.8 156.8 288.3 156.8 288.9 156.9 289.4 156.9 290 157 290.5 157.1 291.1 157.2 291.6 157.3 292.1 157.4 292.5 157.5 292.9 157.6 293.3 157.7 293.7 157.9 294 158 294.3 158.1 294.5 158.3 294.7 158.4 294.9 158.6 295 158.7 295 158.9 295.1 159 295 159.1 294.9 159.2 294.8 159.4 294.6 159.5 294.4 159.6 294.1 159.7 293.8 159.8 293.4 159.8 293 159.9 292.6 160 292.1 160 291.6" opacity=".65" stroke-width=".85"/>
+      <path d="M155.7 18.8 124.8 22.7 112.8 27.4 100.4 33 92.2 39.4 83.7 47.5 78.2 56.9 72.8 66.2 70 77 67.3 87.7 67.5 98.4 68 109.1 68.5 118.5 68.9 126.5 69.3 134 69.7 140.6 70.1 146 70.4 151.7 70.8 158 71.5 165.4 72.2 173.4 73.7 181.4 75.5 188 77.3 194.3 79.1 201.2 80.9 208.1 82.5 214.2 84 220.2 85.5 225.8 87.9 231.5 91.7 239.7 95.5 247.9 103.7 256 110.8 262.8 117.7 269.4 126 274.6 134.8 279.2 149.4 283.7 156.8 285.6 M155.5 20.1 123.7 23.9 111.4 28.6 98.7 34.2 90.2 40.6 81.4 48.6 75.8 58 70.2 67.3 67.4 78 64.6 88.8 64.8 99.5 65.3 110.2 65.8 119.6 66.2 127.6 66.7 135.1 67.1 141.7 67.5 147 67.8 152.8 68.2 159.1 68.9 166.4 69.6 174.4 71.1 182.4 73.1 189.1 74.8 195.3 76.8 202.2 78.6 209.1 80.3 215.2 81.8 221.2 83.3 226.9 85.8 232.5 89.7 240.7 93.7 249 102.1 257 109.4 263.9 116.4 270.4 125 275.6 134.1 280.2 149.1 284.8 156.8 286.7 M155.5 21.4 123.8 25 111.5 29.6 98.9 35.1 90.4 41.5 81.7 49.4 76.1 58.8 70.5 68.1 67.7 78.8 64.9 89.5 65.1 100.2 65.6 110.9 66.1 120.3 66.5 128.4 67 135.9 67.4 142.4 67.8 147.8 68.1 153.5 68.5 159.7 69.2 167.1 69.9 175 71.4 183 73.3 189.6 75.1 195.8 77 202.7 78.8 209.6 80.5 215.8 82 221.8 83.5 227.5 85.9 233.2 89.8 241.5 93.8 249.8 102.1 257.9 109.4 264.7 116.4 271.3 124.9 276.6 134 281.2 149.1 285.8 156.8 287.8 M155.8 22.7 125.1 26 113.3 30.4 101 35.8 92.8 42.1 84.4 50 79 59.3 73.6 68.5 70.9 79.2 68.2 89.9 68.3 100.6 68.8 111.3 69.3 120.7 69.7 128.7 70.1 136.2 70.6 142.7 71 148 71.3 153.7 71.6 159.8 72.2 167 72.8 174.8 74.3 182.6 76.1 189 77.9 195.3 79.8 202.3 81.6 209.4 83.1 215.9 84.6 222 86 227.9 88.3 233.7 92.1 242.1 95.8 250.3 103.8 258.5 110.7 265.4 117.5 272.1 125.8 277.4 134.7 282.1 149.4 286.8 156.8 288.9 M156.2 23.9 127.6 26.8 116.5 31.2 105 36.4 97.3 42.6 89.5 50.4 84.4 59.6 79.4 68.8 76.9 79.4 74.3 90 74.5 100.8 74.9 111.5 75.3 120.8 75.7 128.8 76.1 136.2 76.7 142.5 77.1 147.6 77.4 152.9 77.5 158.6 77.8 165.2 78.3 172.6 79.6 180.2 81.3 186.8 83 193.4 84.9 201 86.6 208.7 88.1 215.6 89.5 222 90.7 228 92.9 234 96.2 242.4 99.6 250.7 106.9 258.9 113.4 265.9 119.8 272.6 127.6 278.1 136 282.9 149.9 287.9 156.9 290 M156.9 25.1 131.1 27.6 121.1 31.8 110.8 36.8 103.9 42.9 96.8 50.6 92.3 59.7 87.7 68.9 85.5 79.5 83.2 90.1 83.3 100.8 83.7 111.5 84 120.8 84.2 128.6 84.7 135.8 85.5 141.9 86.3 146.8 86.6 151.7 86.2 156.8 85.7 162.8 85.8 169.9 87 177.8 88.7 185.2 90.4 192.5 92.3 200.8 93.9 208.9 95.2 215.9 96.3 222.3 97.4 228.3 99.2 234.2 102.1 242.6 105.1 250.9 111.5 259.2 117.3 266.2 123.1 273.1 130.3 278.6 138 283.6 150.7 288.8 157.1 291.1 M157.8 26.1 135.6 28.3 127 32.3 118.2 37.2 112.2 43.2 106.2 50.8 102.3 59.8 98.3 68.9 96.4 79.5 94.5 90 94.5 100.8 94.8 111.5 94.8 120.7 94.7 128.6 95.3 136 97 142.7 98.4 148.2 98.8 153.7 97.5 159.1 96.1 165.4 95.7 172.7 96.8 180.8 98.4 188.1 100.1 195.2 101.8 202.9 103.2 210.3 104.1 216.8 104.9 222.9 105.6 228.6 107.1 234.3 109.5 242.6 111.9 250.9 117.3 259.3 122.3 266.4 127.4 273.4 133.8 279.1 140.6 284.2 151.8 289.7 157.3 292.1 M158.8 27.1 141 28.9 134 32.8 126.9 37.6 122.1 43.5 117.2 51 114.1 60 110.9 69 109.4 79.5 107.8 90.1 107.9 100.8 108 111.5 107.9 120.8 107.6 128.9 108.2 137 109.9 144.9 111.4 151.5 111.8 158.1 110.6 164.3 109.1 170.6 108.7 177.1 109.5 184.2 110.7 190.7 112 197 113.2 204.1 114.1 211 114.4 217.1 114.7 222.9 115.1 228.5 116.3 234.3 118.2 242.6 119.9 250.9 124.3 259.3 128.4 266.6 132.7 273.7 138.1 279.6 143.8 284.8 153 290.5 157.5 292.9 M159.9 27.8 147 29.5 141.9 33.3 136.7 38 133.3 43.9 129.7 51.3 127.4 60.3 125.1 69.2 123.9 79.8 122.7 90.3 122.7 101 122.7 111.7 122.4 121 122.1 129.2 122.2 137.6 122.8 145.7 123.3 152.6 123.5 159.7 123 166.3 122.4 172.5 121.9 178.3 122 184.6 122.6 190.7 123.6 196.9 124.9 204 125.6 211 125.6 217 125.4 222.8 125.6 228.4 126.6 234.2 128.1 242.6 129.2 250.9 132.4 259.4 135.6 266.8 138.9 274 143.1 280 147.5 285.4 154.4 291.2 157.7 293.7 M161.2 28.5 153.5 30 150.5 33.8 147.4 38.5 145.3 44.3 143.2 51.7 141.8 60.7 140.4 69.7 139.6 80.2 138.8 90.6 138.5 101.2 138 111.8 137.3 121 136.6 129 136.1 136.5 135.7 143.4 135.5 149.1 135.2 155.2 135 161.6 134.7 168.6 134.2 175.8 133.8 183.2 134.2 189.9 135.4 196.4 137.1 203.9 138.1 211 138.1 217.2 137.6 222.9 137.7 228.6 138.5 234.4 139.4 242.9 139.9 251.2 141.8 259.8 143.7 267.2 145.9 274.5 148.6 280.5 151.5 285.9 155.9 291.8 158 294.3 M162.5 28.9 160.2 30.5 159.4 34.3 158.5 39.1 157.9 44.9 157.2 52.3 156.8 61.3 156.4 70.3 156.2 80.8 156 91.3 155.9 102 155.6 112.7 155.2 122 154.8 130.3 154.7 138.6 155.1 146.7 155.6 153.6 155.6 160.7 155 167.3 154.1 173.5 153.4 179.3 152.9 185.6 152.9 191.7 153.2 197.9 153.7 205.1 153.8 212 153.2 218.1 152.4 223.8 152 229.4 152.2 235.2 152.2 243.6 152 251.9 152.2 260.5 152.8 267.9 153.6 275 154.7 281 155.8 286.4 157.5 292.2 158.3 294.7 M163.8 29.1 167.1 31 168.4 34.8 169.7 39.7 170.6 45.5 171.5 53 172.1 62 172.7 71.1 173 81.6 173.2 92.1 173.2 102.9 173 113.6 172.5 122.9 172 131 172.2 139.1 173.7 146.9 175 153.5 175.1 160.1 173.6 166.3 171.6 172.6 170.7 179.2 170.4 186.3 170.3 192.7 170.3 199 170.1 206.2 169.6 213.1 168.8 219.2 167.9 225 167.2 230.6 166.6 236.3 165.8 244.6 164.7 252.9 163.3 261.4 162.3 268.6 161.7 275.7 161 281.6 160.3 286.9 159.1 292.6 158.6 295 M165.1 29.1 173.8 31.3 177.2 35.3 180.7 40.2 183.1 46.2 185.5 53.8 187 62.8 188.6 71.9 189.4 82.5 190.1 93 190.1 103.8 189.8 114.5 189.4 123.7 188.9 131.6 189 139 190.2 145.7 191.3 151.2 191.3 156.7 189.6 162.1 187.5 168.4 186.3 175.7 185.8 183.8 185.5 191.1 185.3 198.2 185 205.9 184.4 213.3 183.6 219.8 182.6 225.9 181.8 231.6 180.7 237.3 179.1 245.6 177.4 253.9 174.4 262.3 171.9 269.4 169.8 276.4 167.3 282.1 164.8 287.2 160.7 292.7 158.9 295.1 M166.3 28.9 180.2 31.5 185.7 35.6 191.2 40.7 195 46.8 198.8 54.4 201.3 63.6 203.7 72.7 204.9 83.3 206.2 93.9 206.1 104.6 205.8 115.3 205.5 124.6 205.2 132.4 205.1 139.6 205.4 145.8 205.8 150.6 205.6 155.6 204.6 160.7 203.2 166.7 202.3 173.7 201.4 181.7 200.6 189 200 196.4 199.2 204.7 198.3 212.7 197.3 219.7 196.3 226.2 195.3 232.2 193.8 238.1 191.6 246.4 189.3 254.7 184.9 263 181.1 270.1 177.6 276.9 173.3 282.5 169.1 287.4 162.3 292.7 159.1 294.9 M167.4 28.5 186.1 31.4 193.4 35.8 200.9 41 205.9 47.2 211 54.9 214.3 64.2 217.6 73.4 219.3 84 220.9 94.6 220.8 105.4 220.5 116.1 220.2 125.4 219.9 133.4 219.7 140.7 219.5 147.1 219.4 152.2 219.2 157.5 218.6 163.2 217.8 169.8 217.1 177.2 216 184.8 214.7 191.4 213.6 198 212.4 205.6 211.1 213.3 209.8 220.2 208.6 226.6 207.4 232.6 205.6 238.6 202.8 247 200.1 255.3 194.4 263.5 189.4 270.5 184.7 277.2 178.9 282.7 173 287.5 163.7 292.5 159.4 294.6 M168.4 27.9 191.3 31.2 200.2 35.6 209.4 41 215.5 47.3 221.8 55.2 225.8 64.5 229.9 73.7 231.9 84.4 233.9 95.1 233.8 105.8 233.4 116.5 233.1 125.9 232.7 133.9 232.4 141.4 232.1 147.9 231.9 153.2 231.6 158.9 231.2 165 230.5 172.2 229.8 180 228.5 187.8 226.9 194.2 225.5 200.5 223.8 207.5 222.2 214.6 220.7 221.1 219.3 227.2 217.9 233.1 215.8 238.9 212.6 247.2 209.3 255.5 202.6 263.7 196.6 270.6 190.9 277.3 183.8 282.6 176.5 287.3 164.9 292 159.6 294.1 M169.2 27 195.6 30.6 205.9 35.2 216.4 40.7 223.5 47.1 230.8 55.1 235.4 64.4 240.1 73.7 242.4 84.4 244.7 95.1 244.6 105.8 244.2 116.6 243.8 125.9 243.4 134 243 141.5 242.6 148 242.4 153.4 242 159.1 241.6 165.4 240.9 172.7 240.2 180.7 238.7 188.6 236.9 195.2 235.2 201.4 233.3 208.3 231.5 215.2 229.8 221.5 228.2 227.5 226.6 233.2 224.3 238.9 220.6 247.2 216.9 255.4 209.3 263.5 202.5 270.4 196 277 187.8 282.2 179.4 286.8 166 291.4 159.8 293.4 M169.9 26 199 29.8 210.3 34.5 221.9 40.1 229.7 46.5 237.7 54.5 242.8 63.9 248 73.2 250.5 84 253.1 94.7 252.9 105.4 252.4 116.1 252 125.5 251.6 133.5 251.2 141 250.8 147.6 250.4 152.9 250.1 158.7 249.6 165 248.9 172.3 248.1 180.3 246.5 188.3 244.6 195 242.7 201.2 240.6 208.1 238.6 215 236.7 221.2 235 227.1 233.3 232.8 230.7 238.4 226.7 246.7 222.8 254.9 214.4 262.9 207 269.8 199.9 276.3 190.9 281.6 181.6 286.1 166.8 290.7 159.9 292.6 M170.3 24.8 201.2 28.7 213.2 33.4 225.6 39 233.8 45.4 242.3 53.5 247.8 62.9 253.2 72.2 256 83 258.7 93.7 258.5 104.4 258 115.1 257.5 124.5 257.1 132.5 256.7 140 256.2 146.6 255.9 152 255.5 157.7 255 164 254.3 171.4 253.4 179.4 251.8 187.4 249.7 194 247.7 200.3 245.5 207.2 243.4 214.1 241.4 220.2 239.5 226.2 237.8 231.8 235 237.5 230.8 245.7 226.6 253.9 217.8 262 210 268.8 202.4 275.4 192.9 280.6 183 285.2 167.3 289.7 160 291.6" opacity=".69" stroke-width=".82"/>
+      <path d="M98.7 34.2h.01 M70.2 67.3h.01 M65.3 110.2h.01 M67.1 141.7h.01 M68.9 166.4h.01 M74.8 195.3h.01 M81.8 221.2h.01 M93.7 249h.01 M125 275.6h.01 M101 35.8h.01 M73.6 68.5h.01 M68.8 111.3h.01 M70.6 142.7h.01 M72.2 167h.01 M77.9 195.3h.01 M84.6 222h.01 M95.8 250.3h.01 M125.8 277.4h.01 M110.8 36.8h.01 M87.7 68.9h.01 M83.7 111.5h.01 M85.5 141.9h.01 M85.7 162.8h.01 M90.4 192.5h.01 M96.3 222.3h.01 M105.1 250.9h.01 M130.3 278.6h.01 M126.9 37.6h.01 M110.9 69h.01 M108 111.5h.01 M109.9 144.9h.01 M109.1 170.6h.01 M112 197h.01 M114.7 222.9h.01 M119.9 250.9h.01 M138.1 279.6h.01 M147.4 38.5h.01 M140.4 69.7h.01 M138 111.8h.01 M135.7 143.4h.01 M134.7 168.6h.01 M135.4 196.4h.01 M137.6 222.9h.01 M139.9 251.2h.01 M148.6 280.5h.01 M169.7 39.7h.01 M172.7 71.1h.01 M173 113.6h.01 M173.7 146.9h.01 M171.6 172.6h.01 M170.3 199h.01 M167.9 225h.01 M164.7 252.9h.01 M161 281.6h.01 M191.2 40.7h.01 M203.7 72.7h.01 M205.8 115.3h.01 M205.4 145.8h.01 M203.2 166.7h.01 M200 196.4h.01 M196.3 226.2h.01 M189.3 254.7h.01 M173.3 282.5h.01 M209.4 41h.01 M229.9 73.7h.01 M233.4 116.5h.01 M232.1 147.9h.01 M230.5 172.2h.01 M225.5 200.5h.01 M219.3 227.2h.01 M209.3 255.5h.01 M183.8 282.6h.01 M221.9 40.1h.01 M248 73.2h.01 M252.4 116.1h.01 M250.8 147.6h.01 M248.9 172.3h.01 M242.7 201.2h.01 M235 227.1h.01 M222.8 254.9h.01 M190.9 281.6h.01" stroke="#ceffeb" opacity=".78" stroke-width="2.7"/>
+    </g>
+    <g id="ov-electrode" stroke="#ffd21a"><rect x="-17" y="-13" width="34" height="26" rx="3" fill="#eebd29" fill-opacity=".25" stroke-dasharray="3 3" stroke-width="1.6"/><circle r="3" fill="#ffd21a"/></g>
+  </defs>
+  <path fill="url(#ov-cast)" d="M0 0h620v316H0Z"/>
+  <path fill="url(#ov-grid)" opacity=".43" d="M0 0h620v316H0Z"/>
+  <g class="ov-mask"><use href="#ov-face"/>
+    <g class="ov-double" opacity=".48" transform="translate(18 -5)"><use href="#ov-face"/></g>
+  </g>
+  <g stroke="#7eb6b8" stroke-width="2.7"><path d="M38 72V29h46m192 43V29h-46M38 244v43h46m192-43v43h-46"/></g>
+  <g class="ov-samples">
+    <g stroke="#ffd21a" stroke-width="1.8" opacity=".81"><path d="M158 93h95l44 44h22"/><path d="M210 191h52l33-33h24"/><path d="M75 187H55v29l34 34h148l58-71h24" stroke-dasharray="3 4" opacity=".85"/></g>
+    <use href="#ov-electrode" x="141" y="93"/><use href="#ov-electrode" x="92" y="187"/><use href="#ov-electrode" x="193" y="191"/>
+  </g>
+  <g stroke="#647d8c"><rect x="319" y="77" width="278" height="162" rx="9" fill="#0d1922"/><path d="M330 163h256m-256-34h256m-256 70h256M359 105v108m49-108v108m50-108v108m50-108v108m50-108v108" opacity=".45"/><path d="M339 93h19m-19 129h19M568 93h9m-9 129h9" stroke-width="2"/></g>
+  <g stroke="url(#ov-line)" stroke-width="3.6">
+    <path class="ov-wave" transform="translate(-4 0) scale(.986 1)" d="M343 165q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1"/>
+    <path class="ov-shift" d="M335 148l10-7 4-16 17 50 8-12 9 4 13-8 11-44 13 75 12-4 13-51 8 12 6-35 13 60 7-9 5 44 17-48 8 10 4-44 14 75 10-9 6-38 8 19 11 5 10-27 10 14"/>
+    <path class="ov-drop" d="M335 157l12 2 11-2 10-5 7 9 8-4 13 1 8-8 9 10 7-4 10 1 11 5 8-7 6 3 13-3 8 6 8-5 8-2 11 3 10-6 8 9 10-4 16 1 10-5 7 5 10 1 9-4 8 6"/>
+  </g>
+  <g stroke="#688a9f" stroke-width="1.5" opacity=".86"><path d="M355 0v18l25 25h123l20 20h65M372 0v13l20 20h163l31-31M582 315v-20l-21-21H392l-23 23H265M599 315v-24l-27-27H364l-22 22h-28"/><circle cx="591" cy="63" r="3"/><circle cx="311" cy="286" r="3"/><circle cx="262" cy="297" r="3"/></g>
+</svg>
+          <div class="ov-result">
+            <p id="ov-clear-result"><strong>Signal detected.</strong> The app could show a pulse estimate with a quality indicator.</p>
+            <p id="ov-motion-result"><strong>Movement detected.</strong> The app could pause the check and offer another try.</p>
+            <p id="ov-light-result"><strong>Weak signal.</strong> The app could withhold the estimate and let the user skip the check.</p>
+          </div>
+        </div>
+      </fieldset>
+    </figure>
+  </div>
+  <section id="capture" tabindex="-1" class="ov-state" aria-labelledby="ov-built">
+    <div class="ov-section-title">
+      <p class="ov-marker"><span aria-hidden="true">01</span> Webcam results</p>
+      <h2 id="ov-built">What can OpenVitals capture today?</h2>
+      <p>Pulse rate is the only reading the Mac prototype has returned live so far, and it appears intermittently. It also estimated breathing rate during replay. Neither estimate has been verified against a reference device.</p>
+      <p>The SDK uses remote photoplethysmography (rPPG). It looks for a rhythm in the light reflected from the skin. If movement or a change in lighting disrupts the signal, the SDK can withhold a reading.</p>
+      <a class="ov-inline" href="/case-studies/openvitals.html#engineering">Read the SDK case study <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+    </div>
+    <div class="ov-detail">
+      <h3>Four outputs in the Mac prototype</h3>
+      <dl class="ov-plan ov-readings">
+        <div><dt>Pulse rate</dt><dd>Intermittent estimates in beats per minute during live webcam tests.</dd></div>
+        <div><dt>Breathing rate</dt><dd>Estimates appeared when replaying one recording. Live performance remains unconfirmed.</dd></div>
+        <div><dt>Pulse variability</dt><dd>The algorithm needs a longer stretch of usable pulse intervals than these tests provided.</dd></div>
+        <div><dt>Stress index</dt><dd>The same data gap prevented a result. This experimental score describes pulse intervals and has no clinical interpretation.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="models" tabindex="-1" class="ov-models" aria-labelledby="ov-ml">
+    <div class="ov-section-title">
+      <p class="ov-marker"><span aria-hidden="true">02</span> Machine learning</p>
+      <h2 id="ov-ml">Where do the ML models fit?</h2>
+      <p>We’re building the SDK around a shared signal processing engine. It estimates pulse from camera data. We integrate pretrained machine learning models separately for face analysis and blood pressure research.</p>
+      <p>The SDK covers <strong>12 research categories</strong>, including oxygen saturation, pulse patterns and derived wellness scores. Some require a profile or separate measurements. A webcam alone cannot supply all 12.</p>
+      <a class="ov-inline" href="/case-studies/openvitals.html#assessments">Explore all 12 research categories <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+    </div>
+    <div class="ov-detail ov-model-card">
+      <h3><span>35</span> <span class="ov-files-heading">pretrained TensorFlow Lite model files</span></h3>
+      <div class="ov-strip" aria-hidden="true"><i></i><i></i><i></i></div>
+      <dl class="ov-files">
+        <div><dt>Blood pressure estimation</dt><dd>15</dd></div>
+        <div><dt>Experimental blood pressure feedback</dt><dd>12</dd></div>
+        <div><dt>Face detection, tracking and analysis</dt><dd>8</dd></div>
+      </dl>
+      <p>The research models run locally. The sensing engine processes frames in memory. The host app controls camera access, storage and export.</p>
+    </div>
+  </section>
+  <section id="funding" tabindex="-1" class="ov-funding" aria-labelledby="ov-investors">
+    <div class="ov-section-title">
+      <p class="ov-marker"><span aria-hidden="true">03</span> For investors</p>
+      <h2 id="ov-investors">What would funding support?</h2>
+      <p>We’re seeking funding to improve pulse consistency on webcams and phones, then compare estimates with a reference monitor in an independent study.</p>
+      <p>Breathing rate and pulse variability would come next, each with its own reference test. Blood pressure and oxygen saturation would need separate studies before anyone could rely on them.</p>
+      <a class="ov-button" href="mailto:usman@ranausman.dev?subject=OpenVitals%20SDK%20funding">Email about funding <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="ov-detail">
+      <h3>Proposed pulse study</h3>
+      <dl class="ov-plan">
+        <div><dt>How often?</dt><dd>Count every attempted check and report how many returned an estimate, how many needed a retry and how many produced no result.</dd></div>
+        <div><dt>How close?</dt><dd>Pair each estimate with an independent reading taken at the same time. Report the size and spread of the errors.</dd></div>
+        <div><dt>For whom?</dt><dd>Compare both availability and error across skin tones, devices, lighting and movement. Flag gaps where there is too little evidence.</dd></div>
+      </dl>
+      <a class="ov-inline" href="/blog/health-ai-model-evaluation.html#coverage">See why missing readings matter <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section id="pilot" tabindex="-1" class="ov-pilot" aria-labelledby="ov-founders">
+    <div class="ov-section-title">
+      <p class="ov-marker"><span aria-hidden="true">04</span> For founders</p>
+      <h2 id="ov-founders">Pilot the SDK in your app.</h2>
+      <p>Bring one wellness use case and the devices your customers use. We can design a small pilot together. The SDK targets iOS, Android, macOS, Windows and Linux.</p>
+      <a class="ov-button ov-secondary" href="mailto:usman@ranausman.dev?subject=OpenVitals%20SDK%20pilot">Email about a pilot <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="ov-detail">
+      <h3>A first pilot could start without patient data</h3>
+      <p>Imagine an optional check-in before a guided breathing session. The SDK reports timing and signal quality alongside a pulse estimate. Simulate three paths in your app. Show a result, offer a retry after movement or let someone start the session without a reading.</p>
+      <p>Before involving participants, agree on when to request camera access, which data the app may keep and what would make the team stop the pilot.</p>
+      <a class="ov-inline" href="/services/healthcare-software-architecture/">Plan a healthcare software pilot <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <aside class="ov-contact" aria-label="OpenVitals contact">
+    <div><strong>Rana Usman</strong><span>Product &amp; SDK architecture</span></div>
+    <div><a href="mailto:usman@ranausman.dev?subject=OpenVitals">usman@ranausman.dev</a><span>Keep patient details and recordings out of email.</span></div>
+  </aside>
+</main>
+<footer class="page note-footer">
+  <p>© 2026 Rana Usman · Lahore, Pakistan</p>
+  <a href="/services/">Services</a>
+  <a href="/resources/">Worksheets</a>
+  <a href="/blog/">Blog</a>
+  <a href="/">Back to portfolio</a>
+  <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause motion</button>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ranausman.dev/openvitals/",
+      "url": "https://ranausman.dev/openvitals/",
+      "name": "OpenVitals SDK · Camera-based pulse sensing for wellness apps",
+      "description": "OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.",
+      "inLanguage": "en",
+      "image": "https://ranausman.dev/assets/social/openvitals-funding.png?v=ru-e8988992db33",
+      "isPartOf": {
+        "@id": "https://ranausman.dev/#website"
+      },
+      "mainEntity": {
+        "@id": "https://ranausman.dev/openvitals/#project"
+      },
+      "breadcrumb": {
+        "@id": "https://ranausman.dev/openvitals/#breadcrumb"
+      },
+      "relatedLink": [
+        "https://ranausman.dev/case-studies/openvitals.html",
+        "https://ranausman.dev/blog/health-ai-model-evaluation.html",
+        "https://ranausman.dev/services/healthcare-software-architecture/"
+      ],
+      "dateModified": "2026-12-30",
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ranausman.dev/#person",
+        "name": "Rana Usman",
+        "url": "https://ranausman.dev/"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://ranausman.dev/openvitals/#project",
+      "url": "https://ranausman.dev/openvitals/",
+      "name": "OpenVitals SDK",
+      "description": "A cross-platform digital health SDK in development for on-device pulse estimation in wellness and research. Physiological accuracy is unverified.",
+      "keywords": [
+        "digital health",
+        "remote photoplethysmography",
+        "machine learning",
+        "rPPG",
+        "camera-based pulse estimation",
+        "wellness app pilot"
+      ],
+      "subjectOf": {
+        "@id": "https://ranausman.dev/case-studies/openvitals.html#case-study"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ranausman.dev/openvitals/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ranausman.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "OpenVitals SDK",
+          "item": "https://ranausman.dev/openvitals/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

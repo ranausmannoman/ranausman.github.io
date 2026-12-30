@@ -379,3 +379,27 @@
  .book-jacket {grid-template-columns:minmax(0,1fr);}
  .contact-intro,.book-authors,.boot-log,.service-tags li {overflow-wrap:anywhere;}
 }
+
+/* The product brief and technical case study serve different readers. */
+.ov-invite {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1.15rem,2.5vw,2.5rem);
+  padding: 1.25rem clamp(1rem,2.4vw,2rem);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: .25rem solid var(--accent);
+  text-decoration: none;
+}
+.ov-invite svg { flex: none; width: 4.35rem; height: auto; color: var(--accent); }
+.ov-invite strong { font-size: clamp(1.12rem,1.55vw,1.45rem); line-height: 1.28; letter-spacing: -.025em; font-weight: 580; }
+.ov-invite .ov-link { margin-inline-start: auto; font-weight: 540; color: var(--accent); }
+.ov-invite:hover { border-color: var(--accent); }
+.ov-invite:hover .ov-link { text-decoration: underline; }
+@media (max-width: 50em) {
+  .ov-invite { flex-direction: column; align-items: start; gap: .55rem; }
+  .ov-invite svg { width: 3.35rem; }
+  .ov-invite .ov-link { margin-inline-start: 0; }
+}
