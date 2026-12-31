@@ -30,10 +30,18 @@
     const delta = total - 12 * old;
     const saving = old - ongoing;
     const month = saving > 0 ? Math.max(1, Math.ceil((move + overlap) / saving)) : null;
+    // Compare with staying for 12 months. Only bills that can end add overlap.
+    const headroom = 12 * saving - move;
+    const retiring = old - kept;
+    const limit = retiring ? Math.min(12, Math.floor(headroom / retiring)) : 12;
+    const allowance = headroom < 0 ? 'Over budget even at 0 months'
+      : retiring === 0 ? 'No bill to retire'
+      : limit + (limit === 1 ? ' month' : ' months');
     const rows = [
       ['Stay for a year', money(old * 12)], ['New running cost per month', money(ongoing)],
       ['Overlap above retained costs', money(overlap)], ['One-time work', money(move)],
       [saving >= 0 ? 'Monthly saving after cutover' : 'Monthly increase after cutover', money(Math.abs(saving))],
+      ['Overlap limit within the old annual budget', allowance],
       ['Break-even', month ? 'Month ' + month.toLocaleString('en-US') : saving === 0 && !overlap && !move ? 'Equal throughout' : 'No ongoing saving']
     ];
     const change = delta ? money(Math.abs(delta)) + (delta > 0 ? ' more' : ' less') + ' than staying for a year.' : 'Both options cost the same in year one.';
@@ -54,7 +62,7 @@
       'Flat monthly costs from first cloud billing. Retained costs are counted once. Excludes financing and taxes.'].join('\n');
   }
   // Fixed, public guide examples. Never read or write a visitor's budget in the URL.
-  const examples = new Map([['guide-one', 1], ['guide-three', 3]]);
+  const examples = new Map([['guide-one', 1], ['guide-two', 2], ['guide-three', 3]]);
   const scenario = get('scenario-status');
   function loadGuide(months) {
     const budget = { old: 4000, cloud: 2800, ops: 0, kept: 0, move: 9600, both: months };

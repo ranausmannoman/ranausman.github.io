@@ -7,14 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>AI integration and architecture · Rana Usman</title>
-  <meta name="description" content="Evaluate an AI integration with a baseline, a small set of hard cases and a human approval step. Plan how the workflow continues when the model is unavailable.">
+  <title>AI integration assessment and architecture · Rana Usman</title>
+  <meta name="description" content="Assess one AI workflow before a pilot. Compare review time with manual work, specify approval rules and test what happens when a suggestion is wrong.">
   <link rel="canonical" href="https://ranausman.dev/services/ai-integration/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="AI integration and architecture">
-  <meta property="og:description" content="Evaluate an AI integration with a baseline, a small set of hard cases and a human approval step. Plan how the workflow continues when the model is unavailable.">
+  <meta property="og:title" content="AI integration assessment and architecture">
+  <meta property="og:description" content="Assess one AI workflow before a pilot. Compare review time with manual work, specify approval rules and test what happens when a suggestion is wrong.">
   <meta property="og:url" content="https://ranausman.dev/services/ai-integration/">
   <meta property="og:image" content="https://ranausman.dev/assets/social/architecture/ai.png?v=ru-376b63fc866d">
   <meta property="og:image:type" content="image/png">
@@ -22,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI integration and architecture · Rana Usman">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI integration and architecture">
-  <meta name="twitter:description" content="Evaluate an AI integration with a baseline, a small set of hard cases and a human approval step. Plan how the workflow continues when the model is unavailable.">
+  <meta name="twitter:title" content="AI integration assessment and architecture">
+  <meta name="twitter:description" content="Assess one AI workflow before a pilot. Compare review time with manual work, specify approval rules and test what happens when a suggestion is wrong.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/architecture/ai.png?v=ru-376b63fc866d">
   <meta name="twitter:image:alt" content="AI integration and architecture · Rana Usman">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -36,10 +36,11 @@
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-98b9f11e6dc5">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
   <link rel="stylesheet" href="/motherboard/architecture.css?v=ru-bdeb63838c30">
+  <link rel="stylesheet" href="/motherboard/review.css?v=ru-39949374574b">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-31dc9dfcd9ea" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
 </head>
 <body class="note-page arch-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -99,8 +100,8 @@
       <div class="note-heading">
         <p class="eyebrow"><i class="register" aria-hidden="true"></i>Rana Usman · Technical Solution Architect</p>
         <h1 id="note-title">AI integration and <em>architecture</em></h1>
-        <p class="standfirst">Start with a task someone already performs. I help define what an AI system may suggest, what a person must approve and how to test the workflow before it can change a customer record.</p>
-        <div class="arch-actions"><a class="primary" href="#enquire">Discuss an AI workflow <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#work-plan">What you get <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div>
+        <p class="standfirst">I’ll assess one task your team already does. We’ll compare manual effort with the time it takes to check an AI draft and decide which actions need human approval.</p>
+        <div class="arch-actions"><a class="primary" href="#enquire">Request an AI assessment <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#sample">See a sample <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div>
       </div>
       <figure class="note-example arch-module">
         <figcaption><small>Example / 05</small>Can a draft change an order?</figcaption>
@@ -151,6 +152,11 @@
             <div><dt>An evaluation set</dt><dd>Ordinary requests, ambiguous instructions and examples where the only acceptable outcome is to ask a person.</dd></div>
             <div><dt>A pilot decision</dt><dd>Compare total review time and corrections with the manual process. Agree on a stop condition before expanding access.</dd></div>
           </dl>
+          <div class="decision-sample" id="sample" tabindex="-1">
+            <span class="arch-index">Sample · AI integration assessment</span>
+            <h3>Keep address changes in draft</h3>
+            <p>Let the assistant extract the address. A person selects the order and confirms the change. Have the application recheck shipment status at save time. In the pilot, count corrected drafts and total review time next to the manual baseline.</p>
+          </div>
         </section>
         <section id="experience" tabindex="-1">
           <h2>Local model integration in OpenVitals</h2>
@@ -164,9 +170,9 @@
           <a href="/blog/verify-ai-generated-code.html">Test an AI-assisted code change <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <section id="enquire" class="arch-call" tabindex="-1">
-          <h2>Discuss an AI workflow</h2>
-          <p>Describe a repetitive task, the decision a person makes today and one mistake your team cannot accept.</p>
-          <div class="arch-actions"><a class="primary" href="mailto:usman@ranausman.dev?subject=AI%20integration%20and%20architecture">Email Rana Usman <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
+          <h2>Request an AI assessment</h2>
+          <p>Describe one repeat task, who checks it and the cost of a wrong suggestion. Please use a made-up example and leave out prompts with customer data.</p>
+          <div class="arch-actions"><a class="primary" href="mailto:usman@ranausman.dev?subject=AI%20integration%20and%20architecture">Email about an AI assessment <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
           <div class="arch-contact"><a id="contact-email" href="mailto:usman@ranausman.dev">usman@ranausman.dev</a>
             <button type="button" class="copy-email" hidden>Copy email</button><span role="status" id="copy-status" class="sr-only"></span></div>
         </section>
@@ -192,7 +198,7 @@
       "@id": "https://ranausman.dev/services/ai-integration/",
       "url": "https://ranausman.dev/services/ai-integration/",
       "name": "AI integration and architecture",
-      "description": "Evaluate an AI integration with a baseline, a small set of hard cases and a human approval step. Plan how the workflow continues when the model is unavailable.",
+      "description": "Assess one AI workflow before a pilot. Compare review time with manual work, specify approval rules and test what happens when a suggestion is wrong.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
@@ -203,15 +209,15 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/services/ai-integration/#breadcrumb"
       },
-      "dateModified": "2026-12-30"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "Service",
       "@id": "https://ranausman.dev/services/ai-integration/#service",
       "url": "https://ranausman.dev/services/ai-integration/",
-      "serviceType": "AI integration and architecture",
+      "serviceType": "AI integration assessment and architecture",
       "name": "AI integration and architecture",
-      "description": "Evaluate an AI integration with a baseline, a small set of hard cases and a human approval step. Plan how the workflow continues when the model is unavailable.",
+      "description": "Assess one AI workflow before a pilot. Compare review time with manual work, specify approval rules and test what happens when a suggestion is wrong.",
       "provider": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",

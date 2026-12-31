@@ -36,10 +36,11 @@
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-98b9f11e6dc5">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
   <link rel="stylesheet" href="/motherboard/architecture.css?v=ru-bdeb63838c30">
+  <link rel="stylesheet" href="/motherboard/review.css?v=ru-39949374574b">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-31dc9dfcd9ea" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
 </head>
 <body class="note-page arch-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +101,7 @@
         <p class="eyebrow"><i class="register" aria-hidden="true"></i>Rana Usman · Technical Solution Architect</p>
         <h1 id="note-title">Healthcare software <em>architecture</em></h1>
         <p class="standfirst">Plan how a clinic kiosk, a web portal and an API can change at different times. I work on release paths, device compatibility and the evidence an engineering team needs before a pilot.</p>
-        <div class="arch-actions"><a class="primary" href="#enquire">Discuss a healthcare software pilot <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#work-plan">What you get <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div>
+        <div class="arch-actions"><a class="primary" href="#enquire">Review a rollout <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#sample">See a sample <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div>
       </div>
       <figure class="note-example arch-module">
         <figcaption><small>Example / 06</small>What survives an interrupted session?</figcaption>
@@ -151,6 +152,11 @@
             <div><dt>A session test plan</dt><dd>Synthetic records, controlled interruptions and evidence for each transition between kiosk, portal and backend.</dd></div>
             <div><dt>A pilot boundary</dt><dd>Which software behaviors have been demonstrated and which clinical, privacy or regulatory questions still need qualified review.</dd></div>
           </dl>
+          <div class="decision-sample" id="sample" tabindex="-1">
+            <span class="arch-index">Sample · Device rollout review</span>
+            <h3>Pause the next kiosk release</h3>
+            <p>A test submission reached the API, but a kiosk restart offered to send it again. Before expanding the rollout, ask the device team to show one receipt and a clear screen for the next visitor on both supported builds.</p>
+          </div>
         </section>
         <section id="experience" tabindex="-1">
           <h2>Physical kiosk testing at QuickTake Health</h2>
@@ -165,9 +171,9 @@
           <a href="/blog/production-release-checklist.html">Decide when to pause a rollout <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <section id="enquire" class="arch-call" tabindex="-1">
-          <h2>Discuss a healthcare software pilot</h2>
+          <h2>Review a rollout</h2>
           <p>Which device, API or release channel needs a decision? Keep patient information and private system details out of your message.</p>
-          <div class="arch-actions"><a class="primary" href="mailto:usman@ranausman.dev?subject=Healthcare%20software%20architecture">Email Rana Usman <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
+          <div class="arch-actions"><a class="primary" href="mailto:usman@ranausman.dev?subject=Healthcare%20software%20architecture">Email about a pilot <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
           <div class="arch-contact"><a id="contact-email" href="mailto:usman@ranausman.dev">usman@ranausman.dev</a>
             <button type="button" class="copy-email" hidden>Copy email</button><span role="status" id="copy-status" class="sr-only"></span></div>
         </section>
@@ -204,7 +210,7 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/services/healthcare-software-architecture/#breadcrumb"
       },
-      "dateModified": "2026-12-30"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "Service",

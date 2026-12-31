@@ -1,0 +1,105 @@
+/* The featured service stays distinct from the six broader practice areas. */
+.review-feature {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: .8rem 2rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--metal-2);
+  border-inline-start: .25rem solid var(--trace);
+  background: var(--surface-2);
+  padding: clamp(1.1rem, 2.6vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.review-feature :is(h2,h3) {
+  color: var(--ink);
+  margin: 0 0 .35rem;
+  font-size: clamp(1.4rem,2.4vw,2rem);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+.review-feature p { color: var(--ink-2); max-width: 61ch; line-height: 1.5; }
+.review-feature .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  gap: .6rem;
+  color: var(--accent);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-weight: 550;
+}
+.review-feature .ui-arrow { flex: none; }
+.review-feature .text-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.review-figure .relation-map {
+  --slot: 3.75rem;
+  display: grid;
+  grid-template-columns: auto minmax(2rem,1fr) auto;
+  align-items: end;
+  gap: .55rem;
+  margin: 1.35rem 0;
+}
+.relation-map div { display: grid; text-align: center; }
+.relation-map span, .relation-map small { color: var(--ink-2); font: .84rem/1.3 var(--mono); }
+.relation-map span { margin-bottom: .3rem; }
+.relation-map b {
+  display: grid;
+  align-content: center;
+  padding-inline: clamp(.3rem,1.2vw,1rem);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--metal-2);
+  height: calc(var(--slot) - .3rem);
+  margin-block: .15rem;
+  font: 560 1.05rem/1.25 var(--sans);
+}
+.relation-map svg { width: 100%; height: calc(2 * var(--slot)); color: var(--accent); }
+.review-figure dl > div:last-child dd { color: var(--accent); }
+.note-copy .decision-sample {
+  border-inline-start: .18rem solid var(--trace);
+  background: var(--surface-2);
+  margin-top: 1.6rem;
+  padding: clamp(1rem,2vw,1.6rem);
+}
+.note-copy .decision-sample h3 { margin: .15rem 0 .75rem; line-height: 1.2; }
+.note-copy .decision-sample p { font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+.note-copy .decision-sample .arch-index { margin-bottom: .65rem; }
+.kit .consulting-prompt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--metal-2);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.consulting-prompt a { display:inline-flex; gap:.55rem; align-items:center; min-height:44px; }
+.consulting-prompt .ui-arrow { flex: none; }
+.consulting-prompt strong { color: var(--ink); font-weight: 560; }
+@media (max-width: 51em) {
+  .review-feature { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+}
+@media print {
+  .review-feature, .consulting-prompt, .relation-map { display: none !important; }
+  .note-copy .decision-sample { break-inside: avoid; }
+}
+
+/* The three public budgets are presets, separate from the editable amount fields. */
+.cost-presets .kit-actions[role="group"] {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .5rem;
+}
+.kit .cost-presets .kit-btn { padding-inline: .25rem; justify-content: center; }
+@media (max-width: 23em) {
+  .cost-presets .kit-actions[role="group"] { grid-template-columns: 1fr; }
+}
+@media (max-width: 30em) {
+  .arch-page .note-heading .standfirst, .arch-page .note-copy .decision-sample p, .arch-page .arch-call p {
+    text-align: start;
+    text-wrap: pretty;
+    hyphens: manual;
+  }
+}

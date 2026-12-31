@@ -4,7 +4,9 @@ This repository serves [ranausman.dev](https://ranausman.dev/). The [software ar
 
 ## Architecture services and field guides
 
-[Compare six ways to work with Rana](https://ranausman.dev/services/) on a design decision, migration, AI integration or device rollout. Each service includes a worked example and links to relevant project work.
+[Compare seven ways to work with Rana](https://ranausman.dev/services/) on a design decision, migration, AI integration or device rollout. Each service includes a worked example and links to relevant project work.
+
+For a single workflow, see the [migration readiness review](https://ranausman.dev/services/migration-readiness-review/) and [sample cutover decision](resources/migration-review-example.md). The sample uses fictional proposals. The [cloud calculator](https://ranausman.dev/toolkit/cloud-cost/#guide-two) shows the cost of a second overlapping invoice.
 
 The [architecture worksheets](https://ranausman.dev/resources/) are editable Markdown files. Use a private copy with synthetic examples and keep customer data, credentials and internal system details out of shared notes.
 

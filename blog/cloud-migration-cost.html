@@ -7,26 +7,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>How to estimate cloud migration costs and payback · Rana Usman</title>
+  <title>How much does cloud migration cost? Calculator and examples</title>
   <meta name="author" content="Rana Usman">
-  <meta name="description" content="A cloud migration example starts with a $9,600 move. Compare two first-year budgets to see how overlapping bills shift payback from month 12 to month 18.">
+  <meta name="description" content="Compare $47,200, $51,200 and $55,200 first-year budgets for the same hypothetical move. Use the cloud migration cost calculator to test your own exit date.">
   <link rel="canonical" href="https://ranausman.dev/blog/cloud-migration-cost.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="How do you estimate the cost of a cloud migration?">
-  <meta property="og:description" content="A cloud migration example starts with a $9,600 move. Compare two first-year budgets to see how overlapping bills shift payback from month 12 to month 18.">
+  <meta property="og:title" content="How much does cloud migration cost?">
+  <meta property="og:description" content="Compare $47,200, $51,200 and $55,200 first-year budgets for the same hypothetical move. Use the cloud migration cost calculator to test your own exit date.">
   <meta property="og:url" content="https://ranausman.dev/blog/cloud-migration-cost.html">
-  <meta property="og:image" content="https://ranausman.dev/assets/social/cloud-migration-cost.png">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/architecture/cloud-budget.png?v=ru-fcae56a4af2a">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="How do you estimate the cost of a cloud migration? A cloud upload arrow and a dollar coin.">
+  <meta property="og:image:alt" content="How much does cloud migration cost? · Compare three hypothetical first-year budgets">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How do you estimate the cost of a cloud migration?">
-  <meta name="twitter:description" content="A cloud migration example starts with a $9,600 move. Compare two first-year budgets to see how overlapping bills shift payback from month 12 to month 18.">
-  <meta name="twitter:image" content="https://ranausman.dev/assets/social/cloud-migration-cost.png">
-  <meta name="twitter:image:alt" content="How do you estimate the cost of a cloud migration? A cloud upload arrow and a dollar coin.">
+  <meta name="twitter:title" content="How much does cloud migration cost?">
+  <meta name="twitter:description" content="Compare $47,200, $51,200 and $55,200 first-year budgets for the same hypothetical move. Use the cloud migration cost calculator to test your own exit date.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/architecture/cloud-budget.png?v=ru-fcae56a4af2a">
+  <meta name="twitter:image:alt" content="How much does cloud migration cost? · Compare three hypothetical first-year budgets">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
   <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-a535bdec09ee">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-e2291e842cf5">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-31dc9dfcd9ea" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
 </head>
 <body class="note-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -100,8 +100,8 @@
     <header class="note-lead">
       <div class="note-heading">
         <p class="eyebrow"><i class="register" aria-hidden="true"></i>Cloud migration</p>
-        <h1 id="note-title">How do you estimate the cost <em>of a cloud migration?</em></h1>
-        <p class="standfirst">To estimate first-year cloud migration costs, add the one-time move, twelve months of cloud service and the remaining bills from your old host. Compare that total with the cost of staying put for a year.</p>
+        <h1 id="note-title">How much does <em>cloud migration cost?</em></h1>
+        <p class="standfirst">A $9,600 move can cost $47,200 in year one or $55,200 if the old host runs for two extra months. Compare the example with your own bills in the <a href="/toolkit/cloud-cost/#guide-one">cloud migration cost calculator</a>.</p>
         <p class="author">By <a href="/#experience" rel="author">Rana Usman</a> <span aria-hidden="true">·</span> Technical Solution Architect <span aria-hidden="true">·</span> 4 min read</p>
       </div>
       <div class="note-example" id="example">
@@ -172,11 +172,14 @@
           <p>In the <a href="#example">first-year comparison</a>, the new platform starts billing in month one. Both scenarios include twelve months of cloud service and the same migration work. Only the final invoice from the old host changes.</p>
           <ul>
             <li><strong>One month of overlap.</strong> Add $4,000 to the $33,600 cloud bill and $9,600 move. The total is $47,200, leaving an $800 saving.</li>
+            <li><strong>Two months of overlap.</strong> The old host bills $8,000. At <a href="/toolkit/cloud-cost/#guide-two">$51,200 in year one</a>, the project costs $3,200 more than staying. One extra invoice has erased the saving.</li>
             <li><strong>Three months of overlap.</strong> The old host now costs $12,000. The total rises to $55,200, which is $7,200 more than staying.</li>
           </ul>
           <p>The monthly saving on hosting is $1,200 once the old bill ends. To find the break-even month from the start of cloud billing, add the cost of the move to the remaining bills from the old host, then divide by $1,200.</p>
           <p>With one month of overlap, $13,600 divided by $1,200 gives a little over 11 months. The migration pays for itself during month 12. With three months of overlap, the same calculation gives exactly 18 months. Both estimates assume flat prices and usage.</p>
-          <p>Before promising a first-year saving, get the cancellation terms in writing and confirm that the last dependent workload can move in time. AWS also includes retirement timing and contract costs in its <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/detailed-business-case.html">migration business case guidance</a>. In this example, a single extra month wipes out the saving. That makes the exit date the first assumption I’d verify.</p>
+          <h3>How many old invoices can the project afford?</h3>
+          <p>Start with $48,000, the cost of staying. Subtract the $33,600 cloud bill and the $9,600 move. That leaves $4,800 for the old host, enough for one full invoice at $4,000. If cancellation requires two months’ notice, the team needs an earlier notice date or a different first-year budget.</p>
+          <p>Before promising a first-year saving, get the cancellation terms in writing and confirm that the last dependent workload can move in time. AWS also includes retirement timing and contract costs in its <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/detailed-business-case.html">migration business case guidance</a>. The retirement date is the first assumption I’d verify.</p>
         </section>
         <aside class="further" aria-label="Related reading">
           <h2>Related reading</h2>
@@ -185,9 +188,9 @@
           <a href="/notes/dashboard-migration.html#release">When is it safe to switch staff to a new dashboard? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/legacy-modernization.html">How do you modernize legacy software without disrupting operations? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
           <a href="/blog/topics/software-architecture/">Cloud costs and other software architecture decisions <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
-          <a href="/services/aws-migration/">AWS migration planning <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+          <a href="/services/aws-migration/">See what a cloud cost assessment covers <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
-        <a class="primary" href="mailto:usman@ranausman.dev?subject=Discuss%20a%20migration%20estimate">Discuss a migration estimate <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
+        <a class="primary" href="mailto:usman@ranausman.dev?subject=Request%20a%20cloud%20cost%20assessment">Request a cloud cost assessment <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </article>
@@ -207,8 +210,8 @@
       "@type": "WebPage",
       "@id": "https://ranausman.dev/blog/cloud-migration-cost.html",
       "url": "https://ranausman.dev/blog/cloud-migration-cost.html",
-      "name": "How do you estimate the cost of a cloud migration?",
-      "description": "A cloud migration example starts with a $9,600 move. Compare two first-year budgets to see how overlapping bills shift payback from month 12 to month 18.",
+      "name": "How much does cloud migration cost?",
+      "description": "Compare $47,200, $51,200 and $55,200 first-year budgets for the same hypothetical move. Use the cloud migration cost calculator to test your own exit date.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://ranausman.dev/#website"
@@ -223,10 +226,10 @@
     {
       "@type": "BlogPosting",
       "@id": "https://ranausman.dev/blog/cloud-migration-cost.html#article",
-      "headline": "How do you estimate the cost of a cloud migration?",
+      "headline": "How much does cloud migration cost?",
       "url": "https://ranausman.dev/blog/cloud-migration-cost.html",
-      "description": "A cloud migration example starts with a $9,600 move. Compare two first-year budgets to see how overlapping bills shift payback from month 12 to month 18.",
-      "image": "https://ranausman.dev/assets/social/cloud-migration-cost.png",
+      "description": "Compare $47,200, $51,200 and $55,200 first-year budgets for the same hypothetical move. Use the cloud migration cost calculator to test your own exit date.",
+      "image": "https://ranausman.dev/assets/social/architecture/cloud-budget.png?v=ru-fcae56a4af2a",
       "inLanguage": "en",
       "articleSection": "Cloud migration",
       "mainEntityOfPage": {
@@ -242,7 +245,7 @@
         "url": "https://ranausman.dev/",
         "jobTitle": "Technical Solution Architect"
       },
-      "dateModified": "2026-12-30"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",

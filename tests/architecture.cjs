@@ -8,6 +8,7 @@ const articles = ['software-technical-due-diligence', 'when-to-hire-a-solution-a
   'migration-recovery-plan', 'ai-integration-evaluation', 'production-release-checklist'];
 const tools = ['cloud-cost','database-migration','adr','api-security','decision','diagrams','interview'];
 const address = 'usman@ranausman.dev';
+const review = '/services/migration-readiness-review/';
 const paths = selector => selector.evaluateAll(links => links.map(link => link.pathname));
 
 async function enquiry(p, selector) {
@@ -23,16 +24,35 @@ async function services(p) {
   await p.goto(origin);
   const links = await paths(p.locator('#services .service a'));
   assert.equal(new Set(links).size, 6);
+  assert.deepEqual(await paths(p.locator('#services .review-feature a')), [review]);
+  assert.equal(await p.locator('.hero-copy a[href="'+review+'"]').count(), 1);
   await p.goto(origin+'/services/');
+  assert.deepEqual(await paths(p.locator('.review-feature a')), [review]);
   assert.deepEqual(await paths(p.locator('.arch-directory a')), links);
-  for (const link of links) {
+  const listed = await p.evaluate(() => JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)
+    ['@graph'].find(t => t['@type'] === 'ItemList').itemListElement.map(item => new URL(item.url).pathname));
+  assert.deepEqual(listed, [review,...links]);
+  for (const link of listed) {
     await p.goto(origin+link);
     const service = await p.evaluate(() => JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)
       ['@graph'].find(t => t['@type'] === 'Service'));
     assert.equal(service.name, (await p.locator('h1').textContent()).trim());
     assert.equal(service.provider.name, 'Rana Usman');
     assert.equal(service.url, 'https://ranausman.dev'+link);
-    assert.equal(await p.locator('#experience a[href^="/case-studies/"]').count(), 1);
+    const cases = await paths(p.locator('#experience a[href^="/case-studies/"]'));
+    if (link === review) {
+      assert.deepEqual(cases, ['/case-studies/makers-row.html','/case-studies/guestay.html']);
+    } else assert.equal(cases.length, 1);
+    await p.locator('.note-heading a[href="#sample"]').focus();
+    await p.keyboard.press('Enter');
+    await p.waitForFunction(() => document.activeElement.id === 'sample');
+    assert.match(await p.locator('#sample').innerText(), /sample/i);
+    if (link === review) {
+      const file = 'migration-review-example.md';
+      const memo = await download(p,'#sample a[download]',file);
+      assert.equal(memo,fs.readFileSync(path.join(__dirname,'..','resources',file),'utf8'));
+      for (const text of ['Fictional','P-17 | Apron | Tote','P-24 | Tote | Apron','Hold the switch']) assert(memo.includes(text));
+    }
     await p.locator('.note-heading .primary').focus();
     await p.keyboard.press('Enter');
     await p.waitForURL('**/#enquire');
@@ -43,7 +63,59 @@ async function services(p) {
     await p.locator('.copy-email').click();
     assert.equal(await p.evaluate(() => window.copied),address);
   }
-  console.log('Six service paths, schema, keyboard focus, email subjects and local clipboard');
+  console.log('Seven services, sample decisions, schema, keyboard focus, email subjects and local clipboard');
+}
+
+async function overlapLimit(p) {
+  await p.goto(origin+'/blog/cloud-migration-cost.html');
+  await p.click('#overlap a[href="/toolkit/cloud-cost/#guide-two"]');
+  await p.waitForURL('**/cloud-cost/#guide-two');
+  assert.equal(await p.inputValue('#both'),'2');
+  assert.equal(await p.innerText('#cost-total'),'USD 51,200');
+  const summary = await download(p,'#cost-save','cloud-migration-estimate.md');
+  for (const field of ['USD 3,200 more','Month 15','Overlap limit within the old annual budget — 1 month']) {
+    assert(summary.includes(field),field);
+  }
+  const output = p.locator('#cost-metrics div').filter({hasText:'Overlap limit'}).locator('dd');
+  // Exact equality with staying, one dollar over, no affordable move and retained costs.
+  for (const [move,expected] of [[6400,'2 months'],[6401,'1 month'],[14400,'0 months'],
+    [14401,'Over budget even at 0 months']]) {
+    await p.fill('#move',String(move));
+    assert.equal(await output.innerText(),expected);
+  }
+  await p.fill('#move','0');
+  await p.fill('#cloud','0');
+  await p.fill('#kept','1000');
+  assert.equal(await output.innerText(),'12 months');
+  await p.fill('#kept','4000');
+  assert.equal(await output.innerText(),'No bill to retire');
+  await p.fill('#ops','1');
+  assert.equal(await output.innerText(),'Over budget even at 0 months');
+  await p.click('#guide-two');
+  assert.equal(await output.innerText(),'1 month');
+  console.log('Overlap limit, retained costs, equality, over-budget and two-month export');
+}
+
+async function openSample(p) {
+  for (const [url,selector,value,target] of [
+    ['/toolkit/database-migration/','#review-scope','Synthetic rehearsal',review],
+    ['/toolkit/cloud-cost/','#old','12345','/services/aws-migration/']
+  ]) {
+    await p.goto(origin+url);
+    await p.fill(selector,value);
+    const a=p.locator('.consulting-prompt a');
+    assert.equal(await a.getAttribute('rel'),'noopener');
+    assert.equal(await a.getAttribute('target'),'_blank');
+    assert.equal(await a.getAttribute('href'),target+'#sample');
+    await a.focus();
+    const [sample] = await Promise.all([p.waitForEvent('popup'),p.keyboard.press('Enter')]);
+    await sample.waitForURL(origin+target+'#sample');
+    await sample.locator('#sample').waitFor({state:'visible'});
+    assert(await sample.evaluate(()=>!window.opener));
+    await sample.close();
+    assert.equal(await p.inputValue(selector),value);
+  }
+  console.log('Review samples open independently and preserve unfinished tool inputs');
 }
 
 async function examples(p) {
@@ -122,6 +194,8 @@ run(async open => {
   assert.equal(subjects.size,7);
   console.log('Seven distinct toolkit email subjects and service paths');
   await examples(p);
+  await openSample(p);
+  await overlapLimit(p);
   for (const months of [1,3]) await cloud(p,months);
   // A fragment change within an open calculator must preserve the reader's work.
   await p.goto(origin+'/toolkit/cloud-cost/#unrecognized');
@@ -139,6 +213,9 @@ run(async open => {
   await plain.goto(origin+'/services/aws-migration/');
   await enquiry(plain,'#enquire .primary');
   assert(!await plain.locator('.copy-email').isVisible());
+  await plain.goto(origin+review+'#sample');
+  assert(await plain.isVisible('#sample a[download]'));
+  assert.equal(await enquiry(plain,'#enquire .primary'),'Migration readiness review');
   await plain.close();
   console.log('No-JS guides, cloud fallback and contact path');
 }).catch(e => { console.error(e); process.exitCode=1; });

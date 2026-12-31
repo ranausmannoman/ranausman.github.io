@@ -36,10 +36,11 @@
   <link rel="stylesheet" href="/motherboard/journal.css?v=ru-98b9f11e6dc5">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
   <link rel="stylesheet" href="/motherboard/architecture.css?v=ru-bdeb63838c30">
+  <link rel="stylesheet" href="/motherboard/review.css?v=ru-39949374574b">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-31dc9dfcd9ea" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
 </head>
 <body class="note-page arch-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +101,7 @@
         <p class="eyebrow"><i class="register" aria-hidden="true"></i>Rana Usman · Technical Solution Architect</p>
         <h1 id="note-title">Software architecture <em>consulting</em></h1>
         <p class="standfirst">Bring a decision that has stalled delivery. I’ll trace one real workflow with the people who run it and compare the smallest change that could solve the problem with the larger redesign.</p>
-        <div class="arch-actions"><a class="primary" href="#enquire">Discuss an architecture review <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#work-plan">What you get <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div>
+        <div class="arch-actions"><a class="primary" href="#enquire">Request a review <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a><a href="#sample">See a sample <span class="ui-arrow arrow-down" aria-hidden="true">↓</span></a></div>
       </div>
       <figure class="note-example arch-module">
         <figcaption><small>Example / 01</small>Does replay need its own service?</figcaption>
@@ -151,6 +152,11 @@
             <div><dt>A decision record</dt><dd>Two viable options, the cost of changing course and the evidence that would reopen the decision.</dd></div>
             <div><dt>A repeatable check</dt><dd>A specific failure to rehearse, the expected outcome and the person who can accept it.</dd></div>
           </dl>
+          <div class="decision-sample" id="sample" tabindex="-1">
+            <span class="arch-index">Sample · Architecture decision</span>
+            <h3>Test the queue before splitting the service</h3>
+            <p>Pause replay processing in a test environment. If the live controls still respond, try an isolated recording queue first. If playback stops, trace the shared resource before funding a rewrite.</p>
+          </div>
         </section>
         <section id="experience" tabindex="-1">
           <h2>RoundHere’s live video and replay</h2>
@@ -164,9 +170,9 @@
           <a href="/toolkit/decision/">Test a proposed service boundary <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
         </aside>
         <section id="enquire" class="arch-call" tabindex="-1">
-          <h2>Discuss an architecture review</h2>
+          <h2>Request a review</h2>
           <p>Which decision is waiting, what has the team already tried and when must someone choose?</p>
-          <div class="arch-actions"><a class="primary" href="mailto:usman@ranausman.dev?subject=Software%20architecture%20consulting">Email Rana Usman <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
+          <div class="arch-actions"><a class="primary" href="mailto:usman@ranausman.dev?subject=Software%20architecture%20consulting">Email about a design review <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></div>
           <div class="arch-contact"><a id="contact-email" href="mailto:usman@ranausman.dev">usman@ranausman.dev</a>
             <button type="button" class="copy-email" hidden>Copy email</button><span role="status" id="copy-status" class="sr-only"></span></div>
         </section>
@@ -203,7 +209,7 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/services/software-architecture-consulting/#breadcrumb"
       },
-      "dateModified": "2026-12-30"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "Service",

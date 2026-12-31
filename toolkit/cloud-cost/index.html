@@ -9,13 +9,13 @@
   <meta name="theme-color" content="#0A0A0B">
   <title>Cloud migration cost calculator · Rana Usman</title>
   <meta name="author" content="Rana Usman">
-  <meta name="description" content="Compare staying put with a cloud move. Estimate first-year costs, the break-even month and the price of running two systems for longer.">
+  <meta name="description" content="Calculate first-year cloud migration costs, payback and how many months you can run both systems within your old annual budget. Export the comparison.">
   <link rel="canonical" href="https://ranausman.dev/toolkit/cloud-cost/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Cloud migration cost calculator">
-  <meta property="og:description" content="Compare staying put with a cloud move. Estimate first-year costs, the break-even month and the price of running two systems for longer.">
+  <meta property="og:description" content="Calculate first-year cloud migration costs, payback and how many months you can run both systems within your old annual budget. Export the comparison.">
   <meta property="og:url" content="https://ranausman.dev/toolkit/cloud-cost/">
   <meta property="og:image" content="https://ranausman.dev/assets/social/kit-cloud-cost.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Cloud migration cost calculator">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cloud migration cost calculator">
-  <meta name="twitter:description" content="Compare staying put with a cloud move. Estimate first-year costs, the break-even month and the price of running two systems for longer.">
+  <meta name="twitter:description" content="Calculate first-year cloud migration costs, payback and how many months you can run both systems within your old annual budget. Export the comparison.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/kit-cloud-cost.png">
   <meta name="twitter:image:alt" content="Cloud migration cost calculator">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -35,13 +35,14 @@
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-85df0a1b5e5e">
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-c1219422f8a8">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
+  <link rel="stylesheet" href="/motherboard/review.css?v=ru-39949374574b">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-31dc9dfcd9ea" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
   <link rel="stylesheet" href="/toolkit/toolkit.css?v=ru-aedbfa991dd5">
   <script src="/toolkit/toolkit.js?v=ru-3f90396c1f04" defer></script>
-  <script src="/toolkit/cloud-cost.js?v=ru-c2493205d913" defer></script>
+  <script src="/toolkit/cloud-cost.js?v=ru-f8055ef3e8ff" defer></script>
 </head>
 <body class="note-page">
   <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +101,7 @@
     <div>
       <p class="kit-tag">Free tool</p>
       <h1>Cloud migration cost calculator</h1>
-      <p>Compare staying put with a cloud move. Estimate first-year costs, the break-even month and the price of running two systems for longer.</p>
+      <p>Calculate first-year cloud migration costs, payback and how many months you can run both systems within your old annual budget. Export the comparison.</p>
     </div>
     <svg viewBox="0 0 96 96" class="kit-mark" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 55a15 15 0 0 1 0-30 22 22 0 0 1 43-2 16 16 0 0 1 8 32H22ZM13 85h70M22 73V64M37 73V51M52 73V42M67 73V30"/></svg>
   </header>
@@ -112,10 +113,11 @@
     <h2>Compare the next 12 months</h2>
     <p class="kit-hint">These figures describe a fictional workload. Use whole amounts in one currency, including support and operations on both sides.</p>
     <div class="cost-presets">
-      <p class="kit-hint" id="preset-help">Try the <a href="/blog/cloud-migration-cost.html#example">guide’s $4,000 monthly example</a>. Loading a budget replaces the amounts in this tab.</p>
+      <p class="kit-hint" id="preset-help">Choose the overlap for the <a href="/blog/cloud-migration-cost.html#example">$4,000 monthly example</a>. This replaces the amounts in this tab.</p>
       <div class="kit-actions" role="group" aria-label="Load guide example" aria-describedby="preset-help">
-        <button disabled type="button" id="guide-one" class="kit-btn secondary">Load 1 month of overlap</button>
-        <button disabled type="button" id="guide-three" class="kit-btn secondary">Load 3 months of overlap</button>
+        <button disabled type="button" id="guide-one" class="kit-btn secondary" aria-label="Load 1 month of overlap">1 month</button>
+        <button disabled type="button" id="guide-two" class="kit-btn secondary" aria-label="Load 2 months of overlap">2 months</button>
+        <button disabled type="button" id="guide-three" class="kit-btn secondary" aria-label="Load 3 months of overlap">3 months</button>
       </div>
       <p class="kit-hint" id="scenario-status" role="status">The standard example starts at $12,000 a month.</p>
       <a class="cost-skip" href="#cost-results">View this estimate ↓</a>
@@ -144,6 +146,7 @@
       <div class="kit-result"><h3>What if cutover slips?</h3><p id="cost-delay"></p></div>
       <div class="kit-actions"><button disabled type="button" class="kit-btn" id="cost-save">Download estimate (.md)</button><button disabled type="button" class="kit-btn secondary" id="cost-copy">Copy summary</button></div>
       <p id="cost-status" role="status" class="kit-hint"></p>
+      <div class="consulting-prompt"><strong>Can the old contract end in time?</strong><a href="/services/aws-migration/#sample" target="_blank" rel="noopener">See a cost assessment <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
     </div>
     <p id="cost-empty">The calculation below works on paper if the calculator is unavailable.</p>
   </div>
@@ -151,15 +154,16 @@
 <section class="kit-copy">
   <h2>Why a cheaper cloud bill can still cost more</h2>
   <p>In the standard $12,000 example, the existing system costs $144,000 a year. Its replacement costs $9,300 a month once you include operations and the contracts you keep. Two months of running both systems add $22,800 in old costs that you can only retire after cutover. With $18,000 of migration work, that makes $152,400 in year one. You spend $8,400 more before the monthly savings catch up.</p>
-  <p>In the guide example the $2,800 cloud bill includes monitoring and support. There is no separate operations charge or retained contract. A $9,600 move with one month of overlap costs $47,200 in year one. Three months bring it to $55,200.</p>
+  <p>In the guide example the $2,800 cloud bill includes monitoring and support. There is no separate operations charge or retained contract. A $9,600 move with one month of overlap costs $47,200 in year one. Two months cost $51,200. Three months bring it to $55,200.</p>
   <p>Year one includes twelve months of the new running cost, the one-time move and the months of overlap multiplied by the part of the old bill you can retire. The break-even month is the first whole month when cumulative spending falls to or below the cost of staying, assuming a positive ongoing saving.</p>
+  <p>The overlap limit is the largest whole number of months you can run both systems in year one without exceeding the cost of staying. Subtract twelve months of new running costs and the move from your current annual spend. Divide what remains by the monthly cost you can retire and round down. In the guide example, $4,800 covers one full $4,000 invoice.</p>
   <p>This model starts when the new service starts billing and holds demand, prices and exchange rates fixed. It leaves out financing and taxes. Collect a low and high estimate for traffic, storage and network transfers, then rerun both. The <a href="https://www.finops.org/framework/capabilities/planning-estimating/">FinOps planning guide</a> is a useful starting point for a team estimate.</p>
 </section>
 </div>
   <section class="kit-next" aria-labelledby="next-title">
-    <div><h2 id="next-title">Is the exit date realistic?</h2>
-    <p>Tell me which old service has to keep running and when its contract ends. You can leave amounts and provider details out of your email.</p>
-    <p><a class="kit-enquiry" href="mailto:usman@ranausman.dev?subject=Discuss%20your%20cloud%20migration%20estimate">Discuss your cloud migration estimate <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></p></div>
+    <div><h2 id="next-title">Need a cloud cost assessment?</h2>
+    <p>Tell me which workload still needs the old host and when the contract can end. Leave out invoices, account details and customer data.</p>
+    <p><a class="kit-enquiry" href="mailto:usman@ranausman.dev?subject=Request%20a%20cloud%20cost%20assessment">Request a cloud cost assessment <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></p></div>
     <nav aria-label="Related architecture resources"><a href="/services/aws-migration/">AWS migration planning <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/cloud-migration-cost.html">What belongs in a cloud migration budget? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/software-architecture-review.html">What to expect from an architecture review <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/">All seven architecture tools <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></nav>
   </section>
 </main>
@@ -179,10 +183,10 @@
       "@id": "https://ranausman.dev/toolkit/cloud-cost/",
       "url": "https://ranausman.dev/toolkit/cloud-cost/",
       "name": "Cloud migration cost calculator",
-      "description": "Compare staying put with a cloud move. Estimate first-year costs, the break-even month and the price of running two systems for longer.",
+      "description": "Calculate first-year cloud migration costs, payback and how many months you can run both systems within your old annual budget. Export the comparison.",
       "inLanguage": "en",
       "datePublished": "2026-12-28",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "image": "https://ranausman.dev/assets/social/kit-cloud-cost.png",
       "author": {
         "@id": "https://ranausman.dev/#person"
@@ -226,7 +230,7 @@
       "@id": "https://ranausman.dev/toolkit/cloud-cost/#app",
       "name": "Cloud migration cost calculator",
       "url": "https://ranausman.dev/toolkit/cloud-cost/",
-      "description": "Compare staying put with a cloud move. Estimate first-year costs, the break-even month and the price of running two systems for longer.",
+      "description": "Calculate first-year cloud migration costs, payback and how many months you can run both systems within your old annual budget. Export the comparison.",
       "author": {
         "@id": "https://ranausman.dev/#person"
       },

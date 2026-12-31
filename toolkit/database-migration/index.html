@@ -7,26 +7,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
-  <title>Database migration validation checklist · Rana Usman</title>
+  <title>Database migration validation checklist – 10 cutover checks</title>
   <meta name="author" content="Rana Usman">
-  <meta name="description" content="Check record ownership, relationships and access before cutover. Track evidence across ten checks and export a migration review.">
+  <meta name="description" content="Check ownership, access and recovery before switching databases. Record evidence for 10 checks and download your review as Markdown. No sign-up.">
   <link rel="canonical" href="https://ranausman.dev/toolkit/database-migration/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Database migration validation checklist">
-  <meta property="og:description" content="Check record ownership, relationships and access before cutover. Track evidence across ten checks and export a migration review.">
+  <meta property="og:title" content="Database migration validation checklist – 10 cutover checks">
+  <meta property="og:description" content="Check ownership, access and recovery before switching databases. Record evidence for 10 checks and download your review as Markdown. No sign-up.">
   <meta property="og:url" content="https://ranausman.dev/toolkit/database-migration/">
-  <meta property="og:image" content="https://ranausman.dev/assets/social/kit-database-migration.png">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/architecture/database-checks.png?v=ru-eb9fe472257e">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Database migration validation checklist">
+  <meta property="og:image:alt" content="Database migration validation checklist · 10 cutover checks">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Database migration validation checklist">
-  <meta name="twitter:description" content="Check record ownership, relationships and access before cutover. Track evidence across ten checks and export a migration review.">
-  <meta name="twitter:image" content="https://ranausman.dev/assets/social/kit-database-migration.png">
-  <meta name="twitter:image:alt" content="Database migration validation checklist">
+  <meta name="twitter:title" content="Database migration validation checklist – 10 cutover checks">
+  <meta name="twitter:description" content="Check ownership, access and recovery before switching databases. Record evidence for 10 checks and download your review as Markdown. No sign-up.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/architecture/database-checks.png?v=ru-eb9fe472257e">
+  <meta name="twitter:image:alt" content="Database migration validation checklist · 10 cutover checks">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
   <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-a535bdec09ee">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-e2291e842cf5">
@@ -35,10 +35,11 @@
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-85df0a1b5e5e">
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-c1219422f8a8">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
+  <link rel="stylesheet" href="/motherboard/review.css?v=ru-39949374574b">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
-  <script src="/motherboard/analytics.js?v=ru-31dc9dfcd9ea" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
   <link rel="stylesheet" href="/toolkit/toolkit.css?v=ru-aedbfa991dd5">
   <link rel="stylesheet" href="/toolkit/checklists.css?v=ru-fa006f0bd64f">
   <script src="/toolkit/toolkit.js?v=ru-3f90396c1f04" defer></script>
@@ -101,7 +102,7 @@
     <div>
       <p class="kit-tag">Free tool</p>
       <h1>Database migration validation checklist</h1>
-      <p>Check record ownership, relationships and access before cutover. Track evidence across ten checks and export a migration review.</p>
+      <p>Matching row counts can hide a wrong owner. Run 10 checks on data, access and recovery before cutover, then download your evidence as Markdown.</p>
     </div>
     <svg viewBox="0 0 96 96" class="kit-mark" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="39" cy="20" rx="29" ry="11"/><path d="M10 20v51c0 7 15 12 34 11M68 20v22M10 37c0 15 58 15 58 0M10 55q0 10 30 11"/><circle cx="69" cy="68" r="19"/><path d="m60 68 6 6 12-13"/></svg>
   </header>
@@ -135,6 +136,7 @@
       </div>
     </div>
     <p class="kit-hint">Download your work before leaving. The page does not save a draft.</p>
+    <div class="consulting-prompt"><strong>What would block the switch?</strong><a href="/services/migration-readiness-review/#sample" target="_blank" rel="noopener">See a sample decision <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
     <noscript>Use the prompts below for a manual review. Enable JavaScript to see progress and download the record.</noscript>
   </div>
   <section class="review-phase">
@@ -361,10 +363,10 @@
 </div>
 </div>
   <section class="kit-next" aria-labelledby="next-title">
-    <div><h2 id="next-title">Which check could delay cutover?</h2>
-    <p>Share the kind of mismatch and your next rehearsal date. Leave out records, connection details and customer identifiers.</p>
-    <p><a class="kit-enquiry" href="mailto:usman@ranausman.dev?subject=Discuss%20a%20migration%20rehearsal">Discuss a migration rehearsal <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></p></div>
-    <nav aria-label="Related architecture resources"><a href="/services/legacy-modernization/">Legacy application modernization <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/notes/migration-record-counts.html">How equal record counts can hide a bad import <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/software-architecture-review.html">What to expect from an architecture review <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/">All seven architecture tools <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></nav>
+    <div><h2 id="next-title">Need a migration readiness review?</h2>
+    <p>Tell me which check is still open and when you plan to switch. I’ll scope a review of one workflow. Leave out records, credentials and customer details.</p>
+    <p><a class="kit-enquiry" href="mailto:usman@ranausman.dev?subject=Request%20a%20migration%20review">Request a migration review <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a></p></div>
+    <nav aria-label="Related architecture resources"><a href="/services/migration-readiness-review/">What the review covers <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/notes/migration-record-counts.html">How equal record counts can hide a bad import <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/software-architecture-review.html">What to expect from an architecture review <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/">All seven architecture tools <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></nav>
   </section>
 </main>
 <footer class="page note-footer">
@@ -383,11 +385,11 @@
       "@id": "https://ranausman.dev/toolkit/database-migration/",
       "url": "https://ranausman.dev/toolkit/database-migration/",
       "name": "Database migration validation checklist",
-      "description": "Check record ownership, relationships and access before cutover. Track evidence across ten checks and export a migration review.",
+      "description": "Check ownership, access and recovery before switching databases. Record evidence for 10 checks and download your review as Markdown. No sign-up.",
       "inLanguage": "en",
       "datePublished": "2026-12-28",
-      "dateModified": "2026-12-30",
-      "image": "https://ranausman.dev/assets/social/kit-database-migration.png",
+      "dateModified": "2026-12-31",
+      "image": "https://ranausman.dev/assets/social/architecture/database-checks.png?v=ru-eb9fe472257e",
       "author": {
         "@id": "https://ranausman.dev/#person"
       },
@@ -430,7 +432,7 @@
       "@id": "https://ranausman.dev/toolkit/database-migration/#app",
       "name": "Database migration validation checklist",
       "url": "https://ranausman.dev/toolkit/database-migration/",
-      "description": "Check record ownership, relationships and access before cutover. Track evidence across ten checks and export a migration review.",
+      "description": "Check ownership, access and recovery before switching databases. Record evidence for 10 checks and download your review as Markdown. No sign-up.",
       "author": {
         "@id": "https://ranausman.dev/#person"
       },

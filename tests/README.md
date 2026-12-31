@@ -35,7 +35,9 @@ local preview and controlled browser fixtures. Downloads use disposable browser
 contexts. The delay and layout-shift assertion in loading.cjs is Chromium-only.
 These checks do not measure production traffic or prove search indexing.
 
-The architecture suite checks example switches, contact destinations, worksheet
-bytes, guide budgets and export values. The measurement suite serves local pages
+The architecture suite checks the featured migration review, six other services,
+sample decisions, contact destinations, worksheet bytes, budgets, overlap limits
+and export values. The measurement suite checks the content group, service
+and sample events, withdrawal and search privacy. It serves local pages
 under an intercepted production URL and stubs the Google tag. It inspects queued
 events and blocks outbound traffic. It never sends email or test leads to GA4.

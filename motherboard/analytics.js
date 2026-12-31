@@ -34,6 +34,26 @@
     } catch { /* Browser settings can block cookie access. Measurement is already off. */ }
   }
 
+  // Group the public canonical path only. Never use visitor-supplied URLs or tool inputs.
+  function contentGroup(path) {
+    if (path.startsWith('/services/')) return 'Consulting';
+    if (path.startsWith('/toolkit/')) return 'Architecture Toolkit';
+    if (path.startsWith('/resources/')) return 'Worksheets';
+    if (path.startsWith('/case-studies/')) return 'Case studies';
+    if (path.startsWith('/blog/topics/')) return 'Topic pages';
+    if (path === '/blog/') return 'Blog index';
+    if (/^\/blog\/\d{4}-\d{2}-\d{2}\//.test(path)) return 'Technology stories';
+    if (path.startsWith('/blog/') || path.startsWith('/notes/')) return 'Engineering guides';
+    if (path.startsWith('/cyber-news/')) return 'Cyber News';
+    if (path.startsWith('/openvitals/')) return 'OpenVitals';
+    return 'Portfolio';
+  }
+
+  const group = contentGroup(new URL(canonical).pathname);
+  function measure(name, details) {
+    if (enabled) tag('event', name, { content_group: group, ...details });
+  }
+
   function setMeasurement(allow) {
     if (!live) return;
     if (!allow) {
@@ -57,6 +77,7 @@
     // Set privacy fields before initialization, including for automatic events.
     const referrer = document.referrer && new URL(document.referrer);
     tag('set', {
+      send_page_view: false,
       page_location: canonical,
       page_referrer: referrer ? referrer.origin + '/' : '',
       allow_google_signals: false,
@@ -65,9 +86,11 @@
       cookie_update: false,
       cookie_flags: 'SameSite=Lax;Secure'
     });
-    // The web stream measures page views, 90% scroll depth and outbound clicks.
+    // Suppress the initial automatic view before the library starts. Send one
+    // categorized view per document, never a second one when consent is restored.
     tag('js', new Date());
-    tag('config', id);
+    tag('config', id, { send_page_view: false, content_group: group });
+    measure('page_view');
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
@@ -77,6 +100,7 @@
   // Only known public destinations. Never include query strings, form values or email subjects.
   // An email click is intent, never a sent message or a confirmed lead.
   const services = new Set([
+    '/services/migration-readiness-review/',
     '/services/software-architecture-consulting/', '/services/fractional-solution-architect/',
     '/services/legacy-modernization/', '/services/aws-migration/',
     '/services/ai-integration/', '/services/healthcare-software-architecture/'
@@ -87,39 +111,43 @@
     ['/resources/engineering-handover.md', 'worksheet_download'],
     ['/resources/ai-pilot-review.md', 'worksheet_download'],
     ['/resources/migration-readiness.md', 'worksheet_download'],
+    ['/resources/migration-review-example.md', 'review_sample_download'],
     ['/resources/credit-allocation-examples.json', 'example_download']
   ]);
   document.addEventListener('click', event => {
     if (!enabled) return;
     const a = event.target.closest('a[href]');
     if (!a) return;
-    if (a.protocol === 'mailto:') tag('event', 'email_click');
-    else if (a.protocol === 'tel:') tag('event', 'phone_click');
+    if (a.protocol === 'mailto:') measure('email_click');
+    else if (a.protocol === 'tel:') measure('phone_click');
     else if (a.origin === origin) {
       if ((a.pathname === '/' && a.hash === '#contact') ||
           (a.pathname === location.pathname && services.has(a.pathname) && a.hash === '#enquire')) {
-        tag('event', 'contact_click');
+        measure('contact_click');
       } else if (a.pathname === '/assets/Usman_Iqbal_Resume.pdf') {
         // Opening the CV and explicitly requesting a download are separate actions.
-        tag('event', a.hasAttribute('download') ? 'resume_download' : 'resume_view');
+        measure(a.hasAttribute('download') ? 'resume_download' : 'resume_view');
       } else if (a.hasAttribute('download') && downloads.has(a.pathname)) {
-        tag('event', downloads.get(a.pathname), {
+        measure(downloads.get(a.pathname), {
           file_name: a.pathname.split('/').pop(),
           link_url: origin + a.pathname
         });
       } else if (a.pathname === '/resources/' && a.pathname !== location.pathname) {
-        tag('event', 'resources_click');
+        measure('resources_click');
       } else if (a.pathname === '/services/' && a.pathname !== location.pathname) {
-        tag('event', 'services_click');
+        measure('services_click');
+      } else if (services.has(a.pathname) && a.hash === '#sample') {
+        // A sample link has its own event, even when it crosses pages. Count each click once.
+        measure('review_sample_click', { link_url: origin + a.pathname + '#sample' });
       } else if (services.has(a.pathname) && a.pathname !== location.pathname) {
-        tag('event', 'service_click', { link_url: origin + a.pathname });
+        measure('service_click', { link_url: origin + a.pathname });
       } else if (a.pathname.startsWith('/toolkit/') && a.pathname !== location.pathname) {
-        tag('event', 'toolkit_click');
+        measure('toolkit_click');
       } else if (['/blog/', '/notes/', '/toolkit/', '/resources/', '/services/'].some(prefix => location.pathname.startsWith(prefix))) {
-        if (a.pathname.startsWith('/case-studies/')) tag('event', 'case_study_click');
-        else if (a.pathname === '/' && a.hash === '#services') tag('event', 'services_click');
+        if (a.pathname.startsWith('/case-studies/')) measure('case_study_click');
+        else if (a.pathname === '/' && a.hash === '#services') measure('services_click');
         else if (a.pathname === '/' && ['#si-workflows', '#approach', '#work', '#experience', '#cybersecurity'].includes(a.hash)) {
-          tag('event', 'portfolio_section_click');
+          measure('portfolio_section_click');
         }
       }
     }
@@ -127,14 +155,14 @@
   // Track explicit toolkit actions without collecting fields, notes, labels or file contents.
   if (location.pathname.startsWith('/toolkit/')) {
     document.addEventListener('ru:tool-download', () => {
-      if (enabled) tag('event', 'toolkit_download');
+      measure('toolkit_download');
     });
     document.addEventListener('ru:tool-copy', () => {
-      if (enabled) tag('event', 'toolkit_copy');
+      measure('toolkit_copy');
     });
   }
   document.addEventListener('ru:email-copied', () => {
-    if (enabled) tag('event', 'email_copy');
+    measure('email_copy');
   });
 
   function readChoice() {
