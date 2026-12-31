@@ -13,6 +13,7 @@
   <link rel="canonical" href="https://ranausman.dev/blog/health-ai-model-evaluation.html">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="How do you evaluate a health AI model before a pilot?">
@@ -103,7 +104,7 @@
         <p class="eyebrow"><i class="register" aria-hidden="true"></i>Health AI engineering</p>
         <h1 id="note-title">How do you evaluate a <em>health AI model</em> before a pilot?</h1>
         <p class="standfirst">A new build cuts the average error in half. It also stops returning a result for 30 of the hardest cases. Before you approve a pilot, ask to see both builds on the same inputs.</p>
-        <p class="author">By <a href="/#experience" rel="author">Rana Usman</a> <span aria-hidden="true">·</span> Technical Solution Architect <span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time> <span aria-hidden="true">·</span> 6 min read</p>
+        <p class="author">By <a href="/#experience" rel="author">Rana Usman</a> <span aria-hidden="true">·</span> Technical Solution Architect <span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time> <span aria-hidden="true">·</span> <span>Updated <time datetime="2026-12-31">31 December 2026</time></span> <span aria-hidden="true">·</span> 6 min read</p>
       </div>
       <div class="note-example" id="example">
         <fieldset>
@@ -171,6 +172,7 @@
           <p>While working on <a href="/case-studies/openvitals.html#engineering">OpenVitals camera timing</a>, I could replay a session and compare processing changes against synthetic controls. A replay helps identify what changed between builds. To measure accuracy, I still need an independent reference.</p>
           <p>For a review, I’d take one failed window and keep a short record of its origin. Engineers call this provenance. Include the device class, source timestamps, observed frame count, processing build, model version if applicable, quality rule, result or rejection reason, and reference status.</p>
           <p>Run that example through both versions. If the same estimate appears in both traces and only one reaches the screen, inspect the display rule first. If the input frames were already missing, replaying a processed signal cannot reconstruct them. You need a separate capture test.</p>
+          <p>Try the <a href="/blog/camera-pulse-replay-test.html#replay">14-event camera pulse replay test</a> with the app’s display code. It checks whether a late result can replace a newer one or reappear after the user taps Retry. The CSV uses synthetic events and requires no recordings.</p>
           <p>Decide which records the review needs and who can access or delete them. OpenVitals processes frames locally. A pilot team must also examine what its host app exports to logs, crash reports and support systems.</p>
         </section>
         <section id="testing" tabindex="-1">
@@ -264,7 +266,7 @@
       },
       "dateCreated": "2026-12-28",
       "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-31",
       "citation": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8273688/",
         "https://www.who.int/news/item/19-10-2023-who-outlines-considerations-for-regulation-of-artificial-intelligence-for-health",

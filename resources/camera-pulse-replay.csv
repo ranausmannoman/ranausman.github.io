@@ -1,0 +1,15 @@
+step,at_ms,event,attempt,token,source_ms,clock,expected_action,expected_screen
+1,0,start,A,,,,reset,empty
+2,8000,result,A,A1,7800,shared,show,A1
+3,8200,start,B,,,,reset,empty
+4,8400,result,A,A2,8000,shared,ignore,empty
+5,16600,result,B,B2,16400,shared,show,B2
+6,16700,result,B,B1,16200,shared,ignore,B2
+7,18400,tick,,,,,keep,B2
+8,18401,tick,,,,,clear,empty
+9,18601,result,B,B3,16600,shared,ignore,empty
+10,18700,result,B,B4,18701,shared,ignore,empty
+11,18800,result,B,B5,18700,unknown,ignore,empty
+12,18900,result,B,B6,18800,shared,show,B6
+13,19000,stop,B,,,,reset,empty
+14,19100,result,B,B7,18900,shared,ignore,empty
