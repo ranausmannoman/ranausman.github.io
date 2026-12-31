@@ -25,15 +25,15 @@
   <url><loc>https://ranausman.dev/toolkit/database-migration/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/toolkit/api-security/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/toolkit/interview/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/software-architecture/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/ai/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/ai/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/openai/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/anthropic/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/cybersecurity/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/robotics/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/space/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/quantum-computing/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/cybersecurity/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/robotics/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/space/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/quantum-computing/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://ranausman.dev/blog/software-technical-due-diligence.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/when-to-hire-a-solution-architect.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/migration-recovery-plan.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -51,6 +51,16 @@
   <url><loc>https://ranausman.dev/blog/multi-tenant-saas-architecture.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/legacy-modernization.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/cloud-migration-cost.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/icims-outage-january-restoration.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/minicpm-o-5-5-voice-agent-weights.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/ponypilot-china-two-million-registrations.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/california-quantum-computing-access-uc-san-diego.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/iss-cooling-loop-b-pump-restarted.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/wyoming-cyber-emergency-online-services.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/pudu-robotics-funding-manufacturing.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/samsung-c-lab-ces-2027-glucofit-rebostep.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/bytedance-seedworld-robot-training-results.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/2026-12-31/artemis-iii-short-stack-hydrogen-test.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-30/claude-desktop-privacy-sift-glistening-summit.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-30/playstation-ai-training-ps5-privacy.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-30/bytedance-ui-tars-mcp-npm-security.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -126,5 +136,5 @@
   <url><loc>https://ranausman.dev/blog/2026-12-27/aalto-quantum-processor-wiring.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/canada-quantum-champions-second-phase.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/blog/2026-12-27/cesium-atoms-one-fiber.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://ranausman.dev/cyber-news/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ranausman.dev/cyber-news/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
