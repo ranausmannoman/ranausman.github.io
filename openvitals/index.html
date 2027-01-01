@@ -8,13 +8,13 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0A0A0B">
   <title>OpenVitals SDK · Camera-based pulse sensing for wellness apps · Rana Usman</title>
-  <meta name="description" content="OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.">
+  <meta name="description" content="Try a synthetic pulse demo for the OpenVitals on-device rPPG SDK. Explore wellness app pilots, ML research, prototype limits and funding for validation.">
   <link rel="canonical" href="https://ranausman.dev/openvitals/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="OpenVitals SDK · Camera-based pulse sensing for wellness apps">
-  <meta property="og:description" content="OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.">
+  <meta property="og:description" content="Try a synthetic pulse demo for the OpenVitals on-device rPPG SDK. Explore wellness app pilots, ML research, prototype limits and funding for validation.">
   <meta property="og:url" content="https://ranausman.dev/openvitals/">
   <meta property="og:image" content="https://ranausman.dev/assets/social/openvitals-funding.png?v=ru-e8988992db33">
   <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="OpenVitals SDK is open for funding and wellness app pilots. A diagram connects a synthetic face to an illustrative pulse signal.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenVitals SDK · Camera-based pulse sensing for wellness apps">
-  <meta name="twitter:description" content="OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.">
+  <meta name="twitter:description" content="Try a synthetic pulse demo for the OpenVitals on-device rPPG SDK. Explore wellness app pilots, ML research, prototype limits and funding for validation.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/openvitals-funding.png?v=ru-e8988992db33">
   <meta name="twitter:image:alt" content="OpenVitals SDK is open for funding and wellness app pilots. A diagram connects a synthetic face to an illustrative pulse signal.">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/motherboard/board.css?v=ru-85df0a1b5e5e">
   <link rel="stylesheet" href="/motherboard/article.css?v=ru-c1219422f8a8">
   <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
-  <link rel="stylesheet" href="/motherboard/openvitals-brief.css?v=ru-81ec231ce7bd">
+  <link rel="stylesheet" href="/motherboard/openvitals-brief.css?v=ru-3ccf2cfc891e">
   <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
   <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
   <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
@@ -105,8 +105,8 @@
       </div>
       <p class="ov-limit">Research prototype for wellness apps. Accuracy is unverified. Do not use for medical decisions. <a href="#capture">See what the camera can estimate</a>.</p>
     </header>
-    <figure class="ov-instrument">
-      <figcaption><strong>Signal preview</strong><span>Illustration · No camera access</span></figcaption>
+    <figure class="ov-instrument" id="signal" tabindex="-1">
+      <figcaption><strong>Signal preview</strong><span>Synthetic trace · No camera access</span></figcaption>
       <fieldset class="ov-controls">
         <legend class="sr-only">Choose a simulated camera condition</legend>
         <div class="ov-picker">
@@ -143,9 +143,9 @@
   </g>
   <g stroke="#647d8c"><rect x="319" y="77" width="278" height="162" rx="9" fill="#0d1922"/><path d="M330 163h256m-256-34h256m-256 70h256M359 105v108m49-108v108m50-108v108m50-108v108m50-108v108" opacity=".45"/><path d="M339 93h19m-19 129h19M568 93h9m-9 129h9" stroke-width="2"/></g>
   <g stroke="url(#ov-line)" stroke-width="3.6">
-    <path class="ov-wave" transform="translate(-4 0) scale(.986 1)" d="M343 165q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1"/>
-    <path class="ov-shift" d="M335 148l10-7 4-16 17 50 8-12 9 4 13-8 11-44 13 75 12-4 13-51 8 12 6-35 13 60 7-9 5 44 17-48 8 10 4-44 14 75 10-9 6-38 8 19 11 5 10-27 10 14"/>
-    <path class="ov-drop" d="M335 157l12 2 11-2 10-5 7 9 8-4 13 1 8-8 9 10 7-4 10 1 11 5 8-7 6 3 13-3 8 6 8-5 8-2 11 3 10-6 8 9 10-4 16 1 10-5 7 5 10 1 9-4 8 6"/>
+    <path pathLength="100" class="ov-wave" transform="translate(-4 0) scale(.986 1)" d="M343 165q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1q6 0 10-1c6-1 7-8 8-19s3-26 7-26 6 11 6 21 2 16 6 17 5-7 10-6 6 12 13 13l3 1"/>
+    <path pathLength="100" class="ov-shift" d="M335 148l10-7 4-16 17 50 8-12 9 4 13-8 11-44 13 75 12-4 13-51 8 12 6-35 13 60 7-9 5 44 17-48 8 10 4-44 14 75 10-9 6-38 8 19 11 5 10-27 10 14"/>
+    <path pathLength="100" class="ov-drop" d="M335 157l12 2 11-2 10-5 7 9 8-4 13 1 8-8 9 10 7-4 10 1 11 5 8-7 6 3 13-3 8 6 8-5 8-2 11 3 10-6 8 9 10-4 16 1 10-5 7 5 10 1 9-4 8 6"/>
   </g>
   <g stroke="#688a9f" stroke-width="1.5" opacity=".86"><path d="M355 0v18l25 25h123l20 20h65M372 0v13l20 20h163l31-31M582 315v-20l-21-21H392l-23 23H265M599 315v-24l-27-27H364l-22 22h-28"/><circle cx="591" cy="63" r="3"/><circle cx="311" cy="286" r="3"/><circle cx="262" cy="297" r="3"/></g>
 </svg>
@@ -156,11 +156,44 @@
           </div>
         </div>
       </fieldset>
+      <a href="#pipeline" class="ov-map-link">Follow the signal through the SDK <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
     </figure>
   </div>
+  <section id="pipeline" tabindex="-1" class="ov-pipeline" aria-labelledby="ov-flow">
+    <div class="ov-section-title">
+      <p class="ov-marker"><span aria-hidden="true">01</span> Interactive SDK diagram</p>
+      <h2 id="ov-flow">From a frame to a decision</h2>
+      <p>Choose a condition in the <a class="ov-text" href="#signal">synthetic preview</a>. Follow the signal through the diagram to see what the app could show. Open each stage to inspect its role.</p>
+      <p>These examples illustrate product behavior. This page uses no camera, health records, private SDK code or running ML models.</p>
+      <a class="ov-inline" href="/blog/on-device-health-app-architecture.html">Design an on-device wellness check <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+    </div>
+    <div class="ov-detail ov-branches">
+      <div class="ov-route">
+        <details open><summary><span>01</span> Frame sampling</summary>
+          <p>The camera path would sample changes in reflected light over time. The drawing above substitutes a prewritten trace.</p>
+        </details>
+        <details><summary><span>02</span> Signal quality</summary>
+          <p>Movement and weak light can interfere with the signal. A check should be allowed to end without a number. A previous attempt must never supply a replacement.</p>
+          <a class="ov-inline" href="/blog/camera-pulse-replay-test.html">Replay a late result <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+        </details>
+        <details><summary><span>03</span> App response</summary>
+          <p>In a pilot, the app would check the attempt ID and age of a result before displaying it. Someone who skips the check should still be able to use the wellness feature.</p>
+        </details>
+        <div class="ov-response">
+          <span class="ov-steady-path">Steady → Offer an estimate</span>
+          <span class="ov-motion-path">Movement → Offer a retry</span>
+          <span class="ov-light-path">Low light → Continue without a result</span>
+        </div>
+      </div>
+      <details class="ov-fork"><summary><span>ML</span> Separate on-device model path</summary>
+        <p>Face analysis and blood pressure research use separate model files. A usable pulse trace cannot establish whether a model is accurate. Each proposed output needs its own reference check.</p>
+        <a class="ov-inline" href="#models">See the model inventory <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a>
+      </details>
+    </div>
+  </section>
   <section id="capture" tabindex="-1" class="ov-state" aria-labelledby="ov-built">
     <div class="ov-section-title">
-      <p class="ov-marker"><span aria-hidden="true">01</span> Webcam results</p>
+      <p class="ov-marker"><span aria-hidden="true">02</span> Webcam results</p>
       <h2 id="ov-built">What can OpenVitals capture today?</h2>
       <p>Pulse rate is the only reading the Mac prototype has returned live so far, and it appears intermittently. It also estimated breathing rate during replay. Neither estimate has been verified against a reference device.</p>
       <p>The SDK uses remote photoplethysmography (rPPG). It looks for a rhythm in the light reflected from the skin. If movement or a change in lighting disrupts the signal, the SDK can withhold a reading.</p>
@@ -178,7 +211,7 @@
   </section>
   <section id="models" tabindex="-1" class="ov-models" aria-labelledby="ov-ml">
     <div class="ov-section-title">
-      <p class="ov-marker"><span aria-hidden="true">02</span> Machine learning</p>
+      <p class="ov-marker"><span aria-hidden="true">03</span> Machine learning</p>
       <h2 id="ov-ml">Where do the ML models fit?</h2>
       <p>We’re building the SDK around a shared signal processing engine. It estimates pulse from camera data. We integrate pretrained machine learning models separately for face analysis and blood pressure research.</p>
       <p>The SDK covers <strong>12 research categories</strong>, including oxygen saturation, pulse patterns and derived wellness scores. Some require a profile or separate measurements. A webcam alone cannot supply all 12.</p>
@@ -197,7 +230,7 @@
   </section>
   <section id="funding" tabindex="-1" class="ov-funding" aria-labelledby="ov-investors">
     <div class="ov-section-title">
-      <p class="ov-marker"><span aria-hidden="true">03</span> For investors</p>
+      <p class="ov-marker"><span aria-hidden="true">04</span> For investors</p>
       <h2 id="ov-investors">What would funding support?</h2>
       <p>We’re seeking funding to improve pulse consistency on webcams and phones, then compare estimates with a reference monitor in an independent study.</p>
       <p>Breathing rate and pulse variability would come next, each with its own reference test. Blood pressure and oxygen saturation would need separate studies before anyone could rely on them.</p>
@@ -215,7 +248,7 @@
   </section>
   <section id="pilot" tabindex="-1" class="ov-pilot" aria-labelledby="ov-founders">
     <div class="ov-section-title">
-      <p class="ov-marker"><span aria-hidden="true">04</span> For founders</p>
+      <p class="ov-marker"><span aria-hidden="true">05</span> For founders</p>
       <h2 id="ov-founders">Pilot the SDK in your app.</h2>
       <p>Bring one wellness use case and the devices your customers use. We can design a small pilot together. The SDK targets iOS, Android, macOS, Windows and Linux.</p>
       <a class="ov-button ov-secondary" href="mailto:usman@ranausman.dev?subject=OpenVitals%20SDK%20pilot">Email about a pilot <span class="ui-arrow arrow-up-right" aria-hidden="true">↗</span></a>
@@ -233,7 +266,7 @@
   </aside>
 </main>
 <footer class="page note-footer">
-  <p>© 2026 Rana Usman · Lahore, Pakistan</p>
+  <p>© 2027 Rana Usman · Lahore, Pakistan</p>
   <a href="/services/">Services</a>
   <a href="/resources/">Worksheets</a>
   <a href="/blog/">Blog</a>
@@ -249,7 +282,7 @@
       "@id": "https://ranausman.dev/openvitals/",
       "url": "https://ranausman.dev/openvitals/",
       "name": "OpenVitals SDK · Camera-based pulse sensing for wellness apps",
-      "description": "OpenVitals is an on-device rPPG SDK for digital health and wellness apps. Explore webcam test results, funding for validation and pilot opportunities.",
+      "description": "Try a synthetic pulse demo for the OpenVitals on-device rPPG SDK. Explore wellness app pilots, ML research, prototype limits and funding for validation.",
       "inLanguage": "en",
       "image": "https://ranausman.dev/assets/social/openvitals-funding.png?v=ru-e8988992db33",
       "isPartOf": {
@@ -264,9 +297,11 @@
       "relatedLink": [
         "https://ranausman.dev/case-studies/openvitals.html",
         "https://ranausman.dev/blog/health-ai-model-evaluation.html",
-        "https://ranausman.dev/services/healthcare-software-architecture/"
+        "https://ranausman.dev/services/healthcare-software-architecture/",
+        "https://ranausman.dev/blog/on-device-health-app-architecture.html",
+        "https://ranausman.dev/blog/camera-pulse-replay-test.html"
       ],
-      "dateModified": "2026-12-30",
+      "dateModified": "2027-01-01",
       "publisher": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",

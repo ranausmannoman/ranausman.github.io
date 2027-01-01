@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-elem 'self' https://www.googletagmanager.com/gtag/; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Database migration simulator · Rana Usman</title>
+  <meta name="description" content="Trace two proposals and two orders across a simulated database cutover. Change the import, freeze writes and decide whether it is safe to return.">
+  <link rel="canonical" href="https://ranausman.dev/toolkit/migration-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rana Usman">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Database migration simulator">
+  <meta property="og:description" content="Trace two proposals and two orders across a simulated database cutover. Change the import, freeze writes and decide whether it is safe to return.">
+  <meta property="og:url" content="https://ranausman.dev/toolkit/migration-simulator/">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/lab/migration.png?v=ru-640bbc72ed21">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Database migration simulator · Rana Usman">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Database migration simulator">
+  <meta name="twitter:description" content="Trace two proposals and two orders across a simulated database cutover. Change the import, freeze writes and decide whether it is safe to return.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/lab/migration.png?v=ru-640bbc72ed21">
+  <meta name="twitter:image:alt" content="Database migration simulator · Rana Usman">
+  <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
+  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-a535bdec09ee">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-e2291e842cf5">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-08949f728dc5">
+  <script src="/motherboard/finish.js?v=ru-2e44f6c380d8" blocking="render"></script>
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-85df0a1b5e5e">
+  <link rel="stylesheet" href="/motherboard/article.css?v=ru-c1219422f8a8">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
+  <link rel="stylesheet" href="/motherboard/review.css?v=ru-39949374574b">
+  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
+  <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
+  <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
+  <link rel="stylesheet" href="/toolkit/toolkit.css?v=ru-aedbfa991dd5">
+  <link rel="stylesheet" href="/toolkit/lab/workbench.css?v=ru-199d69693dd4">
+  <script src="/toolkit/toolkit.js?v=ru-3f90396c1f04" defer></script>
+  <script src="/toolkit/lab/decisions.js?v=ru-667f1ea23318" defer></script>
+  <script src="/toolkit/lab/workbench.js?v=ru-bd2d04cf698e" defer></script>
+</head>
+<body class="note-page">
+  <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="field-via"><circle r="2.25"/><circle r=".65"/></g><g id="field-soic"><rect x="0" y="-13" width="34" height="26" rx="2"/><circle cx="6" cy="-7" r="1.7"/><path d="M5-13v-5h3v5m4 0v-5h3v5m4 0v-5h3v5m4 0v-5h3v5 M5 13v5h3v-5m4 0v5h3v-5m4 0v5h3v-5m4 0v5h3v-5 M-4-8v-9h7"/></g><g id="field-qfn"><rect x="0" y="-16" width="32" height="32" rx="2"/><path d="M4-16v-4m5 4v-4m5 4v-4m5 4v-4m5 4v-4 M4 16v4m5-4v4m5-4v4m5-4v4m5-4v4 M32-9h4m-4 6h4m-4 6h4m-4 6h4 M4-11h4v4"/></g><g id="field-crystal"><rect x="0" y="-7" width="30" height="14" rx="6"/><path d="M2-5h-3v10h3m26-10h4v10h-4"/><rect x="9" y="14" width="9" height="4" rx=".7"/></g><g id="field-header"><rect x="0" y="-9" width="48" height="18" rx="2"/><path d="M4-5h4v4H4zm0 7h4v4H4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4z"/></g><g id="field-test"><circle r="4"/><circle r="1.5"/><path d="M7-8h12m-6-5v11"/></g><g id="field-choke"><rect x="0" y="-13" width="27" height="26" rx="4"/><path d="M4-9h19v18H4z M6-13v-4h15v4M6 13v4h15v-4"/><rect x="34" y="-3" width="9" height="5"/></g><g id="field-array"><path d="M0-9h13v5H0zM0 2h13v5H0zM19-4h13v5H19z M3-9v5m7-5v5M3 2v5m7-5v5m12-11v5m7-5v5"/></g></defs>
+<svg x="1.2%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(1 1)">
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M0 0l12 12"/><line x1="12" y1="12" x2="12" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M12 0l-16 16"/><line x1="-4" y1="16" x2="-4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M-4 0l4 4"/><line x1="0" y1="4" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M4 0l12 12"/><line x1="16" y1="12" x2="16" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M0 0l4 4"/><line x1="4" y1="4" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M8 0l12 12"/><line x1="20" y1="12" x2="20" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M4 0l4 4"/><line x1="8" y1="4" x2="8" y2="100%"/></svg>
+<svg x="8" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="8" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="25%" width="1" height="1" overflow="visible"><path d="M20 0h27l33 -33H100"/><path d="M16 5h32l33 -33H100"/><use class="etched-parts" href="#field-header" transform="translate(100 -33)"/></svg>
+<svg x="0" y="76%" width="1" height="1" overflow="visible"><path d="M4 0h38l19 -19H166"/><use class="etched-parts" href="#field-test" transform="translate(166 -19)"/></svg></g></svg>
+<svg x="98.4%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(-1 1)">
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M0 0l16 16"/><line x1="16" y1="16" x2="16" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="0" y1="0" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M4 0l16 16"/><line x1="20" y1="16" x2="20" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="4" y1="0" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="14%" width="1" height="1" overflow="visible"><path d="M20 0h27l32 32H134"/><path d="M16 5h32l32 32H134"/><use class="etched-parts" href="#field-soic" transform="translate(134 32)"/></svg>
+<svg x="0" y="68%" width="1" height="1" overflow="visible"><path d="M4 0h38l23 -23H79"/><use class="etched-parts" href="#field-crystal" transform="translate(79 -23)"/></svg></g></svg>
+<svg x="56%" y="93" width="1" height="1" overflow="visible"><g class="etched-traces"><path d="M2 -85v46l59 59h121"/><path d="M7 -89v50l59 59h116"/><path d="M12 -93v54l59 59h111"/><use class="etched-parts" href="#field-array" transform="translate(182 23)"/></g></svg>
+<svg class="pcb-field" data-seed="989" width="100%" height="100%" viewBox="0 0 1366 900" preserveAspectRatio="none"><path class="etched-traces" d="M110 31H167l0 0V31H339M110 34H167l0 0V34H339M110 31V98l-66 66H44V282M113 31V98l-66 66H47V282M339 31H426l82 82V113H552M552 113H623l49 -49V64H742M552 116H623l49 -49V67H742M552 113V119l-87 87H453V216M555 113V119l-87 87H456V216M742 64H763l54 54V118H902M742 67H763l54 54V121H902M902 118H954l55 -55V63H1092M902 121H954l55 -55V66H1092M902 118V158l-7 7H895V323M905 118V158l-7 7H898V323M902 118h23l23 23h13M1092 63H1137l35 35V98H1204M1092 63V176l5 5H1097V326M1092 63h37l27 27h13M1204 98V134l122 122H1326V294M1207 98V134l122 122H1329V294M44 282H122l26 26V308H275M44 285H122l26 26V311H275M44 282V325l84 84H128V485M44 282h24l9 9h13M275 308H322l92 -92V216H453M275 311H322l92 -92V219H453M275 308V343l-8 8H267V452M275 308h38l18 18h13M453 216V379l8 8H461V473M456 216V379l8 8H464V473M684 252H714l71 71V323H895M684 255H714l71 71V326H895M684 252V293l-15 15H669V390M687 252V293l-15 15H672V390M895 323V352l-72 72H823V446M898 323V352l-72 72H826V446M895 323h24l21 21h13M1097 326H1177l32 -32V294H1326M1097 329H1177l32 -32V297H1326M1326 294h25l15 15h13M128 485H207l33 -33V452H267M267 452H397l21 21V473H461M267 455H397l21 21V476H461M267 452h51l18 18h13M461 473V529l48 48H509V618M464 473V529l48 48H512V618M1009 499V544l108 108H1117V670M1012 499V544l108 108H1120V670M1243 491h22l12 12h13M136 634H172l52 -52V582H319M319 582V696l5 5H324V822M322 582V696l5 5H327V822M509 618V682l-63 63H446V868M512 618V682l-63 63H449V868M741 585H803l67 67V652H891M741 585V625l-95 95H646V790M744 585V625l-95 95H649V790M891 652H977l18 18V670H1117M891 655H977l18 18V673H1117M891 652V681l-18 18H873V819M1117 670H1146l1 -1V669H1243M1117 673H1146l1 -1V672H1243M1117 670V698l-86 86H1031V798M1117 670h29l15 15h13M1243 669V779l51 51H1294V871M1246 669V779l51 51H1297V871M102 819H150l3 3V822H324M324 822H368l46 46V868H446M324 825H368l46 46V871H446M324 822h37l20 20h13M646 790H705l29 29V819H873M646 793H705l29 29V822H873M646 790h23l25 25h13M873 819H919l21 -21V798H1031M873 822H919l21 -21V801H1031M1031 798H1157l73 73V871H1294M1031 801H1157l73 73V874H1294M1294 871h38l16 16h13"/><g class="etched-parts"><use href="#field-header" transform="translate(110 31) scale(0.8)"/><use href="#field-header" transform="translate(339 31) rotate(90) scale(0.65)"/><use href="#field-header" transform="translate(552 113) scale(0.65)"/><use href="#field-soic" transform="translate(742 64) rotate(180) scale(1.85)"/><use href="#field-via" transform="translate(902 118) scale(0.8)"/><use href="#field-array" transform="translate(961 141) scale(.6)"/><use href="#field-via" transform="translate(1092 63) rotate(90) scale(0.8)"/><use href="#field-array" transform="translate(1169 90) scale(.6)"/><use href="#field-via" transform="translate(1204 98) rotate(90) scale(1.35)"/><use href="#field-via" transform="translate(44 282) rotate(180)"/><use href="#field-array" transform="translate(90 291) scale(.6)"/><use href="#field-qfn" transform="translate(275 308) rotate(270) scale(1.85)"/><use href="#field-array" transform="translate(344 326) scale(.6)"/><use href="#field-via" transform="translate(453 216) scale(0.65)"/><use href="#field-choke" transform="translate(684 252) rotate(270) scale(0.8)"/><use href="#field-soic" transform="translate(895 323)"/><use href="#field-array" transform="translate(953 344) scale(.6)"/><use href="#field-header" transform="translate(1097 326) rotate(270) scale(0.8)"/><use href="#field-choke" transform="translate(1326 294) scale(1.85)"/><use href="#field-array" transform="translate(1379 309) scale(.6)"/><use href="#field-array" transform="translate(128 485) rotate(270) scale(1.85)"/><use href="#field-via" transform="translate(267 452) rotate(180) scale(1.35)"/><use href="#field-array" transform="translate(349 470) scale(.6)"/><use href="#field-via" transform="translate(461 473) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(669 390) rotate(270) scale(1.35)"/><use href="#field-choke" transform="translate(823 446) rotate(90) scale(0.65)"/><use href="#field-via" transform="translate(1009 499) rotate(180) scale(0.65)"/><use href="#field-array" transform="translate(1243 491) rotate(270) scale(0.65)"/><use href="#field-array" transform="translate(1290 503) scale(.6)"/><use href="#field-qfn" transform="translate(136 634) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(319 582) rotate(270)"/><use href="#field-array" transform="translate(509 618) scale(0.65)"/><use href="#field-via" transform="translate(741 585) rotate(270) scale(0.8)"/><use href="#field-via" transform="translate(891 652) rotate(180) scale(0.8)"/><use href="#field-soic" transform="translate(1117 670) scale(0.65)"/><use href="#field-array" transform="translate(1174 685) scale(.6)"/><use href="#field-qfn" transform="translate(1243 669) rotate(90) scale(0.65)"/><use href="#field-soic" transform="translate(102 819) rotate(270)"/><use href="#field-via" transform="translate(324 822) rotate(180)"/><use href="#field-array" transform="translate(394 842) scale(.6)"/><use href="#field-array" transform="translate(446 868) rotate(180) scale(0.8)"/><use href="#field-choke" transform="translate(646 790) scale(0.65)"/><use href="#field-array" transform="translate(707 815) scale(.6)"/><use href="#field-choke" transform="translate(873 819) rotate(180)"/><use href="#field-via" transform="translate(1031 798) rotate(180) scale(1.85)"/><use href="#field-array" transform="translate(1294 871) rotate(90) scale(1.85)"/><use href="#field-array" transform="translate(1361 887) scale(.6)"/></g></svg>
+</svg>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><svg class="mast-etch" width="0" height="0" aria-hidden="true" focusable="false" viewBox="0 0 1366 68" preserveAspectRatio="xMidYMid slice">
+  <g class="etched-traces" transform="translate(133 0)"><path d="M-200 43H116l24-24h175l23 23h46l18-18h94l15 15h100m-811 9H118l24-24h170l23 23h52l18-18h90l15 15h101 M635 3v17l17 17h88l20 20h125l28-28h206l21 21h340m-843-50v16l17 17h88l20 20h120l28-28h211l21 21h337"/></g>
+  <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
+</svg><div class="mast-inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Case studies</a><a href="/blog/">Blog</a><a href="/toolkit/" aria-current="true">Toolkit</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
+  <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Case studies</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>AI workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/services/"><span>+</span>Services</a></li><li><a href="/resources/"><span>+</span>Worksheets</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/toolkit/"><span>+</span>Architecture tools</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
+  </details>
+  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
+    <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
+  </button></div>
+</div></header>
+<main class="page kit" id="main" tabindex="-1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/toolkit/">Architecture Toolkit</a><span aria-hidden="true">/</span><span aria-current="page">Migration simulator</span></nav>
+  <header class="lab-intro">
+    <div>
+      <p class="kit-tag">Cutover rehearsal · Free tool</p>
+      <h1>Database migration <em>simulator</em></h1>
+      <p>Replay a bad import, reconcile orders written during a copy and see which receipts survive a rollback. Try it in your browser.</p>
+    </div>
+    <svg viewBox="0 0 304 184" class="lab-emblem" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <g opacity=".58"><path d="M5 18H32L67 53H93M5 24H29L64 59H93M15 129h23l27-27h30m-4 16-36 36H7m0 7h51l36-36M211 62h28l36-36h23m-87 43h32l36-36h19M211 114h31l25 25h31m-87-18h28l25 25h19"/>
+ <circle cx="15" cy="129" r="4"/><circle cx="281" cy="146" r="4"/><path d="M131 19V2m8 17V2m31 163v16m9-16v16"/></g>
+ <path d="M98 22h98l28 28v95l-16 16H98l-18-18V40Z" fill="var(--surface-2)"/>
+ <path d="M104 34h87l21 21v82l-12 12h-96l-12-12V46Z" fill="var(--surface)" stroke="var(--metal-3)"/>
+ <g stroke-width="3.25" transform="translate(104 44)"><ellipse cx="29" cy="22" rx="20" ry="9"/><path d="M9 22v42c0 11 41 11 41 0V22M9 40c0 12 41 12 41 0M9 54c0 11 41 11 41 0M60 31h27l-9-9m9 9-9 9M86 65H59l9 9m-9-9 9-9"/></g>
+ <g fill="currentColor" stroke="none"><path d="M105 22v-8h8v8m39 0v-8h8v8m8 0v-8h8v8m-72 139v8h8v-8m8 0v8h8v-8m8 0v8h8v-8M80 74h-8v8h8m0 9h-8v8h8m144-21h8v8h-8m0 8h8v8h-8M270 65h17v6h-17zm-3 13h9v6h-9zM29 74h13v6H29zm16 0h10v6H45z"/><circle cx="89" cy="34" r="3"/></g></svg>
+  </header>
+  <div class="lab-grid" data-model="migration">
+    <div class="lab-controls">
+      <h2 id="migration-inputs">Rehearse the switch</h2>
+      <p class="lab-scope">Fictional records only. Each preset replaces all choices. A held cutover stops the exercise before order B18.</p>
+      <p class="lab-before"><a href="#migration-results">Jump to result ↓</a> <span class="lab-status"><span>Editing needs JavaScript.</span><span>Updates as you edit.</span></span></p>
+      <fieldset aria-labelledby="migration-inputs" disabled>
+        <div class="lab-presets"><span>Examples</span><button type="button" data-preset="0">Clean fallback</button><button type="button" data-preset="1">Lost order</button><button type="button" data-preset="2">Dual writes</button></div>
+        <div class="lab-fields">
+          <div class="lab-field"><label for="migration-map">Import two proposals</label><span class="lab-picker"><select id="migration-map" name="migration-map" aria-describedby="migration-map-error"><option value="0" selected>Swap the project IDs</option><option value="1">Keep the original owners</option><option value="2">Drop the second proposal</option></select><span aria-hidden="true">Swap the project IDs</span></span><small id="migration-map-error" hidden>Choose an option.</small></div>
+          <div class="lab-field"><label for="migration-write">Writes during the copy</label><span class="lab-picker"><select id="migration-write" name="migration-write" aria-describedby="migration-write-error"><option value="0" selected>B17 on original only</option><option value="1">No writes</option><option value="2">B17 on both systems</option></select><span aria-hidden="true">B17 on original only</span></span><small id="migration-write-error" hidden>Choose an option.</small></div>
+          <div class="lab-field"><label for="migration-catchup">Before switching traffic</label><span class="lab-picker"><select id="migration-catchup" name="migration-catchup" aria-describedby="migration-catchup-error"><option value="0" selected>Trust the initial copy</option><option value="1">Reconcile and freeze writes</option></select><span aria-hidden="true">Trust the initial copy</span></span><small id="migration-catchup-error" hidden>Choose an option.</small></div>
+          <div class="lab-field"><label for="migration-response">Order B18 lands after cutover</label><span class="lab-picker"><select id="migration-response" name="migration-response" aria-describedby="migration-response-error"><option value="0" selected>Route back immediately</option><option value="1">Freeze, replay and verify</option><option value="2">Write only to target</option></select><span aria-hidden="true">Route back immediately</span></span><small id="migration-response-error" hidden>Choose an option.</small></div>
+        </div>
+      </fieldset>
+      <div class="kit-actions"><button type="button" class="kit-btn secondary" data-show disabled>View result</button><button type="button" data-reset disabled>Reset example</button></div>
+      <span class="sr-only lab-message" role="status" aria-atomic="true"></span>
+    </div>
+    <section class="lab-output" tabindex="-1" id="migration-results" aria-label="Database migration simulator results">
+      <div class="lab-data"><p class="lab-key">Release decision</p><h3 class="lab-reading">Hold cutover</h3><ol class="lab-path path" role="list"><li><span>Source</span><i aria-hidden="true"></i><b>2 rows</b></li><li><span>Import</span><i aria-hidden="true"></i><b>2 rows</b></li><li><span>Ownership</span><i aria-hidden="true"></i><b>2 failed</b></li><li><span>Switch</span><i aria-hidden="true"></i><b>Held</b></li></ol><p class="lab-meaning">Both rows arrived, but each customer would see the other project’s proposal. Repair the ID map and retest access as each owner. Order B17 exists only on the original system. Freeze writes and replay it once before directing customers to the copy.</p><dl class="lab-metrics"><div><dt>P-17 · expected Apron</dt><dd>Tote</dd></div><div><dt>P-24 · expected Tote</dt><dd>Apron</dd></div><div><dt>B17 · during copy</dt><dd>Target missing</dd></div><div><dt>B18 · after switch</dt><dd>Switch held</dd></div></dl></div>
+      <p class="lab-invalid" hidden>Correct the highlighted entries to resume calculations.</p>
+      <div class="kit-actions"><button type="button" class="kit-btn" data-save disabled>Download report (.md)</button><a href="#migration-map">Edit inputs</a></div>
+    </section>
+  </div>
+  <div class="lab-lower"><section class="kit-copy"><h2>Why do two correct counts fail?</h2><p>Apron owns P-17. Tote owns P-24. Swap the owners and each project still has one proposal. A check on totals passes. A check on the project and proposal together fails. A missing row and a row visible to the wrong customer need different repairs.</p><p>Select “Lost order” to see a second failure. B18 arrives on the replacement after the last shared checkpoint. Sending traffic back without copying B18 means a customer has a receipt for an order the original store cannot find.</p></section><section class="kit-copy"><h2>What does reconciliation assume?</h2><p>The exercise uses stable IDs. Reconciling B17 means comparing both copies, resolving duplicate receipts, then preventing further writes to the old store. Returning B18 assumes one verified replay with external notifications suppressed. Real systems need evidence for each of these steps.</p><p>Run the <a href="/toolkit/database-migration/">ten migration validation checks</a> on a private rehearsal. For changes to the queries themselves, see the <a href="https://aws.amazon.com/blogs/modernizing-with-aws/formal-and-game-theoretic-testing-for-sql-query-migration-validation/">AWS example of testing translated SQL</a>.</p></section></div>
+  <section class="kit-next" aria-labelledby="next-title">
+    <div><h2 id="next-title">What would stop your cutover?</h2><p>Get a review of one workflow, the evidence needed to switch and the fallback if a new order lands.</p><p><a class="kit-enquiry" href="/services/migration-readiness-review/">Explore the migration review <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></p></div>
+    <nav aria-label="Related architecture resources"><a href="/blog/saas-migration-live-traffic.html">Move a live SaaS workflow <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/services/migration-readiness-review/#sample">Read the sample decision <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/migration-recovery-plan.html">Recover a booking after cutover <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/architecture-lab/">Explore the Architecture Lab <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/">All architecture tools <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></nav>
+  </section>
+</main>
+<footer class="page note-footer">
+  <p>© 2027 Rana Usman · Lahore, Pakistan</p>
+  <a href="mailto:usman@ranausman.dev">usman@ranausman.dev</a>
+  <a href="/blog/">Blog</a>
+  <a href="/">Back to portfolio</a>
+  <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause motion</button>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ranausman.dev/toolkit/migration-simulator/",
+      "url": "https://ranausman.dev/toolkit/migration-simulator/",
+      "name": "Database migration simulator",
+      "description": "Trace two proposals and two orders across a simulated database cutover. Change the import, freeze writes and decide whether it is safe to return.",
+      "inLanguage": "en",
+      "dateModified": "2027-01-01",
+      "image": "https://ranausman.dev/assets/social/lab/migration.png?v=ru-640bbc72ed21",
+      "isPartOf": {
+        "@id": "https://ranausman.dev/toolkit/"
+      },
+      "breadcrumb": {
+        "@id": "https://ranausman.dev/toolkit/migration-simulator/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://ranausman.dev/toolkit/migration-simulator/#app"
+      },
+      "publisher": {
+        "@id": "https://ranausman.dev/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ranausman.dev/toolkit/migration-simulator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ranausman.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Architecture Toolkit",
+          "item": "https://ranausman.dev/toolkit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Migration simulator",
+          "item": "https://ranausman.dev/toolkit/migration-simulator/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://ranausman.dev/toolkit/migration-simulator/#app",
+      "name": "Database migration simulator",
+      "url": "https://ranausman.dev/toolkit/migration-simulator/",
+      "description": "Trace two proposals and two orders across a simulated database cutover. Change the import, freeze writes and decide whether it is safe to return.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript enabled",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://ranausman.dev/assets/social/lab/migration.png?v=ru-640bbc72ed21",
+      "publisher": {
+        "@id": "https://ranausman.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ranausman.dev/#person",
+      "name": "Rana Usman",
+      "jobTitle": "Technical Solution Architect",
+      "url": "https://ranausman.dev/"
+    }
+  ]
+}
+</script>
+</body>
+</html>

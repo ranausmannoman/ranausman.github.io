@@ -9,13 +9,13 @@
   <meta name="theme-color" content="#0A0A0B">
   <title>Software architecture guides and case studies · Rana Usman</title>
   <meta name="author" content="Rana Usman">
-  <meta name="description" content="Compare microservices with a modular monolith, keep customer data separate in a multi-tenant SaaS app and estimate cloud migration costs with worked examples.">
+  <meta name="description" content="Plan a live SaaS migration, check a software handover and compare cloud costs with worked examples, architecture guides and case studies.">
   <link rel="canonical" href="https://ranausman.dev/blog/topics/software-architecture/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Software architecture guides and case studies">
-  <meta property="og:description" content="Compare microservices with a modular monolith, keep customer data separate in a multi-tenant SaaS app and estimate cloud migration costs with worked examples.">
+  <meta property="og:description" content="Plan a live SaaS migration, check a software handover and compare cloud costs with worked examples, architecture guides and case studies.">
   <meta property="og:url" content="https://ranausman.dev/blog/topics/software-architecture/">
   <meta property="og:image" content="https://ranausman.dev/assets/social/topics/software-architecture.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Software architecture · Three modular building blocks">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Software architecture guides and case studies">
-  <meta name="twitter:description" content="Compare microservices with a modular monolith, keep customer data separate in a multi-tenant SaaS app and estimate cloud migration costs with worked examples.">
+  <meta name="twitter:description" content="Plan a live SaaS migration, check a software handover and compare cloud costs with worked examples, architecture guides and case studies.">
   <meta name="twitter:image" content="https://ranausman.dev/assets/social/topics/software-architecture.png">
   <meta name="twitter:image:alt" content="Software architecture · Three modular building blocks">
   <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
@@ -109,6 +109,36 @@
       <p>A client needs to test a release while engineers continue shipping changes. See how a Technical Solution Architect turns that constraint into a rollout plan.</p>
     </div>
   </article>
+  <section class="topic-group" aria-labelledby="practical-guides">
+    <div class="ruled-title"><h2 id="practical-guides">Planning a launch, handover or migration</h2></div>
+    <div class="topic-stories">
+      <article>
+        <div class="kicker">Product launch</div>
+        <h3><a href="/blog/ai-built-mvp-production-readiness.html">Is your AI-built MVP ready for production? <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Test a paid beta with two tenants, a duplicate checkout and a model outage. Learn which failures should stop a launch and which can wait.</p>
+      </article>
+      <article>
+        <div class="kicker">Agency handover</div>
+        <h3><a href="/blog/software-agency-handover.html">How to take over software from another agency <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Use a scheduled invoice run to test a software handover. Check ownership, delivery and recovery before the outgoing agency steps away.</p>
+      </article>
+      <article>
+        <div class="kicker">Live SaaS migration</div>
+        <h3><a href="/blog/saas-migration-live-traffic.html">How to migrate a live SaaS app one tenant at a time <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Move one SaaS tenant while others stay on the old workflow. Rehearse delayed jobs, routing changes and the conditions that would force a pause.</p>
+      </article>
+      <article>
+        <div class="kicker">Cloud operations</div>
+        <h3><a href="/blog/reduce-aws-costs.html">How to reduce AWS costs without rebuilding your app <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Start with one workload and a cost per completed job. A worked AWS budget shows when shorter operating hours save money and when slower jobs erase it.</p>
+      </article>
+      <article>
+        <div class="kicker">Acquisition diligence</div>
+        <h3><a href="/blog/software-acquisition-technical-review.html">Buying a SaaS product? Test the cost of running it <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></h3>
+        <p>Check whether a software acquisition depends on seller discounts, shared infrastructure or unpaid support. Rebuild the operating budget from one test tenant.</p>
+      </article>
+    </div>
+  </section>
   <section class="topic-group" aria-labelledby="leadership">
     <div class="ruled-title"><h2 id="leadership">Decisions for founders and engineering leads</h2></div>
     <div class="topic-stories">
@@ -261,7 +291,7 @@
       "@id": "https://ranausman.dev/blog/topics/software-architecture/",
       "url": "https://ranausman.dev/blog/topics/software-architecture/",
       "name": "Software architecture guides and case studies",
-      "description": "Compare microservices with a modular monolith, keep customer data separate in a multi-tenant SaaS app and estimate cloud migration costs with worked examples.",
+      "description": "Plan a live SaaS migration, check a software handover and compare cloud costs with worked examples, architecture guides and case studies.",
       "inLanguage": "en",
       "image": "https://ranausman.dev/assets/social/topics/software-architecture.png",
       "isPartOf": {
@@ -274,7 +304,7 @@
         "@id": "https://ranausman.dev/blog/topics/software-architecture/#breadcrumb"
       },
       "dateCreated": "2026-12-28",
-      "dateModified": "2026-12-31"
+      "dateModified": "2027-01-01"
     },
     {
       "@type": "BreadcrumbList",
@@ -304,7 +334,7 @@
       "@type": "ItemList",
       "@id": "https://ranausman.dev/blog/topics/software-architecture/#reading",
       "name": "Software architecture",
-      "numberOfItems": 20,
+      "numberOfItems": 25,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -315,114 +345,144 @@
         {
           "@type": "ListItem",
           "position": 2,
+          "name": "Is your AI-built MVP ready for production?",
+          "url": "https://ranausman.dev/blog/ai-built-mvp-production-readiness.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to take over software from another agency",
+          "url": "https://ranausman.dev/blog/software-agency-handover.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "How to migrate a live SaaS app one tenant at a time",
+          "url": "https://ranausman.dev/blog/saas-migration-live-traffic.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "How to reduce AWS costs without rebuilding your app",
+          "url": "https://ranausman.dev/blog/reduce-aws-costs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Buying a SaaS product? Test the cost of running it",
+          "url": "https://ranausman.dev/blog/software-acquisition-technical-review.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
           "name": "How to test a camera app for stale pulse readings",
           "url": "https://ranausman.dev/blog/camera-pulse-replay-test.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 8,
           "name": "How to audit a software product before buying it",
           "url": "https://ranausman.dev/blog/software-technical-due-diligence.html"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 9,
           "name": "When should a startup hire a solution architect?",
           "url": "https://ranausman.dev/blog/when-to-hire-a-solution-architect.html"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 10,
           "name": "How to rescue a migration after a failed rehearsal",
           "url": "https://ranausman.dev/blog/migration-recovery-plan.html"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 11,
           "name": "How to evaluate an AI integration before investing",
           "url": "https://ranausman.dev/blog/ai-integration-evaluation.html"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 12,
           "name": "What should a CTO check before a production release?",
           "url": "https://ranausman.dev/blog/production-release-checklist.html"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 13,
           "name": "What should a software architecture review deliver?",
           "url": "https://ranausman.dev/blog/software-architecture-review.html"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 14,
           "name": "How do you evaluate a health AI model before a pilot?",
           "url": "https://ranausman.dev/blog/health-ai-model-evaluation.html"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 15,
           "name": "How do you write an architecture decision record?",
           "url": "https://ranausman.dev/blog/architecture-decision-record.html"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 16,
           "name": "How do you keep two systems in sync when a webhook goes missing?",
           "url": "https://ranausman.dev/blog/missed-webhook-recovery.html"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 17,
           "name": "When should you choose microservices over a modular monolith?",
           "url": "https://ranausman.dev/blog/microservices-vs-modular-monolith.html"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 18,
           "name": "How do you design a scalable multi-tenant SaaS architecture?",
           "url": "https://ranausman.dev/blog/multi-tenant-saas-architecture.html"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 19,
           "name": "How much does cloud migration cost?",
           "url": "https://ranausman.dev/blog/cloud-migration-cost.html"
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 20,
           "name": "How do you verify AI-generated code?",
           "url": "https://ranausman.dev/blog/verify-ai-generated-code.html"
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 21,
           "name": "Did the backup restore meet RTO and RPO?",
           "url": "https://ranausman.dev/blog/backup-restore-test.html"
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 22,
           "name": "How do you modernize legacy software without disrupting operations?",
           "url": "https://ranausman.dev/blog/legacy-modernization.html"
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 23,
           "name": "How we modernized Guestay’s dashboard without interrupting bookings",
           "url": "https://ranausman.dev/case-studies/guestay.html"
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 24,
           "name": "How to migrate a live admin dashboard one screen at a time",
           "url": "https://ranausman.dev/notes/dashboard-migration.html"
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 25,
           "name": "Why matching record counts can miss migration errors",
           "url": "https://ranausman.dev/notes/migration-record-counts.html"
         }

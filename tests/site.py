@@ -165,6 +165,31 @@ class Page(HTMLParser):
                     self.check(set(targets) <= visible, "Structured listing is missing a link in main")
         types = {node.get("@type") for node in self.schema}
         self.check(("BreadcrumbList" if self.url != "/" else "ProfilePage") in types, "Missing structured data")
+        toolkit = self.url.startswith("/toolkit/") and self.url != "/toolkit/"
+        guide = bool(re.fullmatch(r"/blog/[^/]+[.]html", self.url))
+        if toolkit or guide:
+            kind = "WebApplication" if toolkit else "BlogPosting"
+            entities = [n for n in self.schema if n.get("@type") == kind]
+            self.check(len(entities) == 1, "Expected one " + kind)
+            for entity in entities:
+                header = "name" if toolkit else "headline"
+                self.check(entity.get(header) == self.one("h1"), kind + " heading mismatch")
+                self.check(entity.get("url") == SITE + self.url, kind + " URL mismatch")
+                self.check(entity.get("description") == self.one("description"), kind + " description mismatch")
+                self.check(entity.get("image") == self.one("og:image") == self.one("twitter:image"),
+                           kind + " social image mismatch")
+                if toolkit:
+                    self.check(entity.get("isAccessibleForFree") is True and
+                               str(entity.get("offers", {}).get("price")) == "0", "Check free tool offer")
+                else:
+                    links = {url for tag, url, main in self.refs if main and tag == "a"}
+                    self.check(set(entity.get("citation", [])) <= links, "Guide cites an unlinked source")
+                    if self.fields["article:modified_time"]:
+                        stamp = self.one("article:modified_time")
+                        self.check(stamp == entity.get("dateModified") and stamp in self.fields["dates"],
+                                   "Updated guide dates differ")
+                    if entity.get("publisher") and not entity.get("author"):
+                        self.check("/blog/#editorial" in links, "Check guide publisher context")
         if self.url.startswith("/services/") and self.url != "/services/":
             services = [n for n in self.schema if n.get("@type") == "Service"]
             self.check(len(services) == 1, "Expected one service")
@@ -228,7 +253,15 @@ def check():
               for item in node.get("blogPost", [])]
     if len(set(posts)) != len(posts) or Counter(posts) != Counter(listed):
         errors.append("Blog index must reference every BlogPosting exactly once")
-    for css in ROOT.glob("*/*.css"):
+    directory = pages["/toolkit/"]
+    listed_tools = {item.get("url") for node in directory.schema if node.get("@type") == "ItemList"
+                    for item in node.get("itemListElement", [])}
+    lab = "/toolkit/architecture-lab/"
+    expected = {SITE + url for url in pages if url.startswith("/toolkit/") and url not in ("/toolkit/", lab)}
+    directory.check(listed_tools == expected, "The tool directory must list every standalone tool")
+    directory.check(lab in graph[directory.url], "Link the separate Architecture Lab")
+    # Also check nested toolkit styles without traversing build or dependency directories.
+    for css in [*ROOT.glob("*/*.css"), *ROOT.glob("toolkit/*/*.css")]:
         for url in re.findall(r'''url\(['"]?([^'")]+)''', css.read_text()):
             if url.startswith("#"):
                 continue

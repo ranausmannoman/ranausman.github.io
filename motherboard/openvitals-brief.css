@@ -261,3 +261,33 @@
   .ov-plan > div, .ov-inline { padding-block: .28rem; }
   .ov-contact { break-inside: avoid; }
 }
+
+/* The trace is a synthetic drawing. The existing radio group drives the diagram as well. */
+.ov-map-link {border-top:1px solid var(--line);padding:.78rem 1.2rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;min-height:46px;text-decoration:none;font-weight:550}
+.ov-text,.ov-map-link {color:var(--accent)}
+.ov-map-link:hover {text-decoration:underline}
+.ov-instrument:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+.ov-route {position:relative;isolation:isolate;display:grid;gap:.86rem}
+.ov-route::before {content:"";position:absolute;left:2.1rem;top:2rem;bottom:1rem;width:.28rem;border-inline:1px solid var(--accent);z-index:-1}
+.ov-branches details {background:var(--surface-2);border:1px solid var(--metal-3);border-radius:.22rem .85rem .22rem .22rem;padding:.3rem 1rem}
+.ov-branches summary {list-style:none;display:flex;align-items:center;gap:.8rem;cursor:pointer;font-size:1.08rem;font-weight:560;line-height:1.3;min-height:50px}
+.ov-branches summary::-webkit-details-marker {display:none}
+.ov-branches summary::after {content:"+";font:1.35rem var(--mono);color:var(--accent);margin-left:auto}
+.ov-branches details[open] summary::after {content:"−"}
+.ov-branches summary span {display:grid;place-items:center;font:.83rem var(--mono);color:var(--accent);background:var(--accent-soft);border:1px solid var(--trace);width:2.45rem;height:2rem;flex:none}
+.ov-branches details p {font-size:1rem;margin:.3rem 0 .9rem}
+.ov-branches details .ov-inline {margin:0 0 .5rem}
+.ov-response {display:grid;background:var(--accent-soft);border-left:3px solid var(--accent);color:var(--accent);font-weight:560;padding:.92rem 1rem}
+.ov-response span {grid-area:1/1}
+.ov-motion-path,.ov-light-path,.ov-brief:has(#ov-motion:checked,#ov-light:checked) .ov-steady-path {visibility:hidden}
+.ov-brief:has(#ov-motion:checked) .ov-motion-path,.ov-brief:has(#ov-light:checked) .ov-light-path {visibility:visible}
+.ov-branches .ov-fork {margin-top:1.35rem;border-style:dashed}
+@supports not selector(:has(*)) {
+  .ov-response span {grid-area:auto;visibility:visible}
+  .ov-response {gap:.75rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not(.motion-off) .ov-scope :is(.ov-wave,.ov-drop,.ov-shift) {stroke-dasharray:100;animation:ov-reveal 1.55s ease-out 1}
+  @keyframes ov-reveal {from {stroke-dashoffset:100} to {stroke-dashoffset:0}}
+}
+@media print { .ov-branches details:not([open])>* {display:block} }

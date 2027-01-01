@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-elem 'self' https://www.googletagmanager.com/gtag/; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Startup runway simulator · Rana Usman</title>
+  <meta name="description" content="Compare a 36-month cash forecast with and without hiring or funding. Change collections and infrastructure costs to find the first projected shortfall.">
+  <link rel="canonical" href="https://ranausman.dev/toolkit/startup-runway/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rana Usman">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Startup runway simulator">
+  <meta property="og:description" content="Compare a 36-month cash forecast with and without hiring or funding. Change collections and infrastructure costs to find the first projected shortfall.">
+  <meta property="og:url" content="https://ranausman.dev/toolkit/startup-runway/">
+  <meta property="og:image" content="https://ranausman.dev/assets/social/lab/runway.png?v=ru-53fb3ae5a5cc">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Startup runway simulator · Rana Usman">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Startup runway simulator">
+  <meta name="twitter:description" content="Compare a 36-month cash forecast with and without hiring or funding. Change collections and infrastructure costs to find the first projected shortfall.">
+  <meta name="twitter:image" content="https://ranausman.dev/assets/social/lab/runway.png?v=ru-53fb3ae5a5cc">
+  <meta name="twitter:image:alt" content="Startup runway simulator · Rana Usman">
+  <link rel="icon" href="/assets/favicon.svg?v=ru-x1-neutral1" type="image/svg+xml">
+  <link rel="stylesheet" href="/motherboard/tokens.css?v=ru-a535bdec09ee">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-sans-latin-wght.woff2?v=ru-e2291e842cf5">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/motherboard/fonts/plex-mono-latin-400.woff2?v=ru-08949f728dc5">
+  <script src="/motherboard/finish.js?v=ru-2e44f6c380d8" blocking="render"></script>
+  <link rel="stylesheet" href="/motherboard/board.css?v=ru-85df0a1b5e5e">
+  <link rel="stylesheet" href="/motherboard/article.css?v=ru-c1219422f8a8">
+  <link rel="stylesheet" href="/motherboard/reflow.css?v=ru-8408bbea70bd">
+  <link rel="stylesheet" href="/motherboard/review.css?v=ru-39949374574b">
+  <link rel="stylesheet" media="print" href="/motherboard/print.css?v=ru-ad9c8542e6e6">
+  <link rel="stylesheet" href="/motherboard/analytics.css?v=ru-e53df1465b13">
+  <script src="/motherboard/site.js?v=ru-f7493df58973" defer></script>
+  <script src="/motherboard/analytics.js?v=ru-9f46ee9c9afa" defer></script>
+  <link rel="stylesheet" href="/toolkit/toolkit.css?v=ru-aedbfa991dd5">
+  <link rel="stylesheet" href="/toolkit/lab/workbench.css?v=ru-199d69693dd4">
+  <script src="/toolkit/toolkit.js?v=ru-3f90396c1f04" defer></script>
+  <script src="/toolkit/lab/estimates.js?v=ru-37fd2addcdcb" defer></script>
+  <script src="/toolkit/lab/workbench.js?v=ru-bd2d04cf698e" defer></script>
+</head>
+<body class="note-page">
+  <svg class="pcb-substrate" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="field-via"><circle r="2.25"/><circle r=".65"/></g><g id="field-soic"><rect x="0" y="-13" width="34" height="26" rx="2"/><circle cx="6" cy="-7" r="1.7"/><path d="M5-13v-5h3v5m4 0v-5h3v5m4 0v-5h3v5m4 0v-5h3v5 M5 13v5h3v-5m4 0v5h3v-5m4 0v5h3v-5m4 0v5h3v-5 M-4-8v-9h7"/></g><g id="field-qfn"><rect x="0" y="-16" width="32" height="32" rx="2"/><path d="M4-16v-4m5 4v-4m5 4v-4m5 4v-4m5 4v-4 M4 16v4m5-4v4m5-4v4m5-4v4m5-4v4 M32-9h4m-4 6h4m-4 6h4m-4 6h4 M4-11h4v4"/></g><g id="field-crystal"><rect x="0" y="-7" width="30" height="14" rx="6"/><path d="M2-5h-3v10h3m26-10h4v10h-4"/><rect x="9" y="14" width="9" height="4" rx=".7"/></g><g id="field-header"><rect x="0" y="-9" width="48" height="18" rx="2"/><path d="M4-5h4v4H4zm0 7h4v4H4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4zm10-7h4v4h-4zm0 7h4v4h-4z"/></g><g id="field-test"><circle r="4"/><circle r="1.5"/><path d="M7-8h12m-6-5v11"/></g><g id="field-choke"><rect x="0" y="-13" width="27" height="26" rx="4"/><path d="M4-9h19v18H4z M6-13v-4h15v4M6 13v4h15v-4"/><rect x="34" y="-3" width="9" height="5"/></g><g id="field-array"><path d="M0-9h13v5H0zM0 2h13v5H0zM19-4h13v5H19z M3-9v5m7-5v5M3 2v5m7-5v5m12-11v5m7-5v5"/></g></defs>
+<svg x="1.2%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(1 1)">
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M0 0l12 12"/><line x1="12" y1="12" x2="12" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M12 0l-16 16"/><line x1="-4" y1="16" x2="-4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M-4 0l4 4"/><line x1="0" y1="4" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M4 0l12 12"/><line x1="16" y1="12" x2="16" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M0 0l4 4"/><line x1="4" y1="4" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="23.600%" overflow="visible"><path d="M8 0l12 12"/><line x1="20" y1="12" x2="20" y2="100%"/></svg>
+<svg y="25%" width="1" height="51.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="76%" width="1" height="21.200%" overflow="visible"><path d="M4 0l4 4"/><line x1="8" y1="4" x2="8" y2="100%"/></svg>
+<svg x="8" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="8" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="25%" width="1" height="1" overflow="visible"><path d="M20 0h27l33 -33H100"/><path d="M16 5h32l33 -33H100"/><use class="etched-parts" href="#field-header" transform="translate(100 -33)"/></svg>
+<svg x="0" y="76%" width="1" height="1" overflow="visible"><path d="M4 0h38l19 -19H166"/><use class="etched-parts" href="#field-test" transform="translate(166 -19)"/></svg></g></svg>
+<svg x="98.4%" width="1" height="100%" overflow="visible"><g class="etched-traces" transform="scale(-1 1)">
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M0 0l16 16"/><line x1="16" y1="16" x2="16" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M16 0l-16 16"/><line x1="0" y1="16" x2="0" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="0" y1="0" x2="0" y2="100%"/></svg>
+<svg x="0" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg y="1.4%" width="1" height="12.600%" overflow="visible"><path d="M4 0l16 16"/><line x1="20" y1="16" x2="20" y2="100%"/></svg>
+<svg y="14%" width="1" height="54.000%" overflow="visible"><path d="M20 0l-16 16"/><line x1="4" y1="16" x2="4" y2="100%"/></svg>
+<svg y="68%" width="1" height="29.200%" overflow="visible"><line x1="4" y1="0" x2="4" y2="100%"/></svg>
+<svg x="4" y="1.4%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="4" y="97.2%" width="1" height="1" overflow="visible"><use href="#field-via"/></svg>
+<svg x="0" y="14%" width="1" height="1" overflow="visible"><path d="M20 0h27l32 32H134"/><path d="M16 5h32l32 32H134"/><use class="etched-parts" href="#field-soic" transform="translate(134 32)"/></svg>
+<svg x="0" y="68%" width="1" height="1" overflow="visible"><path d="M4 0h38l23 -23H79"/><use class="etched-parts" href="#field-crystal" transform="translate(79 -23)"/></svg></g></svg>
+<svg x="56%" y="93" width="1" height="1" overflow="visible"><g class="etched-traces"><path d="M2 -85v46l59 59h121"/><path d="M7 -89v50l59 59h116"/><path d="M12 -93v54l59 59h111"/><use class="etched-parts" href="#field-array" transform="translate(182 23)"/></g></svg>
+<svg class="pcb-field" data-seed="989" width="100%" height="100%" viewBox="0 0 1366 900" preserveAspectRatio="none"><path class="etched-traces" d="M110 31H167l0 0V31H339M110 34H167l0 0V34H339M110 31V98l-66 66H44V282M113 31V98l-66 66H47V282M339 31H426l82 82V113H552M552 113H623l49 -49V64H742M552 116H623l49 -49V67H742M552 113V119l-87 87H453V216M555 113V119l-87 87H456V216M742 64H763l54 54V118H902M742 67H763l54 54V121H902M902 118H954l55 -55V63H1092M902 121H954l55 -55V66H1092M902 118V158l-7 7H895V323M905 118V158l-7 7H898V323M902 118h23l23 23h13M1092 63H1137l35 35V98H1204M1092 63V176l5 5H1097V326M1092 63h37l27 27h13M1204 98V134l122 122H1326V294M1207 98V134l122 122H1329V294M44 282H122l26 26V308H275M44 285H122l26 26V311H275M44 282V325l84 84H128V485M44 282h24l9 9h13M275 308H322l92 -92V216H453M275 311H322l92 -92V219H453M275 308V343l-8 8H267V452M275 308h38l18 18h13M453 216V379l8 8H461V473M456 216V379l8 8H464V473M684 252H714l71 71V323H895M684 255H714l71 71V326H895M684 252V293l-15 15H669V390M687 252V293l-15 15H672V390M895 323V352l-72 72H823V446M898 323V352l-72 72H826V446M895 323h24l21 21h13M1097 326H1177l32 -32V294H1326M1097 329H1177l32 -32V297H1326M1326 294h25l15 15h13M128 485H207l33 -33V452H267M267 452H397l21 21V473H461M267 455H397l21 21V476H461M267 452h51l18 18h13M461 473V529l48 48H509V618M464 473V529l48 48H512V618M1009 499V544l108 108H1117V670M1012 499V544l108 108H1120V670M1243 491h22l12 12h13M136 634H172l52 -52V582H319M319 582V696l5 5H324V822M322 582V696l5 5H327V822M509 618V682l-63 63H446V868M512 618V682l-63 63H449V868M741 585H803l67 67V652H891M741 585V625l-95 95H646V790M744 585V625l-95 95H649V790M891 652H977l18 18V670H1117M891 655H977l18 18V673H1117M891 652V681l-18 18H873V819M1117 670H1146l1 -1V669H1243M1117 673H1146l1 -1V672H1243M1117 670V698l-86 86H1031V798M1117 670h29l15 15h13M1243 669V779l51 51H1294V871M1246 669V779l51 51H1297V871M102 819H150l3 3V822H324M324 822H368l46 46V868H446M324 825H368l46 46V871H446M324 822h37l20 20h13M646 790H705l29 29V819H873M646 793H705l29 29V822H873M646 790h23l25 25h13M873 819H919l21 -21V798H1031M873 822H919l21 -21V801H1031M1031 798H1157l73 73V871H1294M1031 801H1157l73 73V874H1294M1294 871h38l16 16h13"/><g class="etched-parts"><use href="#field-header" transform="translate(110 31) scale(0.8)"/><use href="#field-header" transform="translate(339 31) rotate(90) scale(0.65)"/><use href="#field-header" transform="translate(552 113) scale(0.65)"/><use href="#field-soic" transform="translate(742 64) rotate(180) scale(1.85)"/><use href="#field-via" transform="translate(902 118) scale(0.8)"/><use href="#field-array" transform="translate(961 141) scale(.6)"/><use href="#field-via" transform="translate(1092 63) rotate(90) scale(0.8)"/><use href="#field-array" transform="translate(1169 90) scale(.6)"/><use href="#field-via" transform="translate(1204 98) rotate(90) scale(1.35)"/><use href="#field-via" transform="translate(44 282) rotate(180)"/><use href="#field-array" transform="translate(90 291) scale(.6)"/><use href="#field-qfn" transform="translate(275 308) rotate(270) scale(1.85)"/><use href="#field-array" transform="translate(344 326) scale(.6)"/><use href="#field-via" transform="translate(453 216) scale(0.65)"/><use href="#field-choke" transform="translate(684 252) rotate(270) scale(0.8)"/><use href="#field-soic" transform="translate(895 323)"/><use href="#field-array" transform="translate(953 344) scale(.6)"/><use href="#field-header" transform="translate(1097 326) rotate(270) scale(0.8)"/><use href="#field-choke" transform="translate(1326 294) scale(1.85)"/><use href="#field-array" transform="translate(1379 309) scale(.6)"/><use href="#field-array" transform="translate(128 485) rotate(270) scale(1.85)"/><use href="#field-via" transform="translate(267 452) rotate(180) scale(1.35)"/><use href="#field-array" transform="translate(349 470) scale(.6)"/><use href="#field-via" transform="translate(461 473) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(669 390) rotate(270) scale(1.35)"/><use href="#field-choke" transform="translate(823 446) rotate(90) scale(0.65)"/><use href="#field-via" transform="translate(1009 499) rotate(180) scale(0.65)"/><use href="#field-array" transform="translate(1243 491) rotate(270) scale(0.65)"/><use href="#field-array" transform="translate(1290 503) scale(.6)"/><use href="#field-qfn" transform="translate(136 634) rotate(270) scale(0.65)"/><use href="#field-via" transform="translate(319 582) rotate(270)"/><use href="#field-array" transform="translate(509 618) scale(0.65)"/><use href="#field-via" transform="translate(741 585) rotate(270) scale(0.8)"/><use href="#field-via" transform="translate(891 652) rotate(180) scale(0.8)"/><use href="#field-soic" transform="translate(1117 670) scale(0.65)"/><use href="#field-array" transform="translate(1174 685) scale(.6)"/><use href="#field-qfn" transform="translate(1243 669) rotate(90) scale(0.65)"/><use href="#field-soic" transform="translate(102 819) rotate(270)"/><use href="#field-via" transform="translate(324 822) rotate(180)"/><use href="#field-array" transform="translate(394 842) scale(.6)"/><use href="#field-array" transform="translate(446 868) rotate(180) scale(0.8)"/><use href="#field-choke" transform="translate(646 790) scale(0.65)"/><use href="#field-array" transform="translate(707 815) scale(.6)"/><use href="#field-choke" transform="translate(873 819) rotate(180)"/><use href="#field-via" transform="translate(1031 798) rotate(180) scale(1.85)"/><use href="#field-array" transform="translate(1294 871) rotate(90) scale(1.85)"/><use href="#field-array" transform="translate(1361 887) scale(.6)"/></g></svg>
+</svg>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><svg class="mast-etch" width="0" height="0" aria-hidden="true" focusable="false" viewBox="0 0 1366 68" preserveAspectRatio="xMidYMid slice">
+  <g class="etched-traces" transform="translate(133 0)"><path d="M-200 43H116l24-24h175l23 23h46l18-18h94l15 15h100m-811 9H118l24-24h170l23 23h52l18-18h90l15 15h101 M635 3v17l17 17h88l20 20h125l28-28h206l21 21h340m-843-50v16l17 17h88l20 20h120l28-28h211l21 21h337"/></g>
+  <g class="etched-parts" transform="translate(133 0)"><use href="#field-soic" transform="translate(608 40) scale(.72)"/><use href="#field-array" x="311" y="21"/><use href="#field-via" x="886" y="56"/></g>
+</svg><div class="mast-inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ru.</span><span class="brand-domain" aria-hidden="true">Rana Usman</span><span class="sr-only">Rana Usman, home</span></a>
+  <nav class="head-links" aria-label="Main navigation"><a href="/#work">Case studies</a><a href="/blog/">Blog</a><a href="/toolkit/" aria-current="true">Toolkit</a><a href="/cyber-news/">Cyber News</a><a href="/#contact">Contact</a></nav>
+  <details class="navigator"><summary><svg aria-hidden="true" focusable="false" class="mini-art" viewBox="0 0 55 43"><path d="M4 1H47L53 7V36L48 41H3L1 38V4Z" class="mask-edge"/><rect x="17" y="12" width="13" height="11" rx="0" class="mini-foot mini-cpu"/><rect x="5" y="31" width="19" height="5" rx="0" class="mini-foot mini-pcie"/><rect x="27" y="28" width="10" height="8" rx="0" class="mini-foot mini-pch"/><rect x="7" y="17" width="6" height="5" rx="0" class="mini-foot mini-history"/><rect x="6" y="25" width="11" height="3" rx="0" class="mini-foot mini-m2"/><rect x="15" y="6" width="10" height="3" rx="0" class="mini-foot mini-vrm"/><rect x="39" y="28" width="5" height="4" rx="0" class="mini-foot mini-tpm"/><rect x="46" y="24" width="4" height="6" rx="0" class="mini-foot mini-storage"/><rect x="42" y="17" width="6" height="3" rx="0" class="mini-foot mini-fan"/><rect x="3" y="6" width="3" height="8" rx="0" class="mini-foot mini-io"/></svg><span class="dbg-unit" aria-hidden="true"><small>DBG</small><b data-debug>++</b></span><span>Menu</span><i aria-hidden="true"></i></summary>
+    <nav aria-label="Chapter menu"><ol><li><a data-chapter="pcie" href="/#work"><span>01</span>Case studies</a></li><li><a data-chapter="pch" href="/#services"><span>02</span>Engineering</a></li><li><a data-chapter="history" href="/#experience"><span>03</span>Experience</a></li><li><a data-chapter="m2" href="/#si-workflows"><span>04</span>AI workflows</a></li><li><a data-chapter="vrm" href="/#approach"><span>05</span>My process</a></li><li><a data-chapter="tpm" href="/#cybersecurity"><span>06</span>Cybersecurity</a></li><li><a data-chapter="storage" href="/#reading"><span>07</span>Reading</a></li><li><a data-chapter="fan" href="/#fitness"><span>08</span>Fitness</a></li><li><a data-chapter="io" href="/#contact"><span>09</span>Contact</a></li><li><a href="/services/"><span>+</span>Services</a></li><li><a href="/resources/"><span>+</span>Worksheets</a></li><li><a href="/blog/"><span>+</span>Blog</a></li><li><a href="/toolkit/"><span>+</span>Architecture tools</a></li><li><a href="/cyber-news/"><span>+</span>Cyber News</a></li></ol></nav>
+  </details>
+  <div class="switch-seat"><button class="switch" data-switch role="switch" aria-label="Dark theme" aria-checked="true" hidden type="button">
+    <small aria-hidden="true">SW1</small><span class="light-mark" aria-hidden="true">LIGHT</span><i aria-hidden="true"><b></b></i><span class="dark-mark" aria-hidden="true">DARK</span>
+  </button></div>
+</div></header>
+<main class="page kit" id="main" tabindex="-1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/toolkit/">Architecture Toolkit</a><span aria-hidden="true">/</span><span aria-current="page">Startup runway</span></nav>
+  <header class="lab-intro">
+    <div>
+      <p class="kit-tag">Startup planning · Free tool</p>
+      <h1>Startup runway <em>simulator</em></h1>
+      <p>See when cash runs short if a hire starts early, funding is delayed or receipts fall. Calculations run in your browser.</p>
+    </div>
+    <svg viewBox="0 0 304 184" class="lab-emblem" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <g opacity=".58"><path d="M5 18H32L67 53H93M5 24H29L64 59H93M15 129h23l27-27h30m-4 16-36 36H7m0 7h51l36-36M211 62h28l36-36h23m-87 43h32l36-36h19M211 114h31l25 25h31m-87-18h28l25 25h19"/>
+ <circle cx="15" cy="129" r="4"/><circle cx="281" cy="146" r="4"/><path d="M131 19V2m8 17V2m31 163v16m9-16v16"/></g>
+ <path d="M98 22h98l28 28v95l-16 16H98l-18-18V40Z" fill="var(--surface-2)"/>
+ <path d="M104 34h87l21 21v82l-12 12h-96l-12-12V46Z" fill="var(--surface)" stroke="var(--metal-3)"/>
+ <g stroke-width="3.25" transform="translate(104 44)"><path d="M10 12v68h76M19 29l20 18 13-12 28 30M65 65h15V50"/><path d="M20 17h6m12 0h6m12 0h6m12 0h6"/></g>
+ <g fill="currentColor" stroke="none"><path d="M105 22v-8h8v8m39 0v-8h8v8m8 0v-8h8v8m-72 139v8h8v-8m8 0v8h8v-8m8 0v8h8v-8M80 74h-8v8h8m0 9h-8v8h8m144-21h8v8h-8m0 8h8v8h-8M270 65h17v6h-17zm-3 13h9v6h-9zM29 74h13v6H29zm16 0h10v6H45z"/><circle cx="89" cy="34" r="3"/></g></svg>
+  </header>
+  <div class="lab-grid" data-model="runway">
+    <div class="lab-controls">
+      <h2 id="runway-inputs">Plan the next 36 months</h2>
+      <p class="lab-scope">Fictional planning scenarios in USD. Use rounded test figures. A preset replaces the whole example. Download monthly balances for comparison.</p>
+      <p class="lab-before"><a href="#runway-results">Jump to result ↓</a> <span class="lab-status"><span>Editing needs JavaScript.</span><span>Updates as you edit.</span></span></p>
+      <fieldset aria-labelledby="runway-inputs" disabled>
+        <div class="lab-presets"><span>Examples</span><button type="button" data-preset="0">No funding</button><button type="button" data-preset="1">Delay hiring</button><button type="button" data-preset="2">Collections fall</button></div>
+        <div class="lab-fields lab-numbers">
+          <div class="lab-field"><label for="runway-cash">Opening cash ($)</label><input type="number" inputmode="decimal" id="runway-cash" name="runway-cash" min="0" max="1000000000" step="0.01" value="150000" required autocomplete="off" aria-describedby="runway-cash-error"><small id="runway-cash-error" hidden>Enter 0 to 1,000,000,000 in steps of 0.01.</small></div>
+          <div class="lab-field"><label for="runway-income">Monthly collections ($)</label><input type="number" inputmode="decimal" id="runway-income" name="runway-income" min="0" max="10000000" step="0.01" value="12000" required autocomplete="off" aria-describedby="runway-income-error"><small id="runway-income-error" hidden>Enter 0 to 10,000,000 in steps of 0.01.</small></div>
+          <div class="lab-field"><label for="runway-fixed">Payroll and overhead ($/month)</label><input type="number" inputmode="decimal" id="runway-fixed" name="runway-fixed" min="0" max="10000000" step="0.01" value="21000" required autocomplete="off" aria-describedby="runway-fixed-error"><small id="runway-fixed-error" hidden>Enter 0 to 10,000,000 in steps of 0.01.</small></div>
+          <div class="lab-field"><label for="runway-infra">Infrastructure ($/month)</label><input type="number" inputmode="decimal" id="runway-infra" name="runway-infra" min="0" max="10000000" step="0.01" value="3000" required autocomplete="off" aria-describedby="runway-infra-error"><small id="runway-infra-error" hidden>Enter 0 to 10,000,000 in steps of 0.01.</small></div>
+          <div class="lab-field"><label for="runway-growth">Monthly change in collections (%)</label><input type="number" id="runway-growth" name="runway-growth" min="-100" max="25" step="0.1" value="0" required autocomplete="off" aria-describedby="runway-growth-error"><small id="runway-growth-error" hidden>Enter -100 to 25 in steps of 0.1.</small></div>
+          <div class="lab-field"><label for="runway-hire">Added payroll ($/month)</label><input type="number" inputmode="decimal" id="runway-hire" name="runway-hire" min="0" max="10000000" step="0.01" value="6000" required autocomplete="off" aria-describedby="runway-hire-error"><small id="runway-hire-error" hidden>Enter 0 to 10,000,000 in steps of 0.01.</small></div>
+          <div class="lab-field"><label for="runway-start">First month of added payroll</label><input type="number" inputmode="numeric" id="runway-start" name="runway-start" min="1" max="36" step="1" value="4" required autocomplete="off" aria-describedby="runway-start-error"><small id="runway-start-error" hidden>Enter 1 to 36 in steps of 1.</small></div>
+          <div class="lab-field"><label for="runway-round">One-off funding ($)</label><input type="number" inputmode="decimal" id="runway-round" name="runway-round" min="0" max="1000000000" step="0.01" value="50000" required autocomplete="off" aria-describedby="runway-round-error"><small id="runway-round-error" hidden>Enter 0 to 1,000,000,000 in steps of 0.01.</small></div>
+          <div class="lab-field"><label for="runway-receipt">Month funds arrive</label><input type="number" inputmode="numeric" id="runway-receipt" name="runway-receipt" min="1" max="36" step="1" value="8" required autocomplete="off" aria-describedby="runway-receipt-error"><small id="runway-receipt-error" hidden>Enter 1 to 36 in steps of 1.</small></div>
+        </div>
+      </fieldset>
+      <div class="kit-actions"><button type="button" class="kit-btn secondary" data-show disabled>View result</button><button type="button" data-reset disabled>Reset example</button></div>
+      <span class="sr-only lab-message" role="status" aria-atomic="true"></span>
+    </div>
+    <section class="lab-output" tabindex="-1" id="runway-results" aria-label="Startup runway simulator results">
+      <div class="lab-data"><p class="lab-key">Full months without a cash shortfall</p><h3 class="lab-reading">12 months</h3><div class="lab-plot"><div class="lab-key">Cash · <b>Plan</b> / <span>Base without hire or funding</span></div><svg aria-hidden="true" viewBox="-3 0 366 113" fill="none" stroke-width="2.5"><path stroke="var(--ink-3)" stroke-width="1" d="M0 33.83h360"/><polyline stroke="var(--ink-2)" stroke-dasharray="4 4" points="0,9.00 10,10.99 20,12.97 30,14.96 40,16.94 50,18.93 60,20.92 70,22.90 80,24.89 90,26.88 100,28.86 110,30.85 120,32.83 130,34.82 140,36.81 150,38.79 160,40.78 170,42.77 180,44.75 190,46.74 200,48.72 210,50.71 220,52.70 230,54.68 240,56.67 250,58.66 260,60.64 270,62.63 280,64.61 290,66.60 300,68.59 310,70.57 320,72.56 330,74.54 340,76.53 350,78.52 360,80.50"/><polyline stroke="var(--accent)" points="0,9.00 10,10.99 20,12.97 30,14.96 40,17.94 50,20.92 60,23.90 70,26.88 80,21.58 90,24.56 100,27.54 110,30.52 120,33.50 130,36.48 140,39.46 150,42.43 160,45.41 170,48.39 180,51.37 190,54.35 200,57.33 210,60.31 220,63.29 230,66.27 240,69.25 250,72.23 260,75.21 270,78.19 280,81.17 290,84.14 300,87.12 310,90.10 320,93.08 330,96.06 340,99.04 350,102.02 360,105.00"/></svg><div class="lab-scale"><span>Start</span><span>12</span><span>24</span><span>36 mo</span></div></div><p class="lab-meaning">Negative balances show unmet cash needs. Later recovery assumes those bills could be covered.</p><dl class="lab-metrics"><div><dt>No new hire or funding</dt><dd>12 months</dd></div><div><dt>Hiring without funding</dt><dd>9 months</dd></div><div><dt>First shortfall</dt><dd>Month 13 · $16,000</dd></div><div><dt>Month 12 balance</dt><dd>$2,000</dd></div><div><dt>Lowest balance incl. opening</dt><dd>−$430,000</dd></div></dl><ul class="lab-details"><li>Month-end cash for months 1–36, including any shortfalls</li><li>Months 1–6 · $138,000 / $126,000 / $114,000 / $96,000 / $78,000 / $60,000</li><li>Months 7–12 · $42,000 / $74,000 / $56,000 / $38,000 / $20,000 / $2,000</li><li>Months 13–18 · −$16,000 / −$34,000 / −$52,000 / −$70,000 / −$88,000 / −$106,000</li><li>Months 19–24 · −$124,000 / −$142,000 / −$160,000 / −$178,000 / −$196,000 / −$214,000</li><li>Months 25–30 · −$232,000 / −$250,000 / −$268,000 / −$286,000 / −$304,000 / −$322,000</li><li>Months 31–36 · −$340,000 / −$358,000 / −$376,000 / −$394,000 / −$412,000 / −$430,000</li></ul></div>
+      <p class="lab-invalid" hidden>Correct the highlighted entries to resume calculations.</p>
+      <div class="kit-actions"><button type="button" class="kit-btn" data-save disabled>Download report (.md)</button><a href="#runway-cash">Edit inputs</a></div>
+    </section>
+  </div>
+  <div class="lab-lower"><section class="kit-copy"><h2>How long can you cover costs?</h2><p>Opening cash is available before month one. In each month, collect the projected receipts and any one-time funding, then deduct payroll, infrastructure and the extra hire if active. The monthly growth rate compounds from month two. Collections round to cents.</p><p>With the sample $150,000, the first three months consume $36,000. Hiring raises monthly spend above collections by $18,000 from month four. Without funding the first shortfall lands in month ten. Moving a funding receipt to month eleven misses that gap.</p></section><section class="kit-copy"><h2>Where does the forecast stop?</h2><p>Runway counts consecutive months with a nonnegative closing balance. An exact zero covers that month. The dashed line removes both hiring and funding. Negative values continue to show the size of unmet obligations. The model never assumes a later deposit fixes an earlier shortfall.</p><p>Monthly totals hide payroll and invoice timing within a month. Add taxes and debt service to overhead if relevant, and check any tight month against an actual weekly cash schedule. This example cannot determine a funding or hiring decision.</p></section></div>
+  <section class="kit-next" aria-labelledby="next-title">
+    <div><h2 id="next-title">How much engineering capacity do you need?</h2><p>Compare a permanent hire with a time-limited architecture role for the next release.</p><p><a class="kit-enquiry" href="/services/fractional-solution-architect/">Explore fractional architecture support <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></p></div>
+    <nav aria-label="Related architecture resources"><a href="/toolkit/hosting-cost/">Compare hosting costs <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/when-to-hire-a-solution-architect.html">Decide when to add an architect <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/blog/software-acquisition-technical-review.html">Check what a software acquisition includes <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/architecture-lab/">Explore the Architecture Lab <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a><a href="/toolkit/">All architecture tools <span class="ui-arrow arrow-right" aria-hidden="true">→</span></a></nav>
+  </section>
+</main>
+<footer class="page note-footer">
+  <p>© 2027 Rana Usman · Lahore, Pakistan</p>
+  <a href="mailto:usman@ranausman.dev">usman@ranausman.dev</a>
+  <a href="/blog/">Blog</a>
+  <a href="/">Back to portfolio</a>
+  <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause motion</button>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ranausman.dev/toolkit/startup-runway/",
+      "url": "https://ranausman.dev/toolkit/startup-runway/",
+      "name": "Startup runway simulator",
+      "description": "Compare a 36-month cash forecast with and without hiring or funding. Change collections and infrastructure costs to find the first projected shortfall.",
+      "inLanguage": "en",
+      "dateModified": "2027-01-01",
+      "image": "https://ranausman.dev/assets/social/lab/runway.png?v=ru-53fb3ae5a5cc",
+      "isPartOf": {
+        "@id": "https://ranausman.dev/toolkit/"
+      },
+      "breadcrumb": {
+        "@id": "https://ranausman.dev/toolkit/startup-runway/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://ranausman.dev/toolkit/startup-runway/#app"
+      },
+      "publisher": {
+        "@id": "https://ranausman.dev/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ranausman.dev/toolkit/startup-runway/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ranausman.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Architecture Toolkit",
+          "item": "https://ranausman.dev/toolkit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Startup runway",
+          "item": "https://ranausman.dev/toolkit/startup-runway/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://ranausman.dev/toolkit/startup-runway/#app",
+      "name": "Startup runway simulator",
+      "url": "https://ranausman.dev/toolkit/startup-runway/",
+      "description": "Compare a 36-month cash forecast with and without hiring or funding. Change collections and infrastructure costs to find the first projected shortfall.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript enabled",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://ranausman.dev/assets/social/lab/runway.png?v=ru-53fb3ae5a5cc",
+      "publisher": {
+        "@id": "https://ranausman.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ranausman.dev/#person",
+      "name": "Rana Usman",
+      "jobTitle": "Technical Solution Architect",
+      "url": "https://ranausman.dev/"
+    }
+  ]
+}
+</script>
+</body>
+</html>

@@ -20,10 +20,12 @@ The [architecture worksheets](https://ranausman.dev/resources/) are editable Mar
 
 ## Architecture Toolkit
 
-The [seven free tools](https://ranausman.dev/toolkit/) run in the browser. To review a system before taking over delivery, start with a [diagram](https://ranausman.dev/toolkit/diagrams/), capture the [decision](https://ranausman.dev/toolkit/adr/) and export the [migration checks](https://ranausman.dev/toolkit/database-migration/) for the release team. Keep confidential data out of sample inputs.
+The [15 free tools](https://ranausman.dev/toolkit/) run in the browser. To review a system before taking over delivery, start with a [diagram](https://ranausman.dev/toolkit/diagrams/), capture the [decision](https://ranausman.dev/toolkit/adr/) and export the [migration checks](https://ranausman.dev/toolkit/database-migration/) for the release team. Keep confidential data out of sample inputs.
 
 - [Scope a software architecture review](https://ranausman.dev/blog/software-architecture-review.html) using a handover where label counts disagree.
 - [Evaluate a health AI pilot](https://ranausman.dev/blog/health-ai-model-evaluation.html) by comparing two builds on the same synthetic observations.
+
+The [Architecture Lab](https://ranausman.dev/toolkit/architecture-lab/) adds five short, downloadable scenarios. Start with a [failed database cutover](https://ranausman.dev/toolkit/migration-simulator/), compare [AI workflow costs](https://ranausman.dev/toolkit/ai-cost/), or test the [boundary of an agent’s permissions](https://ranausman.dev/toolkit/agent-security/). All examples use synthetic data or editable estimates. The [OpenVitals diagram](https://ranausman.dev/openvitals/#pipeline) illustrates the signal path without camera access.
 
 ## Try a decision review
 

@@ -141,7 +141,12 @@ run(async page => {
     for (const path of ['/','/blog/','/cyber-news/','/toolkit/diagrams/','/toolkit/database-migration/','/toolkit/api-security/',
         '/services/', '/services/aws-migration/', '/services/migration-readiness-review/',
         '/resources/', '/blog/ai-integration-evaluation.html', '/blog/cloud-migration-cost.html',
-        '/toolkit/cloud-cost/', '/toolkit/cloud-cost/#guide-two', '/toolkit/cloud-cost/#guide-three']) {
+        '/toolkit/cloud-cost/', '/toolkit/cloud-cost/#guide-two', '/toolkit/cloud-cost/#guide-three',
+        '/toolkit/', '/toolkit/architecture-lab/', '/toolkit/architecture-lab/#payment',
+        '/toolkit/migration-simulator/', '/toolkit/ai-cost/', '/toolkit/ai-cost/#desk-2000', '/toolkit/agent-security/',
+        '/toolkit/mvp-readiness/', '/toolkit/hosting-cost/', '/toolkit/startup-runway/',
+        '/toolkit/system-design/', '/toolkit/post-quantum-readiness/',
+        '/blog/ai-agent-development-cost.html', '/openvitals/']) {
       await stability(page, path);
     }
   }

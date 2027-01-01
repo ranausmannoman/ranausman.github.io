@@ -6,6 +6,11 @@ After editing a stylesheet, script or font, run `python3 tests/site.py --refresh
 and review the resulting query-string changes. Versioned social images are checked
 but must be updated together with their Open Graph, Twitter and structured references.
 
+Run `node tests/lab-models.cjs` to compare the checked-in examples with the
+interactive models. The test enumerates the discrete choices and checks numeric
+boundaries, queue saturation, late funding and the two guide budget examples.
+After a model change, update the corresponding static worked example before review.
+
 For the browser tests, use a local static server and an existing compatible
 Playwright Core and browser installation. For example, in one terminal run
 
@@ -23,6 +28,8 @@ node tests/shortcuts.cjs
 node tests/consent.cjs
 node tests/loading.cjs
 node tests/architecture.cjs
+node tests/lab.cjs
+WIDTH=1440 node tests/lab.cjs
 node tests/measurement.cjs
 node tests/tools.cjs
 WIDTH=1440 node tests/tools.cjs
@@ -41,3 +48,10 @@ and export values. The measurement suite checks the content group, service
 and sample events, withdrawal and search privacy. It serves local pages
 under an intercepted production URL and stubs the Google tag. It inspects queued
 events and blocks outbound traffic. It never sends email or test leads to GA4.
+
+
+The lab browser suite checks 13 downloadable reports, form validation, keyboard
+and fragment navigation, illustrated guide comparisons, the OpenVitals simulation,
+and static fallback behavior with JavaScript disabled or individual files blocked.
+Use the measurement suite to check consent and event payloads, including toolkit
+downloads and consultation links. No Google credentials are needed.
