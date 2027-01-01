@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A browser warning beside a phone showing a software update and a shield</title>
+  <defs>
+    <radialGradient id="base" cx="53%" cy="46%" r="70%"><stop stop-color="#243547"/><stop offset="1" stop-color="#101419"/></radialGradient>
+    <linearGradient id="screen" x2=".4" y2="1"><stop stop-color="#274358"/><stop offset="1" stop-color="#121B27"/></linearGradient>
+    <linearGradient id="rim" x2="1" y2=".7"><stop stop-color="#F8F4E8"/><stop offset=".33" stop-color="#7E9AAF"/><stop offset=".72" stop-color="#EBF6FF"/><stop offset="1" stop-color="#728799"/></linearGradient>
+    <linearGradient id="guard" x2=".5" y2="1"><stop stop-color="#71E7DB"/><stop offset="1" stop-color="#27999C"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#7497B0" stroke-opacity=".14"/><circle r="1.5" fill="#A2C4D6" opacity=".48"/></pattern>
+    <pattern id="bars" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V9" stroke="#B5CCDF" stroke-width="5" opacity=".4"/></pattern>
+  </defs>
+  <path fill="url(#base)" d="M0 0H600V400H0Z"/>
+  <path fill="url(#grid)" d="M0 0H600V400H0Z"/>
+  <g stroke="#597D95" stroke-width="2" opacity=".85">
+    <path d="M0 61H122L152 91H200M0 74H117L147 104H168M139 0V27L162 50H240M566 0V50L503 113H415M579 0V55L511 123H415M600 152H548L516 184H499M600 321H535L508 348H468L416 400M0 337H73L111 299H171M0 348H78L116 310H140M172 400V351L218 305"/>
+    <g fill="#132332" stroke-width="3"><circle cx="200" cy="91" r="5"/><circle cx="168" cy="104" r="4"/><circle cx="499" cy="184" r="5"/><circle cx="240" cy="50" r="4"/><circle cx="140" cy="310" r="4"/></g>
+  </g>
+  <g transform="rotate(-7 212 188)">
+    <rect x="70" y="99" width="275" height="172" rx="14" fill="#101722" opacity=".7"/>
+    <rect x="59" y="88" width="275" height="172" rx="14" fill="#202E3D" stroke="#94B2C9" stroke-width="3"/>
+    <path d="M60 123H310" stroke="#94B2C9" stroke-width="2"/>
+    <path d="M79 106H80M95 106H96M111 106H112" stroke="#B1C9DC" stroke-width="7"/>
+    <rect x="138" y="101" width="156" height="10" rx="5" fill="#0C1621"/>
+    <path d="M80 148H213M80 161H187M80 231H223" stroke="#54748D" stroke-width="5"/>
+    <path d="M80 178H154V214H80Z" fill="url(#bars)"/>
+    <path d="M97 234L144 152Q149 143 155 152L202 234Q207 243 196 243H103Q92 243 97 234Z" stroke="#FFBF95" stroke-width="3" fill="#FC895B"/>
+    <path d="M150 177V207M150 224V225" stroke="#301813" stroke-width="10"/>
+  </g>
+  <g transform="rotate(7 353 202)">
+    <rect x="259" y="45" width="193" height="330" rx="34" fill="#090F16" stroke="#0B1019" stroke-width="8"/>
+    <path d="M246 123V150M246 164V196M443 137V182" stroke="#99B2C3" stroke-width="7"/>
+    <rect x="249" y="33" width="192" height="330" rx="32" fill="#090D13" stroke="url(#rim)" stroke-width="5"/>
+    <rect x="259" y="43" width="172" height="310" rx="24" fill="url(#screen)"/>
+    <rect x="315" y="51" width="60" height="15" rx="8" fill="#080D15"/>
+    <circle cx="362" cy="58.5" r="3.5" fill="#233749"/>
+    <g stroke="#B4D0E2" stroke-width="2.5"><path d="M397 58V62M402 56V62M407 54V62M276 60H294"/></g>
+    <circle cx="345" cy="157" r="64" stroke="#A6C0D7" stroke-width="2" stroke-dasharray="1 9" opacity=".7"/>
+    <circle cx="345" cy="157" r="51" fill="#101B25" stroke="#FFD220" stroke-width="6"/>
+    <path d="M345 181V133M323 154L345 132L367 154" stroke="#FFD220" stroke-width="10"/>
+    <path d="M304 238H386" stroke="#D5E2EE" stroke-width="8"/>
+    <path d="M290 255H400" stroke="#7699B6" stroke-width="5"/>
+    <rect x="282" y="281" width="126" height="14" rx="7" fill="#0A111A" stroke="#547185" stroke-width="2"/>
+    <rect x="285" y="284" width="95" height="8" rx="4" fill="#FFD220"/>
+    <path d="M319 339H371" stroke="#E3EDF6" stroke-width="4"/>
+  </g>
+  <g transform="rotate(-5 468 274)">
+    <path d="M470 190Q496 211 532 214V256Q532 312 470 344Q408 312 408 256V214Q444 211 470 190Z" fill="#0B171D" stroke="#10212D" stroke-width="9"/>
+    <path d="M470 190Q496 211 532 214V256Q532 312 470 344Q408 312 408 256V214Q444 211 470 190Z" fill="url(#guard)" stroke="#BEFFF4" stroke-width="3"/>
+    <path d="M470 204Q488 219 520 224V256Q520 303 470 330Q420 303 420 256V224Q452 219 470 204Z" fill="#133243" stroke="#137E85" stroke-width="2"/>
+    <path d="M440 264L462 285L501 242" stroke="#7AF5DA" stroke-width="13"/>
+  </g>
+  <path d="M29 32H69M29 38H48M535 368H571M550 362H571" stroke="#A8C0CF" stroke-width="2"/>
+</svg>
