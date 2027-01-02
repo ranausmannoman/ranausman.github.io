@@ -27,6 +27,7 @@ node tests/navigation.cjs
 node tests/shortcuts.cjs
 node tests/consent.cjs
 node tests/loading.cjs
+node tests/skills.cjs
 node tests/architecture.cjs
 node tests/lab.cjs
 WIDTH=1440 node tests/lab.cjs
@@ -41,6 +42,18 @@ Override `PREVIEW_URL` for a different local port. Requests are restricted to th
 local preview and controlled browser fixtures. Downloads use disposable browser
 contexts. The delay and layout-shift assertion in loading.cjs is Chromium-only.
 These checks do not measure production traffic or prove search indexing.
+
+The skills directory uses a local search index. Each entry in `skills/catalog.json`
+contains a zero-based category, source, and repository folder. A trailing 1 on
+selected files preserves the source collection’s critical risk label. Each source
+is a GitHub repository name and a pinned revision. The examples map holds task
+summaries keyed by repository and skill name. The static pages always link
+directly to the corresponding SKILL.md files. Keep the index, source labels,
+category lists, counts and search integrity digest in sync when refreshing.
+The site test compares the static URLs with the index and checks browser policies.
+The skills suite compares every listing's name, publisher, source label and task
+summary against the same index. It exercises filters, direct links, privacy, keyboard controls
+and unavailable, delayed or altered data. It never runs a listed skill.
 
 The architecture suite checks the featured migration review, six other services,
 sample decisions, contact destinations, worksheet bytes, budgets, overlap limits

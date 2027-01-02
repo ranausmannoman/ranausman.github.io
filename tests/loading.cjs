@@ -11,6 +11,8 @@ function fixture(url) {
   const first = site + pathname + '/story/1';
   return '<rss><channel>' + item('Queue &amp; retry', first) + item('Duplicate', first + '#other') +
     item('Future', first+'a', -60) + item('Different site', 'https://invalid.example.net/') +
+    item('Hidden direction\u202E', first+'d') + item('Giant URL', first+'x'.repeat(4100)) +
+    item('With credentials', first.replace('https://', 'https://name@')) +
     item('Long'.repeat(70), first+'b') + item('Bad date', first+'c', NaN) +
     [2,3,4,5,6].map(i => item('Release ' + i + ' with a long descriptive headline '.repeat(i), site + pathname + '/story/' + i, i)).join('') +
     '</channel></rss>';
@@ -26,8 +28,11 @@ async function feed(page, mode) {
     assert(!r.request().headers().referer);
     await gate;
     if (mode === 'offline' || (mode === 'partial' && !url.startsWith('https://www.nasa.gov/'))) return r.abort();
-    await r.fulfill({contentType:'application/xml', headers:{'access-control-allow-origin':'*'},
-      body:mode === 'bad' ? '<!DOCTYPE rss><rss/>' : fixture(url)});
+    let body = fixture(url);
+    if (mode === 'bad') body = '<!DOCTYPE rss>' + body;
+    if (mode === 'malformed') body = body.slice(0, -6);
+    if (mode === 'oversize') body += '<!--' + 'é'.repeat(750000) + '-->';
+    await r.fulfill({contentType:'application/xml', headers:{'access-control-allow-origin':'*'}, body});
   });
   await p.goto(origin + '/cyber-news/');
   const list = p.locator('.headlines li:not([hidden])');
@@ -44,7 +49,7 @@ async function feed(page, mode) {
   release();
   await p.waitForSelector('#refresh:not([aria-disabled])');
   assert.equal(requests,10);
-  if (mode === 'offline' || mode === 'bad') {
+  if (['offline', 'bad', 'malformed', 'oversize'].includes(mode)) {
     assert.deepEqual(await list.allTextContents(),initial);
     assert.match(await status.innerText(),/unavailable/);
   } else if (mode === 'partial') {
@@ -63,7 +68,7 @@ async function feed(page, mode) {
     const urls = await p.locator('.headlines a').evaluateAll(as => as.map(a=>a.href));
     assert.equal(urls.length, new Set(urls).size);
     assert(urls.every(u => u.startsWith('https:') && !u.includes('#')));
-    assert.doesNotMatch(await p.locator('.headlines').textContent(),/Duplicate|Future|Different site|LongLong|Bad date/);
+    assert.doesNotMatch(await p.locator('.headlines').textContent(),/Duplicate|Future|Different site|LongLong|Bad date|Hidden direction|Giant URL|With credentials/);
     if (mode === 'fresh') {
       assert.equal(await list.count(),12);
       await p.locator('#more-news').focus();
@@ -136,9 +141,10 @@ async function stability(page, path) {
 
 run(async page => {
   await search(page);
-  for (const mode of ['fresh','focus','scroll','hover','filter','offline','bad','partial']) await feed(page, mode);
+  for (const mode of ['fresh','focus','scroll','hover','filter','offline','bad','malformed','oversize','partial']) await feed(page, mode);
   if ((process.env.ENGINE || 'chromium') === 'chromium') {
-    for (const path of ['/','/blog/','/cyber-news/','/toolkit/diagrams/','/toolkit/database-migration/','/toolkit/api-security/',
+    for (const path of ['/','/blog/','/cyber-news/','/skills/','/skills/coding-debugging/','/skills/frontend-design/',
+        '/toolkit/diagrams/','/toolkit/database-migration/','/toolkit/api-security/',
         '/services/', '/services/aws-migration/', '/services/migration-readiness-review/',
         '/resources/', '/blog/ai-integration-evaluation.html', '/blog/cloud-migration-cost.html',
         '/toolkit/cloud-cost/', '/toolkit/cloud-cost/#guide-two', '/toolkit/cloud-cost/#guide-three',

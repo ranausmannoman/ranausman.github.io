@@ -1,5 +1,6 @@
 """Check the checked-in site without a network connection. Run with Python 3.9+."""
 import argparse
+from base64 import b64encode
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from functools import lru_cache
@@ -19,6 +20,10 @@ FILES = sorted(p for p in ROOT.rglob("*.html") if not any(
 ASSETS = re.compile(r'((?:src|href)=")(/[\w./-]+\.(?:js|css|woff2))(?:\?v=[\w.-]+)?(")')
 FONTS = re.compile(r"(url\(')(fonts/[\w.-]+\.woff2)(?:\?v=[\w.-]+)?('\))")
 errors = []
+FEED_HOSTS = {"https://" + host for host in (
+    "therecord.media", "www.darkreading.com", "www.eff.org", "www.wired.com",
+    "blog.google", "www.nasa.gov", "thequantuminsider.com", "blogs.nvidia.com")}
+ANALYTICS = {"https://www.googletagmanager.com", "https://*.google-analytics.com"}
 
 
 @lru_cache(None)
@@ -56,6 +61,7 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.safety(tag, a)
         if tag == "head":
             self.in_head = True
         if tag == "main":
@@ -69,6 +75,9 @@ class Page(HTMLParser):
             self.fields[tag].append("")
         if tag == "meta":
             self.fields[a.get("property", a.get("name", ""))].append(a.get("content", ""))
+        if tag == "main" and "data-catalog" in a:
+            self.fields["index-url"].append(a["data-catalog"])
+            self.fields["index-integrity"].append(a.get("data-integrity", ""))
         if tag == "link" and "canonical" in a.get("rel", "").split():
             self.fields["canonical"].append(a.get("href", ""))
         if tag == "script" and a.get("type") == "application/ld+json":
@@ -99,6 +108,56 @@ class Page(HTMLParser):
         self.check(len(values) == 1 and values[0].strip(), "Expected one nonempty " + key)
         return values[0].strip() if values else ""
 
+    def safety(self, tag, attrs):
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "content-security-policy":
+            self.check(self.in_head, "Place CSP in head")
+            self.fields["csp"].append(attrs.get("content", ""))
+        self.check(not any(k.startswith("on") or k in {"style", "srcdoc", "ping"} for k in attrs),
+                   "Unexpected inline behavior on " + tag)
+        self.check(tag not in {"base", "iframe", "object", "embed", "style"}, "Unexpected " + tag)
+        if tag == "script" and "src" not in attrs:
+            self.check(attrs.get("type") == "application/ld+json", "Unexpected inline script")
+        if tag in {"link", "script"}:
+            self.check(bool(self.fields["csp"]), "CSP should precede scripts and resources")
+        if attrs.get("target", "").lower() == "_blank":
+            self.check("noopener" in attrs.get("rel", "").lower().split(), "Check new-tab isolation")
+        for key in ("src", "href", "xlink:href", "poster", "action", "formaction"):
+            if key not in attrs:
+                continue
+            raw = attrs[key].strip()
+            url = urlsplit(raw)
+            local = not url.scheme and not url.netloc and not raw.startswith("//")
+            allowed = local or (url.scheme == "https" and url.hostname and not url.username and not url.password)
+            self.check((allowed or (tag == "a" and url.scheme in {"mailto", "tel"})) and "\\" not in raw,
+                       "Check URL on " + tag)
+            if key in {"src", "poster"} or tag == "link" and attrs.get("rel") != "canonical":
+                self.check(local, "Unexpected remote resource on " + tag)
+            if self.in_main and self.url.startswith("/skills/") and not local:
+                self.check(tag == "a" and url.hostname == "github.com" and
+                           attrs.get("target") == "_blank" and "noreferrer" in attrs.get("rel", "").split(),
+                           "Check skill source destination")
+
+    def policy(self):
+        # Browser controls shared by every template, including the error page.
+        parts = [s.split() for s in self.one("csp").split(";") if s.strip()]
+        actual = {key: set(values) for key, *values in parts}
+        self.check(len(actual) == len(parts), "Duplicate CSP directive")
+        expected = {key: {"'none'"} for key in ("default-src", "script-src-attr", "style-src-attr",
+                    "object-src", "frame-src", "worker-src", "manifest-src", "base-uri", "form-action")}
+        for key in ("script-src", "style-src", "font-src", "img-src", "connect-src"):
+            expected[key] = {"'self'"}
+        if self.url != "/404.html":
+            expected["script-src-elem"] = {"'self'", "https://www.googletagmanager.com/gtag/"}
+            expected["img-src"] |= ANALYTICS
+            expected["connect-src"] |= ANALYTICS | {"https://*.analytics.google.com"}
+        if self.url == "/cyber-news/":
+            expected["connect-src"] |= FEED_HOSTS
+        self.check(actual.pop("media-src", None) in ({"'none'"}, {"'self'"}), "Check media policy")
+        for key in set(actual) | set(expected):
+            self.check(actual.get(key) == expected.get(key), "Check CSP " + key)
+        self.check(self.one("referrer") in {"strict-origin-when-cross-origin", "no-referrer"},
+                   "Check cross-origin referrer policy")
+
     def dates(self, article):
         # Accept honest day precision. When a time is supplied it needs an offset.
         values = {}
@@ -125,6 +184,7 @@ class Page(HTMLParser):
             self.check(published and self.url.split("/")[2] == published.isoformat(), "Edition date mismatch")
 
     def metadata(self):
+        self.policy()
         for key in ("title", "description", "h1"):
             self.one(key)
         self.check(all(v == 1 for v in self.ids.values()), "Duplicate ID")
@@ -211,6 +271,43 @@ class Page(HTMLParser):
                     tag == "a" and url == "/blog/#editorial" for tag, url, _ in self.refs), "Check publisher context")
 
 
+def check_skills(pages):
+    home = pages["/skills/"]
+    file = ROOT / "skills/catalog.json"
+    catalog = json.loads(file.read_text(encoding="utf-8"))
+    digest = b64encode(sha256(file.read_bytes()).digest()).decode("ascii")
+    home.check(home.one("index-url") == "/skills/catalog.json?" + version(file) and
+               home.one("index-integrity") == "sha256-" + digest, "Search index version or integrity mismatch")
+    groups = catalog["groups"]
+    sources = catalog["sources"]
+    home.check(len(groups) == len(set(groups)) == 25, "Check category coverage")
+    home.check(len(sources) == len({repo for repo, _ in sources}), "Duplicate repository")
+    for repo, revision in sources:
+        home.check(re.fullmatch(r"[\w.-]+/[\w.-]+", repo) and ".." not in repo and
+                   re.fullmatch("[0-9a-f]{40}", revision), "Check pinned repository")
+    expected = defaultdict(set)
+    for group, source, folder, *flag in catalog["files"]:
+        home.check(0 <= group < len(groups) and 0 <= source < len(sources), "Unknown collection")
+        home.check(re.fullmatch(r"[\w.@-]+(?:/[\w.@-]+)*", folder) and
+                   not set(folder.split("/")) & {".", ".."}, "Check skill path")
+        repo, ref = sources[source]
+        home.check(not flag or (flag == [1] and repo == "sickn33/agentic-awesome-skills"), "Check source flag")
+        expected[groups[group]].add(f"https://github.com/{repo}/blob/{ref}/{folder}/SKILL.md")
+    all_files = set().union(*expected.values())
+    home.check(len(all_files) == len(catalog["files"]), "Duplicate skill path")
+    home.check(set(expected) == set(groups), "Empty category")
+    def links(page):
+        return {v for tag, v, main in page.refs if main and tag == "a" and v.startswith("https:")}
+    home.check(links(home) <= all_files, "Unlisted skill on the directory")
+    items = [item for node in home.schema if node.get("@type") == "ItemList"
+             for item in node["itemListElement"]]
+    home.check([item["name"] for item in items] == groups, "Check category names and order")
+    for item in items:
+        page = pages[urlsplit(item["url"]).path]
+        page.check(links(page) == expected[item["name"]], "Search and static GitHub paths differ")
+    print(f"{len(all_files)} source files across {len(sources)} repositories and {len(groups)} categories")
+
+
 def check():
     pages = {p.url: p for p in map(Page, FILES)}
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
@@ -253,6 +350,7 @@ def check():
               for item in node.get("blogPost", [])]
     if len(set(posts)) != len(posts) or Counter(posts) != Counter(listed):
         errors.append("Blog index must reference every BlogPosting exactly once")
+    check_skills(pages)
     directory = pages["/toolkit/"]
     listed_tools = {item.get("url") for node in directory.schema if node.get("@type") == "ItemList"
                     for item in node.get("itemListElement", [])}

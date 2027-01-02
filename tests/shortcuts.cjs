@@ -7,7 +7,8 @@ const pages = [
   '/blog/topics/robotics/', '/blog/technical-solution-architect.html',
   '/case-studies/openvitals.html', '/notes/dashboard-migration.html',
   '/cyber-news/', '/toolkit/', '/toolkit/diagrams/', '/toolkit/interview/', '/404.html',
-  '/services/', '/services/aws-migration/', '/resources/', '/blog/ai-integration-evaluation.html'
+  '/services/', '/services/aws-migration/', '/resources/', '/blog/ai-integration-evaluation.html',
+  '/skills/', '/skills/seo-marketing/'
 ];
 const destinations = ['/toolkit/', '/cyber-news/'];
 

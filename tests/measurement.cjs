@@ -177,10 +177,17 @@ run(async open => {
   await p.click(settings);
   await p.click(allow);
   await p.waitForFunction(() => window.mockTagLoaded);
+  await p.goto(site+'/skills/');
+  await p.waitForFunction(() => window.mockTagLoaded);
+  const beforeSearch = await calls();
+  await p.fill('#skill-search','private search example 721');
+  await p.getByText(/No matching skills/).waitFor();
+  assert.deepEqual(await calls(),beforeSearch);
+  assert.equal(p.url(),site+'/skills/');
   await p.goto(site+'/services/?q=sentinel');
   await check(service,null);
   assert.deepEqual(await calls(),[]);
-  assert.equal(loads,before+1);
+  assert.equal(loads,before+2);
   assert.deepEqual(external,[]);
   await p.close();
   console.log('Intercepted tag only. Consent, withdrawal, search privacy, groups, service links, sample actions, contact intent, downloads and tool actions passed.');

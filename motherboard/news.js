@@ -26,6 +26,30 @@
   let lastCheck = 0;
   let pending = null;
 
+  // Cap decoded bytes as they arrive, even for compressed or chunked feeds.
+  // Content-Length can be absent and may only describe the compressed size.
+  async function feedText(response) {
+    const reader = response.body?.getReader();
+    if (!reader) return '';
+    const decoder = new TextDecoder();
+    let remaining = 1500000;
+    let text = '';
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) return text + decoder.decode();
+        remaining -= value.byteLength;
+        if (remaining < 0) {
+          await reader.cancel();
+          return '';
+        }
+        text += decoder.decode(value, { stream: true });
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
   async function readFeed([topic, source, url], manual) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 6500);
@@ -34,18 +58,25 @@
         credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
         cache: manual ? 'reload' : 'default', signal: controller.signal
       });
-      if (!response.ok) return [];
-      const raw = await response.text();
-      if (raw.length > 1500000 || /<!DOCTYPE/i.test(raw)) return [];
+      if (!response.ok) {
+        controller.abort();
+        return [];
+      }
+      const raw = await feedText(response);
+      if (!raw || /<!DOCTYPE|<!ENTITY/i.test(raw)) return [];
       const doc = new DOMParser().parseFromString(raw, 'application/xml');
+      if (doc.querySelector('parsererror')) return [];
       const items = [];
       for (const entry of doc.querySelectorAll('channel > item')) {
         const field = tag => entry.querySelector(tag)?.textContent.trim() || '';
         const title = field('title').replace(/\s+/g, ' ');
         const published = Date.parse(field('pubDate'));
-        if (!title || title.length > 260 || !Number.isFinite(published) || published > Date.now()) continue;
+        if (!title || title.length > 260 || /[\u202A-\u202E\u2066-\u2069]/.test(title) ||
+            !Number.isFinite(published) || published > Date.now()) continue;
         let target;
-        try { target = new URL(field('link')); } catch { continue; }
+        const href = field('link');
+        if (href.length > 4096) continue;
+        try { target = new URL(href); } catch { continue; }
         if (target.protocol !== 'https:' || target.origin !== new URL(url).origin || target.username || target.password) continue;
         target.hash = '';
         items.push({topic, source, title, published, href: target.href});

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ranausman.dev/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://ranausman.dev/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/quicktake-health.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/makers-row.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://ranausman.dev/case-studies/guestay.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -17,8 +17,34 @@
   <url><loc>https://ranausman.dev/services/aws-migration/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/services/ai-integration/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/services/healthcare-software-architecture/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://ranausman.dev/resources/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://ranausman.dev/toolkit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://ranausman.dev/resources/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/frontend-design/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/agents-mcp/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/seo-marketing/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/ai-machine-learning/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/testing/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/coding-debugging/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/automation/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/backend-api/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/devops-cloud/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/security/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/analytics/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/code-generation/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/writing-creative/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/productivity/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/data/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/planning/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/research/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/business/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/documentation/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/finance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/healthcare/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/compliance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/education/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/game-development/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/skills/integrations/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://ranausman.dev/toolkit/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/toolkit/adr/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/toolkit/cloud-cost/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/toolkit/decision/</loc><lastmod>2027-01-01</lastmod></url>
@@ -29,7 +55,7 @@
   <url><loc>https://ranausman.dev/blog/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/software-architecture/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/ai/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/openai/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/openai/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/anthropic/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/cybersecurity/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/robotics/</loc><lastmod>2027-01-02</lastmod></url>
