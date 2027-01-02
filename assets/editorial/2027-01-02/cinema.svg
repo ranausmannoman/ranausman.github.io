@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A twin-reel cinema projector casting a beam onto two nested frames</title>
+  <defs>
+    <radialGradient id="night" cx="60%" cy="46%" r="68%"><stop stop-color="#174044"/><stop offset="1" stop-color="#10131E"/></radialGradient>
+    <linearGradient id="body" x2=".35" y2="1"><stop stop-color="#396469"/><stop offset=".5" stop-color="#19363E"/><stop offset="1" stop-color="#142531"/></linearGradient>
+    <linearGradient id="rim" x2=".55" y2="1"><stop stop-color="#FFFBEC"/><stop offset=".4" stop-color="#9FAEB7"/><stop offset=".7" stop-color="#EDF8EC"/><stop offset="1" stop-color="#8096A6"/></linearGradient>
+    <linearGradient id="light"><stop stop-color="#FFF7B7"/><stop offset=".6" stop-color="#FFC84D" stop-opacity=".3"/><stop offset="1" stop-color="#FCE277" stop-opacity=".03"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#79C4C5" opacity=".12"/><circle r="1.6" fill="#91C0C4" opacity=".55"/></pattern>
+    <g id="wheel">
+      <circle cy="3" r="58" fill="#0B1720" stroke="#0A1620" stroke-width="5"/>
+      <circle r="58" fill="url(#body)" stroke="url(#rim)" stroke-width="5"/>
+      <circle r="49" stroke="#70DCCA" stroke-width="2"/>
+      <g fill="#08151D" stroke="#7D9EA1" stroke-width="2">
+        <circle cy="-32" r="12"/><circle cx="30" cy="-10" r="12"/><circle cx="19" cy="26" r="12"/>
+        <circle cx="-19" cy="26" r="12"/><circle cx="-30" cy="-10" r="12"/>
+      </g>
+      <circle r="11" fill="#DDEAE0"/><circle r="5" fill="#192A34"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0H600V400H0z"/>
+  <path fill="url(#dots)" d="M0 0H600V400H0z"/>
+  <g stroke="#629D9D" stroke-width="2" opacity=".65">
+    <path d="M0 51H38L58 71H82M0 62H34L54 82H75M166 0V22L187 43H287L330 86H375M231 0V14L250 33H339L359 53H397M600 61H543L510 94H464M600 73H548L514 107H490M0 328H46L67 307H103M0 340H50L71 319H97M246 400V376L280 342H314M600 337H559L533 363H418M600 351H565L540 376H487"/>
+    <g fill="#16313A" stroke-width="3"><circle cx="375" cy="86" r="5"/><circle cx="397" cy="53" r="4"/><circle cx="314" cy="342" r="5"/><circle cx="418" cy="363" r="5"/><circle cx="487" cy="376" r="4"/></g>
+  </g>
+  <path d="M341 133L548 88V328L341 288Z" fill="#10202A" stroke="#99BAC3" stroke-width="4"/>
+  <path d="M353 143L536 105V311L353 278Z" fill="#254245"/>
+  <path d="M276 198L536 105V311L276 224Z" fill="url(#light)"/>
+  <path d="M274 199L535 105M274 223L535 311" stroke="#FFDC7D" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M369 179V155L397 150M484 133L516 127V159M516 257V289L484 284M397 269L369 264V240" stroke="#FFDA50" stroke-width="5"/>
+  <path d="M392 179L486 167V252L392 241Z" stroke="#9CECE2" stroke-width="3" stroke-dasharray="7 7"/>
+  <path d="M429 190L458 209L429 228Z" fill="#FFF2C4"/>
+  <path d="M137 268L100 345H124L159 283L195 345H220L180 268Z" fill="url(#body)" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M75 346H244" stroke="#70A4A4" stroke-width="3"/>
+  <path d="M206 182H243L270 167V254L243 239H206Z" fill="#1D303B" stroke="#B2CCC9" stroke-width="4"/>
+  <path d="M241 186V234" stroke="#80B7BB" stroke-width="4"/>
+  <rect x="266" y="167" width="15" height="87" rx="5" fill="#FFCF48" stroke="#FFEDB9" stroke-width="3"/>
+  <rect x="76" y="150" width="149" height="126" rx="15" fill="url(#body)" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M96 205H139M96 218H139M96 231H139" stroke="#86ABA9" stroke-width="5"/>
+  <circle cx="185" cy="217" r="22" fill="#101C2A" stroke="#FDD669" stroke-width="4"/>
+  <path d="M185 217L195 207" stroke="#FDD669" stroke-width="5"/>
+  <path d="M97 254H121" stroke="#70E8D0" stroke-width="5"/>
+  <use href="#wheel" transform="translate(94 121) rotate(-8) scale(.83)"/>
+  <use href="#wheel" transform="translate(207 108) rotate(20)"/>
+</svg>
