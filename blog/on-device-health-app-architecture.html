@@ -11,7 +11,7 @@
   <meta name="description" content="Design a camera check that can decline a reading, keep model results separate and let users continue offline. Walk through a synthetic OpenVitals scenario.">
   <link rel="canonical" href="https://ranausman.dev/blog/on-device-health-app-architecture.html">
   <meta property="og:type" content="article">
-  <meta property="article:modified_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-02">
   <meta property="og:site_name" content="Rana Usman">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="How to build an on-device AI feature for a wellness app">
@@ -101,7 +101,7 @@
         <p class="eyebrow"><i class="register" aria-hidden="true"></i>Digital health engineering</p>
         <h1 id="note-title">How to build an on-device AI feature for a wellness app</h1>
         <p class="standfirst">Give the user a way to start the session without a camera. Then design the optional check so that an old estimate, a weak signal or a delayed model result can never stand in for a fresh reading.</p>
-        <p class="author"><a href="/blog/#editorial">Site publisher · Rana Usman</a> · Updated <time datetime="2027-01-01">1 January 2027</time></p>
+        <p class="author"><a href="/blog/#editorial">Site publisher · Rana Usman</a> · Updated <time datetime="2027-01-02">2 January 2027</time></p>
       </div>
       <div class="note-example" id="example">
         <fieldset>
@@ -154,6 +154,7 @@
         </section>
         <section id="offline" tabindex="-1">
           <h2>What happens without a network or a usable frame?</h2>
+          <p>Test first launch separately. If you use an unbundled ML Kit detector on Android, Google Play services may already have the model for another app. Use the <a href="/blog/android-offline-ai-first-launch.html#tests">offline launch tests</a> to check what happens on a replacement phone that still needs the download. The app should explain setup before asking anyone to adjust the camera.</p>
           <p>Start a check offline in a test build with the required resources already available. Interrupt it, begin another attempt and deliver the first result late. The second screen should stay empty until its own result arrives. Repeat with camera access declined and with the model unavailable.</p>
           <p>Use a deterministic event list for this exercise. It tests screen behavior with artificial inputs. It cannot evaluate the performance of an optical signal or establish clinical validity.</p>
         </section>
@@ -200,7 +201,7 @@
       "breadcrumb": {
         "@id": "https://ranausman.dev/blog/on-device-health-app-architecture.html#breadcrumb"
       },
-      "dateModified": "2027-01-01",
+      "dateModified": "2027-01-02",
       "image": "https://ranausman.dev/assets/social/lab/health.png?v=ru-82e1e8e98119"
     },
     {
@@ -218,7 +219,7 @@
       "isPartOf": {
         "@id": "https://ranausman.dev/blog/#blog"
       },
-      "dateModified": "2027-01-01",
+      "dateModified": "2027-01-02",
       "publisher": {
         "@type": "Person",
         "@id": "https://ranausman.dev/#person",

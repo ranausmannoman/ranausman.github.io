@@ -27,7 +27,7 @@
   <url><loc>https://ranausman.dev/toolkit/api-security/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/toolkit/interview/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/blog/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/topics/software-architecture/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/topics/software-architecture/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/ai/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/openai/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/anthropic/</loc><lastmod>2027-01-02</lastmod></url>
@@ -35,6 +35,7 @@
   <url><loc>https://ranausman.dev/blog/topics/robotics/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/space/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/topics/quantum-computing/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/android-offline-ai-first-launch.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://ranausman.dev/blog/camera-pulse-replay-test.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://ranausman.dev/blog/software-technical-due-diligence.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/blog/when-to-hire-a-solution-architect.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -175,5 +176,5 @@
   <url><loc>https://ranausman.dev/blog/gpt-claude-self-hosted-ai.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/blog/reduce-aws-costs.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://ranausman.dev/blog/software-acquisition-technical-review.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://ranausman.dev/blog/on-device-health-app-architecture.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://ranausman.dev/blog/on-device-health-app-architecture.html</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
