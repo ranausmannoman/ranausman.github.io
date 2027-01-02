@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" stroke-linecap="round" stroke-linejoin="round">
+<title>A bank ledger shows one entry while the return path to a phone ends at a question mark.</title>
+<defs>
+  <radialGradient id="well" r=".65"><stop stop-color="#293746"/><stop offset="1" stop-color="#111419"/></radialGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M0 24V0H24" fill="none" stroke="#7894AB" stroke-width="1.5" opacity=".15"/>
+    <circle r="1.4" fill="#B5D6E8" opacity=".45"/>
+  </pattern>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+    <path d="M0 7L7 0M-1 1L1-1M6 8L8 6" stroke="#FFD21A" stroke-width="1.8" opacity=".64"/>
+  </pattern>
+  <pattern id="vents" width="9" height="6" patternUnits="userSpaceOnUse">
+    <path d="M1 2H6" fill="none" stroke="#0D1218" stroke-width="2.5"/>
+  </pattern>
+</defs>
+<rect width="600" height="400" fill="url(#well)"/>
+<rect width="600" height="400" fill="url(#grid)" opacity=".65"/>
+<g stroke="#758596" fill="none" stroke-width="1.6">
+  <path d="M29 40h22m-11-11v22M549 40h22m-11-11v22M29 360h22m-11-11v22M549 360h22m-11-11v22"/>
+  <path d="M40 73v29m0 195v22M560 73v29m0 195v22M70 40h37m380 320h40"/>
+</g>
+<g transform="translate(0 0) scale(1) " opacity="0.42"><path d="M0 174h45l28-28h42M0 187h51l27-27h18M600 246h-51l-28 28h-38M600 260h-46l-28 28h-24" fill="none" stroke="#FFD21A" stroke-width="1.8" /><circle cx="115" cy="146" r="5" fill="#0B0E14" stroke="#7992A7" stroke-width="2" /><circle cx="115" cy="146" r="1.4" fill="#7992A7" stroke="#7992A7" stroke-width="0" /><circle cx="96" cy="160" r="5" fill="#0B0E14" stroke="#7992A7" stroke-width="2" /><circle cx="96" cy="160" r="1.4" fill="#7992A7" stroke="#7992A7" stroke-width="0" /><circle cx="483" cy="274" r="5" fill="#0B0E14" stroke="#7992A7" stroke-width="2" /><circle cx="483" cy="274" r="1.4" fill="#7992A7" stroke="#7992A7" stroke-width="0" /><circle cx="502" cy="288" r="5" fill="#0B0E14" stroke="#7992A7" stroke-width="2" /><circle cx="502" cy="288" r="1.4" fill="#7992A7" stroke="#7992A7" stroke-width="0" /></g>
+<path d="M75 362l4 -7" fill="none" stroke="#FFD21A" stroke-width="3" /><path d="M83 362l4 -7" fill="none" stroke="#FFD21A" stroke-width="3" /><path d="M91 362l4 -7" fill="none" stroke="#FFD21A" stroke-width="3" /><path d="M99 362l4 -7" fill="none" stroke="#7992A7" stroke-width="3" /><path d="M107 362l4 -7" fill="none" stroke="#7992A7" stroke-width="3" /><path d="M115 362l4 -7" fill="none" stroke="#7992A7" stroke-width="3" /><path d="M123 362l4 -7" fill="none" stroke="#7992A7" stroke-width="3" /><path d="M131 362l4 -7" fill="none" stroke="#7992A7" stroke-width="3" /><path d="M139 362l4 -7" fill="none" stroke="#7992A7" stroke-width="3" />
+<rect x="70" y="80" width="135" height="244" rx="19" fill="#0B0E14" stroke="#F3F1E7" stroke-width="3" /><rect x="80" y="94" width="115" height="207" rx="10" fill="#1D2631" stroke="#7992A7" stroke-width="2" /><rect x="111" y="87" width="52" height="4" rx="1" fill="#F3F1E7" stroke="#0B0E14" stroke-width="1" /><text x="137" y="152" font-family="ui-monospace,monospace" font-size="23" text-anchor="middle" font-weight="600" fill="#F3F1E7">₹2,000</text><rect x="96" y="219" width="83" height="39" rx="5" fill="#364457" stroke="#91D5F5" stroke-width="2" /><text x="138" y="248" font-family="ui-monospace,monospace" font-size="28" text-anchor="middle" font-weight="600" fill="#FFD21A">?</text><circle cx="137" cy="312" r="5" fill="#7992A7" stroke="#0B0E14" stroke-width="1" /><path d="M205 139H354" fill="none" stroke="#74E1C1" stroke-width="4" /><path d="M346 132l8 7-8 7" fill="none" stroke="#74E1C1" stroke-width="3" /><rect x="245" y="119" width="65" height="40" rx="5" fill="#74E1C1" stroke="#0B0E14" stroke-width="2" /><path d="M247 123L277 143L308 123" fill="none" stroke="#0B0E14" stroke-width="2" /><rect x="365" y="93" width="155" height="204" rx="8" fill="#364457" stroke="#F3F1E7" stroke-width="3" /><rect x="381" y="83" width="151" height="204" rx="8" fill="#0B0E14" stroke="#7992A7" stroke-width="3" /><rect x="401" y="110" width="93" height="5" rx="2.5" fill="#F3F1E7" stroke="none" stroke-width="0" /><rect x="401" y="125" width="70" height="5" rx="2.5" fill="#F3F1E7" stroke="none" stroke-width="0" /><path d="M382 157H531M382 210H531M382 247H531" fill="none" stroke="#7992A7" stroke-width="2" /><path d="M398 183l7 7 11-15" fill="none" stroke="#74E1C1" stroke-width="4" /><text x="470" y="190" font-family="ui-monospace,monospace" font-size="22" text-anchor="middle" font-weight="600" fill="#74E1C1">₹2,000</text><rect x="399" y="226" width="103" height="5" rx="2.5" fill="#364457" stroke="none" stroke-width="0" /><rect x="399" y="263" width="70" height="5" rx="2.5" fill="#364457" stroke="none" stroke-width="0" /><path d="M364 239H310M248 239H211" fill="none" stroke="#FFD21A" stroke-width="3" stroke-dasharray="5 8"/><path d="M262 223l29 30M291 223l-29 30" fill="none" stroke="#FF996B" stroke-width="5" />
+</svg>
